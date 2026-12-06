@@ -1,0 +1,7 @@
+.venv/
+papercut/models/weights/*.pt
+data/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store

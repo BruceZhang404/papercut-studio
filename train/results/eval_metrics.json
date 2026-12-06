@@ -1,0 +1,19 @@
+{
+  "dataset": "DUTS-TE",
+  "num_images": 5019,
+  "weights": "papercut/models/weights/saliency_resunet.pt",
+  "device": "mps",
+  "metrics": {
+    "with_guided_filter": {
+      "MAE": 0.0538,
+      "maxF": 0.8717,
+      "Sm": 0.845
+    },
+    "without_guided_filter": {
+      "MAE": 0.0524,
+      "maxF": 0.8732,
+      "Sm": 0.8442
+    }
+  },
+  "ms_per_image": 54.46
+}

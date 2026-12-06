@@ -1,0 +1,109 @@
+{
+  "config": {
+    "data_root": "data/DUTS/DUTS-TR",
+    "epochs": 4,
+    "time_budget_min": 25.0,
+    "size": 256,
+    "batch_size": 24,
+    "lr": 0.00025,
+    "weight_decay": 0.0001,
+    "seed": 42,
+    "num_workers": 4,
+    "resume": "papercut/models/weights/saliency_resunet.pt",
+    "device": "mps",
+    "planned_epochs": 6
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.27958,
+      "val_mae": 0.074,
+      "val_fmax": 0.94025,
+      "lr": 0.000995,
+      "epoch_time_s": 465.6,
+      "elapsed_min": 7.76,
+      "nan_steps": 0
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.82004,
+      "val_mae": 0.05643,
+      "val_fmax": 0.94976,
+      "lr": 0.0008272,
+      "epoch_time_s": 693.1,
+      "elapsed_min": 19.61,
+      "nan_steps": 0
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.70237,
+      "val_mae": 0.05898,
+      "val_fmax": 0.95819,
+      "lr": 0.0005763,
+      "epoch_time_s": 739.9,
+      "elapsed_min": 31.97,
+      "nan_steps": 0
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.59667,
+      "val_mae": 0.0427,
+      "val_fmax": 0.96034,
+      "lr": 0.0003045,
+      "epoch_time_s": 512.4,
+      "elapsed_min": 40.51,
+      "nan_steps": 0
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.51835,
+      "val_mae": 0.04053,
+      "val_fmax": 0.96375,
+      "lr": 9.74e-05,
+      "epoch_time_s": 452.2,
+      "elapsed_min": 48.07,
+      "nan_steps": 0
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.45644,
+      "val_mae": 0.03952,
+      "val_fmax": 0.96271,
+      "lr": 0.0002369,
+      "epoch_time_s": 316.7,
+      "elapsed_min": 5.28,
+      "nan_steps": 0
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.42806,
+      "val_mae": 0.03965,
+      "val_fmax": 0.96221,
+      "lr": 0.0002068,
+      "epoch_time_s": 343.9,
+      "elapsed_min": 11.02,
+      "nan_steps": 0
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.39745,
+      "val_mae": 0.03821,
+      "val_fmax": 0.96512,
+      "lr": 0.0001441,
+      "epoch_time_s": 342.3,
+      "elapsed_min": 16.73,
+      "nan_steps": 0
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.37013,
+      "val_mae": 0.03578,
+      "val_fmax": 0.96439,
+      "lr": 7.61e-05,
+      "epoch_time_s": 323.1,
+      "elapsed_min": 22.12,
+      "nan_steps": 0
+    }
+  ],
+  "best_val_mae": 0.03578021825494943
+}

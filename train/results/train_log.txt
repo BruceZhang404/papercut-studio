@@ -1,0 +1,11 @@
+# device=mps size=256 batch=24 lr=0.001 seed=42 epochs=12 budget=50.0min
+epoch 01/6 loss=1.2796 val_mae=0.0740 val_fmax=0.9403 lr=9.95e-04 time=466s elapsed=7.8min  *best*
+epoch 02/6 loss=0.8200 val_mae=0.0564 val_fmax=0.9498 lr=8.27e-04 time=693s elapsed=19.6min  *best*
+epoch 03/6 loss=0.7024 val_mae=0.0590 val_fmax=0.9582 lr=5.76e-04 time=740s elapsed=32.0min
+epoch 04/6 loss=0.5967 val_mae=0.0427 val_fmax=0.9603 lr=3.04e-04 time=512s elapsed=40.5min  *best*
+epoch 05/6 loss=0.5183 val_mae=0.0405 val_fmax=0.9637 lr=9.74e-05 time=452s elapsed=48.1min  *best*
+# device=mps size=256 batch=24 lr=0.00025 seed=42 epochs=4 budget=25.0min resume=papercut/models/weights/saliency_resunet.pt
+epoch 06/11 loss=0.4564 val_mae=0.0395 val_fmax=0.9627 lr=2.37e-04 time=317s elapsed=5.3min  *best*
+epoch 07/11 loss=0.4281 val_mae=0.0396 val_fmax=0.9622 lr=2.07e-04 time=344s elapsed=11.0min
+epoch 08/11 loss=0.3975 val_mae=0.0382 val_fmax=0.9651 lr=1.44e-04 time=342s elapsed=16.7min  *best*
+epoch 09/11 loss=0.3701 val_mae=0.0358 val_fmax=0.9644 lr=7.61e-05 time=323s elapsed=22.1min  *best*
