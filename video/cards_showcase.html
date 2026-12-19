@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>纸上生花 · 展示卡片</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@500;600;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #b92b21;
+    --red-deep: #8e1f18;
+    --ink: #2f2520;
+    --muted: #7d695b;
+    --paper: #f7eddc;
+    --paper-light: #fbf4e8;
+    --gold: #b88a4c;
+    --sans: "Noto Sans SC", "WenQuanYi Zen Hei", sans-serif;
+    --serif: "Noto Serif SC", "Songti SC", "WenQuanYi Zen Hei", serif;
+    --brush: "Ma Shan Zheng", "STKaiti", "KaiTi", "Noto Serif SC", serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { width: 1920px; height: 1080px; margin: 0; overflow: hidden; }
+  body {
+    position: relative;
+    color: var(--ink);
+    font-family: var(--sans);
+    background:
+      radial-gradient(circle at 78% 42%, #fffdf6 0%, #fcf5e8 26%, #f6ebd8 55%, #efdfc8 100%);
+    -webkit-font-smoothing: antialiased;
+  }
+  /* rice paper grain + warm red wash */
+  body::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .62;
+    background-image:
+      radial-gradient(circle at 14% 18%, rgba(160,84,42,.06) 0 1px, transparent 1.6px),
+      radial-gradient(circle at 63% 11%, rgba(120,83,44,.065) 0 1px, transparent 1.5px),
+      repeating-linear-gradient(118deg, rgba(255,255,255,.28) 0 1px, transparent 1px 5px),
+      repeating-linear-gradient(28deg, rgba(138,100,61,.035) 0 1px, transparent 1px 7px);
+    background-size: 27px 31px, 43px 37px, auto, auto;
+  }
+  body::after {
+    content: ""; position: absolute; left: -240px; bottom: -360px; width: 820px; height: 820px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(185,43,33,.085), rgba(185,43,33,0) 66%); pointer-events: none;
+  }
+  .frame { position: absolute; inset: 32px; border: 1px solid rgba(150,92,61,.20); border-radius: 10px; pointer-events: none; z-index: 20; }
+  .frame::before, .frame::after { content: ""; position: absolute; width: 30px; height: 30px; border: 2px solid rgba(185,43,33,.46); }
+  .frame::before { top: -2px; left: -2px; border-right: 0; border-bottom: 0; border-radius: 10px 0 0 0; }
+  .frame::after { bottom: -2px; right: -2px; border-left: 0; border-top: 0; border-radius: 0 0 10px 0; }
+
+  /* soft floating paper petals in background */
+  .dust { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+  .dust i { position: absolute; display: block; width: 16px; height: 16px; border-radius: 50% 0 50% 50%; background: linear-gradient(135deg, rgba(185,43,33,.24), rgba(211,111,77,.08)); transform: rotate(28deg); animation: drift 10s ease-in-out infinite alternate both; animation-play-state: paused; }
+  body.play .dust i { animation-play-state: running; }
+  .dust i:nth-child(1) { left: 7%; top: 18%; animation-duration: 11s; }
+  .dust i:nth-child(2) { left: 46%; top: 7%; width: 11px; height: 11px; animation-duration: 9s; animation-delay: -2s; }
+  .dust i:nth-child(3) { left: 53%; top: 83%; width: 20px; height: 20px; animation-duration: 13s; animation-delay: -4s; }
+  .dust i:nth-child(4) { left: 90%; top: 12%; width: 13px; height: 13px; animation-duration: 10s; animation-delay: -3s; }
+  .dust i:nth-child(5) { left: 30%; top: 91%; width: 12px; height: 12px; animation-duration: 12s; animation-delay: -5s; }
+  .dust i:nth-child(6) { left: 66%; top: 30%; width: 9px; height: 9px; animation-duration: 8s; animation-delay: -1s; }
+  @keyframes drift { from { transform: translate(0,0) rotate(10deg); opacity: .35; } to { transform: translate(26px,-24px) rotate(95deg); opacity: .85; } }
+
+  .card { position: absolute; inset: 0; display: none; }
+  .card.show { display: block; }
+  .left { position: absolute; left: 152px; top: 50%; transform: translateY(-50%); width: 1140px; z-index: 5; }
+
+  .eyebrow { display: flex; align-items: center; gap: 18px; font-size: 30px; font-weight: 500; letter-spacing: .18em; color: #6f5545; }
+  .eyebrow .bar { width: 60px; height: 3px; border-radius: 2px; background: var(--red); opacity: .8; }
+  .eyebrow b { color: var(--red); font-weight: 700; letter-spacing: .12em; }
+
+  /* ---------------- intro / title ---------------- */
+  .intro .left { top: 47%; width: 1180px; }
+  .intro .eyebrow { font-size: 34px; letter-spacing: .22em; color: #5b4436; }
+  .intro .eyebrow b { color: var(--red); }
+  .intro .mega { margin: 22px 0 0 -10px; font-family: var(--brush); font-weight: 400; font-size: 256px; line-height: .98; letter-spacing: .03em; color: var(--red); white-space: nowrap; filter: drop-shadow(0 14px 22px rgba(137,34,25,.13)); }
+  .intro .mega span { display: inline-block; }
+  .intro .mega span:nth-child(2) { margin-left: 8px; }
+  .intro .theme { display: flex; align-items: center; gap: 24px; margin: 24px 0 0 14px; }
+  .intro .theme .rule { flex: 0 0 auto; width: 84px; height: 3px; border-radius: 2px; background: linear-gradient(90deg, var(--red), rgba(185,43,33,.2)); }
+  .intro .theme p { margin: 0; font: 700 47px/1.25 var(--serif); letter-spacing: .12em; color: #362922; }
+  .intro .theme p b { color: var(--red); font-weight: 800; }
+  .intro .members { margin: 42px 0 0 122px; display: inline-flex; align-items: center; gap: 16px; padding: 15px 27px 16px 23px; border-radius: 14px; border: 1px solid rgba(151,92,54,.24); background: rgba(255,251,243,.74); box-shadow: 0 8px 25px rgba(99,61,33,.07); font-size: 31px; font-weight: 500; letter-spacing: .055em; color: #4d3a2e; white-space: nowrap; }
+  .intro .members .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--red); opacity: .86; flex: 0 0 auto; }
+  .intro .footnote { position: absolute; left: 166px; bottom: 72px; display: flex; align-items: center; gap: 16px; color: #8a7668; font-size: 23px; letter-spacing: .14em; z-index: 6; }
+  .intro .footnote::before { content: ""; width: 42px; height: 1px; background: rgba(142,87,60,.45); }
+
+  /* poem-style red seal on intro/outro */
+  .sealstamp { position: absolute; right: 126px; bottom: 96px; width: 120px; height: 120px; border-radius: 16px; display: grid; place-items: center; background: linear-gradient(145deg, #c7382d, #99221a); color: #fff5e6; font: 400 36px/1.15 var(--brush); text-align: center; box-shadow: 0 18px 34px rgba(135,36,25,.29), inset 0 0 0 3px rgba(255,238,215,.26), inset 0 0 0 8px rgba(124,25,18,.2); transform: rotate(5deg); z-index: 8; }
+  .sealstamp small { display: block; font: 500 14px/1.4 var(--sans); letter-spacing: .16em; opacity: .9; margin-top: 3px; }
+
+  /* ---------------- art medallion ---------------- */
+  .right { position: absolute; right: 46px; top: calc(50% - 370px); width: 740px; height: 740px; z-index: 3; }
+  .halo { position: absolute; inset: -8%; border-radius: 50%; background: radial-gradient(circle, rgba(255,246,230,.32) 44%, rgba(198,139,85,.16) 58%, rgba(198,139,85,0) 72%); }
+  .ring { position: absolute; inset: 0; border-radius: 50%; border: 2px dashed rgba(185,43,33,.32); }
+  .ring.r2 { inset: 32px; border: 1px solid rgba(185,43,33,.16); }
+  .ring.r3 { inset: -44px; border: 1px dotted rgba(177,126,73,.45); }
+  .medallion { position: absolute; inset: 74px; border-radius: 50%; background: radial-gradient(circle at 46% 40%, #fffdf8, #fdf5e8 67%, #f8ecd9 100%); box-shadow: 0 46px 95px rgba(106,61,37,.20), 0 12px 28px rgba(106,61,37,.12), inset 0 0 0 1px rgba(255,255,255,.9), 0 0 0 15px rgba(255,252,245,.5); display: grid; place-items: center; overflow: hidden; }
+  .medallion img { width: 92%; height: 92%; object-fit: contain; display: block; filter: drop-shadow(0 12px 13px rgba(112,40,22,.17)); }
+  .art-wrap { transform-origin: 50% 50%; }
+  .right .a-float { position: absolute; inset: 0; }
+  .right .ring.r3 { animation: spin 48s linear infinite both; animation-play-state: paused; }
+  .right .ring.r2 { animation: spin 82s linear infinite reverse both; animation-play-state: paused; }
+  body.play .right .ring.r3, body.play .right .ring.r2 { animation-play-state: running; }
+
+  /* ---------------- chapter cards ---------------- */
+  .chapter .left { top: 49%; width: 1150px; }
+  .chapter .eyebrow { font-size: 29px; gap: 16px; letter-spacing: .2em; }
+  .chapter .chapnum { display: flex; align-items: center; gap: 22px; margin-top: 54px; font: 600 92px/1 var(--serif); color: var(--red); letter-spacing: .03em; }
+  .chapter .chapnum .bar { width: 120px; height: 2px; background: linear-gradient(90deg, rgba(185,43,33,.78), rgba(185,43,33,.08)); }
+  .chapter .chapnum .word { font: 500 22px/1 var(--sans); letter-spacing: .36em; color: #a08875; }
+  .chapter h2 { margin: 30px 0 0 -4px; font: 400 160px/1.08 var(--brush); letter-spacing: .015em; color: #35261f; white-space: nowrap; text-shadow: 0 8px 0 rgba(110,65,37,.055); }
+  .chapter h2 em { font-style: normal; color: var(--red); }
+  .chapter .sub { display: flex; align-items: center; gap: 22px; margin: 46px 0 0 6px; }
+  .chapter .sub .rule { flex: 0 0 auto; width: 68px; height: 3px; border-radius: 2px; background: var(--red); opacity: .76; }
+  .chapter .sub p { margin: 0; font: 600 40px/1.35 var(--serif); letter-spacing: .11em; color: #5e4839; }
+  .chapter .sub p b { color: var(--red); font-weight: 700; }
+  .chapter .stage-foot { position: absolute; left: 158px; bottom: 70px; display: flex; align-items: center; gap: 16px; color: #9b8574; font: 500 23px/1 var(--sans); letter-spacing: .2em; z-index: 6; }
+  .chapter .stage-foot .line { width: 56px; height: 1px; background: rgba(142,87,60,.48); }
+  .chapter .stage-foot b { color: var(--red); font-weight: 600; letter-spacing: .06em; opacity: .82; }
+  .chapter .art-label { position: absolute; right: 80px; bottom: 68px; color: #9b8574; font: 500 21px/1 var(--sans); letter-spacing: .22em; z-index: 6; }
+  .chapter .sealstamp { display: none; }
+
+  /* ---------------- summary / outro ---------------- */
+  .outro .left { top: 48%; width: 1160px; }
+  .outro .eyebrow { font-size: 30px; letter-spacing: .22em; }
+  .outro .mega { margin: 16px 0 0 -8px; font: 400 210px/1.03 var(--brush); letter-spacing: .035em; color: var(--red); white-space: nowrap; filter: drop-shadow(0 12px 20px rgba(137,34,25,.11)); }
+  .outro .mega span { display: inline-block; }
+  .outro .pillars { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; margin: 36px 0 0 4px; width: 920px; }
+  .pillar { display: flex; align-items: baseline; gap: 14px; padding: 17px 23px 18px; border-radius: 15px; background: rgba(255,252,246,.74); border: 1px solid rgba(155,86,50,.2); box-shadow: 0 6px 20px rgba(100,60,30,.055); }
+  .pillar b { flex: 0 0 auto; font: 700 32px/1.25 var(--serif); color: #8e221b; letter-spacing: .04em; }
+  .pillar span { color: #6d5746; font-size: 24px; letter-spacing: .035em; }
+  .outro .members { margin: 34px 0 0 4px; display: flex; align-items: center; gap: 14px; font-size: 26px; letter-spacing: .06em; color: #6b5545; }
+  .outro .members .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--red); opacity: .8; }
+  .outro .footnote { position: absolute; left: 160px; bottom: 64px; display: flex; align-items: center; gap: 15px; color: #8a7668; font-size: 21px; letter-spacing: .12em; z-index: 6; }
+  .outro .footnote::before { content: ""; width: 38px; height: 1px; background: rgba(142,87,60,.45); }
+  .outro .music-credit { position: absolute; right: 116px; bottom: 66px; color: #a08d7d; font-size: 18px; letter-spacing: .05em; z-index: 6; }
+
+  /* ---------------- animation system ---------------- */
+  .anim { animation-duration: 1s; animation-fill-mode: both; animation-timing-function: cubic-bezier(.2,.75,.25,1); animation-play-state: paused; }
+  body.play .anim { animation-play-state: running; }
+  @keyframes up { from { opacity: 0; transform: translateY(46px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes upSmall { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes pop { 0% { opacity: 0; transform: scale(.35) rotate(-22deg); } 62% { opacity: 1; transform: scale(1.08) rotate(4deg); } 100% { opacity: 1; transform: scale(1) rotate(0); } }
+  @keyframes artin { 0% { opacity: 0; transform: scale(.72) translateY(26px) rotate(-11deg); } 100% { opacity: 1; transform: scale(1) translateY(0) rotate(0deg); } }
+  @keyframes artin2 { 0% { opacity: 0; transform: scale(.78) translateX(46px) rotate(9deg); } 100% { opacity: 1; transform: scale(1) translateX(0) rotate(0deg); } }
+  @keyframes linein { from { opacity: 0; transform: scaleX(0); } to { opacity: .78; transform: scaleX(1); } }
+  @keyframes flow { 0%,100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-10px) rotate(1.2deg); } }
+  @keyframes glow { 0%,100% { opacity: .62; } 50% { opacity: 1; } }
+  .a-up { animation: up .9s cubic-bezier(.18,.82,.25,1) both; }
+  .a-upS { animation: upSmall .8s cubic-bezier(.18,.82,.25,1) both; }
+  .a-fade { animation: fade .7s ease both; }
+  .a-art { animation: artin 1.25s cubic-bezier(.16,.8,.25,1) both; }
+  .a-art2 { animation: artin2 1.15s cubic-bezier(.16,.8,.25,1) both; }
+  .a-line { transform-origin: left center; animation: linein .8s cubic-bezier(.2,.75,.25,1) both; }
+  .a-pop { animation: pop .72s cubic-bezier(.2,.8,.3,1.1) both; }
+  .a-float { animation: flow 6.8s ease-in-out infinite both; animation-play-state: paused; }
+  body.play .a-float { animation-play-state: running; }
+</style>
+</head>
+<body>
+<div class="dust"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="frame"></div>
+<main id="root"></main>
+<script>
+const ARTS = {
+  medallion: 'assets/hero-medallion.png',
+  cutout: 'assets/hero-cutout.png',
+  framed: 'assets/hero-frame.png',
+  fish: 'assets/hero-fish.png',
+  yin: 'assets/hero-yin.png',
+  nianhua: 'assets/hero-nianhua.png',
+  maodie: 'assets/hero-maodie.png',
+  jinli: 'assets/hero-jinli.png',
+  dog: 'assets/hero-dog.png',
+  peacock: 'assets/hero-peacock.png',
+  magpie: 'assets/hero-magpie.png',
+  koiReal: 'assets/hero-koi-real.png'
+};
+const CHAPTERS = {
+  ch1: { num: '01', title: '文生剪纸', sub: '写下画面，挑一张喜欢的，再折成团花', art: ARTS.peacock, artLabel: '华丽长尾孔雀 · 牡丹亭台' },
+  ch2: { num: '02', title: '原生团花', sub: '让模型直接画出花边，生成后还能看检测', art: ARTS.magpie, artLabel: '喜鹊登梅 · 原生团花' },
+  ch3: { num: '03', title: '写实图生', sub: '上传一张照片，让模型把它画成红纸剪纸', art: ARTS.jinli, artLabel: '红白锦鲤 · 写实重绘' },
+  ch4: { num: '04', title: '图生剪纸', sub: '给照片选一种刻法，交给模型重画', art: ARTS.dog, artLabel: '黑色小狗 · 阴刻' },
+  ch5: { num: '05', title: '交互精修', sub: '从细节修整到装框导出，都能在画布上完成', art: ARTS.maodie, artLabel: '花猫与蝶 · 真实生成' }
+};
+const params = new URLSearchParams(location.search);
+const kind = params.get('card') || 'intro';
+const root = document.getElementById('root');
+
+function artOrbit(img, cls, delay, extra) {
+  return `<div class="right art-wrap ${cls}" style="animation-delay:${delay}s">
+    <div class="halo"></div><div class="ring r3"></div><div class="ring r2"></div><div class="ring"></div>
+    <div class="medallion"><div class="a-float" style="width:100%;height:100%;display:grid;place-items:center"><img src="${img}" alt=""></div></div>
+    ${extra || ''}
+  </div>`;
+}
+function chars(text, cls, start, step) {
+  return [...text].map((ch, i) => `<span class="${cls}" style="animation-delay:${(start + i * step).toFixed(2)}s">${ch}</span>`).join('');
+}
+
+if (kind === 'intro') {
+  root.innerHTML = `<section class="card intro show">
+    <div class="left">
+      <div class="eyebrow a-upS" style="animation-delay:.18s"><span class="bar a-line" style="animation-delay:.10s"></span><span>图像处理大作业展示</span></div>
+      <h1 class="mega">${chars('纸上生花', 'a-pop', .36, .13)}</h1>
+      <div class="theme"><span class="rule a-line" style="animation-delay:.92s"></span><p class="a-upS" style="animation-delay:.80s">主题：<b>交互式剪纸设计</b></p></div>
+      <div class="members a-upS" style="animation-delay:1.06s"><span class="dot"></span><span>成员：张嘉诚，郝大超，胡吉祥，孙泽华</span></div>
+    </div>
+    ${artOrbit(ARTS.medallion, 'a-art', .18, `<div class="sealstamp a-pop" style="animation-delay:1.12s">纸<br>上生花<small>剪纸</small></div>`)}
+    <div class="footnote a-fade" style="animation-delay:1.25s">纸上生花 · 交互式剪纸设计</div>
+  </section>`;
+} else if (kind === 'outro') {
+  root.innerHTML = `<section class="card outro show">
+    <div class="left">
+      <div class="eyebrow a-upS" style="animation-delay:.14s"><span class="bar a-line" style="animation-delay:.06s"></span><span>总结</span></div>
+      <h1 class="mega">${chars('纸上生花', 'a-up', .28, .11)}</h1>
+      <div class="pillars">
+        <div class="pillar a-upS" style="animation-delay:.82s"><b>像原图</b><span>照片 / 文字驱动，保留主体特征</span></div>
+        <div class="pillar a-upS" style="animation-delay:.94s"><b>像剪纸</b><span>对称 · 边环 · 阴阳刻 · 传统纹样</span></div>
+        <div class="pillar a-upS" style="animation-delay:1.06s"><b>能剪出来</b><span>自然桥接 · 线宽与镂空修复</span></div>
+        <div class="pillar a-upS" style="animation-delay:1.18s"><b>可编辑</b><span>魔棒 · 拉形 · 局部变换 · 多图层</span></div>
+      </div>
+      <div class="members a-upS" style="animation-delay:1.34s"><span class="dot"></span><span>主题：交互式剪纸设计</span><span class="dot" style="margin-left:18px"></span><span>成员：张嘉诚，郝大超，胡吉祥，孙泽华</span></div>
+    </div>
+    ${artOrbit(ARTS.peacock, 'a-art2', .20, `<div class="sealstamp a-pop" style="animation-delay:1.28s">纸<br>上生花<small>剪纸</small></div>`)}
+    <div class="footnote a-fade" style="animation-delay:1.48s">图像处理大作业展示 · 交互式剪纸设计</div>
+    <div class="music-credit a-fade" style="animation-delay:1.55s">配乐：Ripples — Kevin MacLeod (CC BY 4.0)</div>
+  </section>`;
+} else {
+  const d = CHAPTERS[kind] || CHAPTERS.ch1;
+  root.innerHTML = `<section class="card chapter ${kind} show">
+    <div class="left">
+      <div class="eyebrow a-fade" style="animation-delay:.10s"><span class="bar a-line" style="animation-delay:.06s"></span><span>纸上生花</span><b>· 交互式剪纸设计</b></div>
+      <div class="chapnum a-upS" style="animation-delay:.16s">${d.num}<span class="bar a-line" style="animation-delay:.36s"></span><span class="word">章节</span></div>
+      <h2 class="a-up" style="animation-delay:.24s">${d.title}</h2>
+      <div class="sub"><span class="rule a-line" style="animation-delay:.52s"></span><p class="a-upS" style="animation-delay:.44s">${d.sub}</p></div>
+    </div>
+    ${artOrbit(d.art, 'a-art', .14)}
+    <div class="stage-foot a-fade" style="animation-delay:.60s"><span class="line"></span><b>${d.num}</b><span>/ 05</span></div>
+    <div class="art-label a-fade" style="animation-delay:.72s">${d.artLabel}</div>
+  </section>`;
+}
+
+// Deterministic capture: animations are paused until startCard().
+window.startCard = () => document.body.classList.add('play');
+window.ready = document.fonts.ready.then(() => Promise.all([...document.querySelectorAll('img')].map(img => img.complete ? Promise.resolve() : new Promise(r => { img.onload = r; img.onerror = r; }))));
+</script>
+</body>
+</html>

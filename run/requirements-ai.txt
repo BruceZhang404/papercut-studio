@@ -1,0 +1,14 @@
+# Python dependencies for the AI image-to-papercut pipeline (papercut_ai.py).
+# The JianChun runtime already provides numpy/opencv/scipy/Pillow/torch/torchvision.
+# On a fresh Python 3.10 environment install:
+#   pip install --default-timeout 20 -i https://pypi.org/simple -r requirements-ai.txt
+# Keep numpy<2: the bundled torch 2.1 / opencv 4.7 runtime was built against numpy 1.x.
+numpy>=1.22,<2
+opencv-python>=4.7
+scipy>=1.10
+Pillow>=9.2
+vtracer==1.0.0
+# Optional deep subject segmentation (DeepLabV3-MobileNetV3 via torchvision).
+# If torch/torchvision are unavailable the pipeline simply skips background removal.
+torch>=2.1.0
+torchvision>=0.16.0

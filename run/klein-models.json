@@ -1,0 +1,20 @@
+[
+  {
+    "name": "flux-2-klein-4b-Q4_0.gguf",
+    "url": "https://huggingface.co/leejet/FLUX.2-klein-4B-GGUF/resolve/3b1f5a9dc3abb32238b053aeb3d823c30afdacbd/flux-2-klein-4b-Q4_0.gguf",
+    "size": 2460378560,
+    "sha": "d1023499ef3f2f82ff7c50e6778495195c1b6cc34835741778868428111f9ff4"
+  },
+  {
+    "name": "Qwen3-4B-Q4_K_M.gguf",
+    "url": "https://huggingface.co/unsloth/Qwen3-4B-GGUF/resolve/22c9fc8a8c7700b76a1789366280a6a5a1ad1120/Qwen3-4B-Q4_K_M.gguf",
+    "size": 2497281312,
+    "sha": "f6f851777709861056efcdad3af01da38b31223a3ba26e61a4f8bf3a2195813a"
+  },
+  {
+    "name": "flux2-vae.safetensors",
+    "url": "https://huggingface.co/Comfy-Org/flux2-klein-4B/resolve/5b3abca5c0dc1ecd4eaf3340868d09063fc1c965/split_files/vae/flux2-vae.safetensors",
+    "size": 336211292,
+    "sha": "868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3"
+  }
+]

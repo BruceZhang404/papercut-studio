@@ -1,0 +1,2885 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta http-equiv="Content-Security-Policy" content="connect-src 'self'; img-src data: blob:"><meta name=viewport content="width=device-width, initial-scale=1"><title>纸上生花 · 交互式剪纸设计</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf9f6;color:#322d29;font:14px/1.6 system-ui,"Microsoft YaHei",sans-serif;--r:#bd3026;--l:#e7e2db}header,footer,.row,nav{display:flex;align-items:center;gap:9px}header{height:72px;padding:0 2%;background:white;border-bottom:1px solid var(--l)}strong{font: bold 25px serif;letter-spacing:3px}small,footer,label,p{font-size:12px;color:#817871}b{font-weight:600}.grow{flex:1}button,textarea,input,select{font:inherit;color:inherit;accent-color:var(--r)}button,select,input[type=password],textarea{background:white;border:1px solid var(--l);border-radius:8px;padding:9px 12px;cursor:pointer}button:hover,.active{background:#fff1eb;color:var(--r);border-color:#dc9891}button:disabled{opacity:.48;cursor:default}.primary{background:var(--r);color:white;border:none;font-weight:600;padding:11px 21px}.primary:hover{background:#a7231b;color:white}main{display:grid;grid-template-columns:295px 1fr 268px;min-height:calc(100vh - 72px)}aside{background:white;padding:22px;max-height:calc(100vh - 72px);overflow:auto}section{background:radial-gradient(#dcd6cc .8px,transparent 1px) 0 0/16px 16px,#f2efe9;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:22px 0 12px;min-width:0}nav{background:white;padding:5px;border-radius:12px;box-shadow:0 2px 9px #39281210;gap:2px;flex-wrap:wrap;justify-content:center}nav button{border:none;padding:7px 12px}h3{font-size:15px;margin:0 0 15px}hr{border:0;border-top:1px solid var(--l);margin:21px 0}textarea,.full,select,input[type=password]{width:100%}textarea{resize:vertical;padding:13px;line-height:1.8;cursor:text;background:#fcfbf9}label{display:block;margin:14px 0 6px}input[type=range]{width:100%;height:5px;margin:10px 0}output{float:right;color:#524940}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.grid button{padding:7px 2px;font-size:12px}.grid canvas{width:90%;display:block;margin:auto}#paper{width:min(91%,calc(100vh - 240px));background:#fffefa;box-shadow:0 6px 24px #4d34151a;touch-action:none;cursor:crosshair}footer{width:91%;justify-content:space-between}summary{cursor:pointer;font-size:13px}#msg{color:var(--r);overflow-wrap:anywhere}#photo{border:1px dashed #cdbeb1;background:#faf8f5}#parts{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0}#parts button{padding:4px 9px;font-size:12px}#seal{background:var(--r);color:white;border-radius:9px;width:38px;text-align:center;font-size:23px}#tone button{border-radius:50%;padding:12px;border:3px solid white}#tone .active{outline:1px solid #655} @media(max-width:970px){main{grid-template-columns:240px 1fr}aside{max-height:none;padding:15px}aside:last-child{grid-column:1/-1}.grid canvas{max-width:70px}section{justify-content:center;gap:22px}}@media(max-width:650px){main{display:flex;flex-direction:column}header small,header strong{display:none}section{position:sticky;top:0;z-index:2;padding:6px;gap:7px}#paper{max-width:42vh}header button{padding:7px!important}}
+#paper{width:min(91%,calc(100vh - 266px));height:auto;aspect-ratio:1}#actions{padding:6px;background:white;border-radius:9px;text-align:center}#actions button{font-size:12px;padding:6px 9px}nav button{padding:7px 9px}footer{min-height:38px;gap:12px}footer span:last-child{white-space:nowrap}#tip{color:#504641}@media(max-width:650px){#paper{width:min(90%,38vh)}#actions button{padding:4px}} #pullBar{background:white;border-radius:9px;padding:8px 15px;font-size:13px}#reach{width:clamp(90px,15vw,220px);vertical-align:middle}#reachVal{display:inline-block;float:none;width:50px}nav button{padding:7px 8px} @media(max-width:1120px){nav button{font-size:12px;padding:6px 5px}} main{grid-template-columns:278px minmax(0,1fr) 310px}section{height:calc(100vh - 72px);gap:10px;padding:14px 0}aside{padding:16px}#stage{width:100%;flex:1;min-height:0;display:grid;place-items:center;overflow:hidden;position:relative}#paper{width:auto;max-width:none;max-height:none;position:absolute;touch-action:none}header button,aside button,section button{padding:7px 9px}header{flex-wrap:wrap}#tabs{display:flex;position:sticky;top:-16px;background:white;z-index:2;padding:9px 0;gap:4px;margin-bottom:12px}#tabs button{flex:1;padding:7px 2px}#patterns{grid-template-columns:repeat(4,1fr)}.panel{display:grid;gap:9px}.panel[hidden],#pullBar[hidden]{display:none}.panel label{margin:5px 0 0}.row{flex-wrap:wrap}.row select{width:auto;flex:1}.mini{font-size:12px;padding:5px 8px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:6px}#variants img{width:100%}#pullBar{font-size:12px;padding:5px}#reach{width:95px}#bar button{font-size:12px;padding:5px 9px}#bar{background:white;padding:4px;border-radius:10px}#layers .row{gap:3px;padding:5px 0}#layers button{padding:4px 6px;font-size:12px}#layers .grow{text-align:left}dialog{border:0;border-radius:16px;background:#faf7ee}dialog::backdrop{background:#261a1777}#scene{margin:25px auto;width:min(65vh,72vw);aspect-ratio:1;display:grid;place-items:center}#scene img{width:88%;filter:drop-shadow(2px 4px 3px #3003)}#notice{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#382e29;color:white;border-radius:10px;padding:10px 18px;z-index:8;pointer-events:none}#timeline button{width:100%;text-align:left;margin:2px 0}#status{font-size:11px}nav{max-width:98%}#variants button{padding:3px;font-size:11px} @media(max-width:1050px){main{grid-template-columns:220px minmax(0,1fr) 250px}header{height:auto;padding:8px}header small{display:none}aside{padding:10px}}@media(max-width:840px){main{display:flex;flex-direction:column}section{order:-1;height:72vh;position:relative}aside{max-height:none}header{gap:4px}header button{font-size:12px}#tabs{top:0}} 
+
+
+
+
+
+
+
+
+
+
+/*AI-PAPERCUT-CSS-START*/
+/* ===== AI 图生剪纸 · 深度学习 (dialog + entry) ===== */
+.ai-headbtn{background:linear-gradient(135deg,#bd3026,#d9573a)!important;color:#fff!important;border:none!important;font-weight:700!important;box-shadow:0 3px 12px #bd302640;display:inline-flex;align-items:center;gap:6px;padding:8px 14px!important}
+.ai-headbtn:hover{filter:brightness(1.07);color:#fff!important;background:linear-gradient(135deg,#a9271e,#c9482f)!important}
+.ai-headbtn i{font-style:normal;font-size:15px}
+.aiAsideCard{margin:6px 0 2px;padding:10px 13px 10px;border-radius:13px;background:linear-gradient(135deg,#fff4ec,#fbebe0);border:1px solid #efd2c3;box-shadow:0 4px 14px #b33a2110}
+.aiAsideCard h3{margin:0 0 2px;color:#a72b20;font-size:15px;display:flex;align-items:center;gap:6px}
+.aiAsideCard p{margin:0 0 7px;font-size:11px;line-height:1.55;color:#8c6a5c}
+.aiAsideCard button{width:100%;background:#fff;border:1px solid #e6b9a8;color:#b23023;font-weight:700;padding:8px 10px;cursor:pointer}
+.aiAsideCard button:hover{background:#bd3026;color:#fff;border-color:#bd3026}
+#aiDialog{width:min(1280px,95vw);max-width:none;max-height:94vh;padding:0;margin:auto;border:0;border-radius:22px;background:#fffdfb;color:#322d29;box-shadow:0 30px 90px #2a120866,0 0 0 1px #eadfd4;overflow:hidden;font:14px/1.5 system-ui,"Microsoft YaHei",sans-serif}
+#aiDialog::backdrop{background:#1b1310b8;backdrop-filter:blur(4px)}
+#aiDialog[open]{display:block}
+#aiDialog [hidden]{display:none!important}
+#aiDialog .ai-caption,#aiDialog .ai-tabs,#aiDialog .ai-metrics,#aiDialog .ai-side-title,#aiDialog .ai-promptbox,#aiDialog #aiCompare{display:none!important}
+#aiDialog .ai-resultgrid{grid-template-columns:minmax(0,1fr) 210px;align-items:center}
+#aiDialog .ai-right{justify-content:center}
+#aiDialog *{box-sizing:border-box}
+.ai-shell{display:flex;flex-direction:column;max-height:94vh;min-height:0}
+.ai-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 24px;background:linear-gradient(100deg,#96201a 0%,#bc3328 55%,#d45a3d 100%);color:#fff;flex:0 0 auto}
+.ai-title{display:flex;align-items:center;gap:13px;min-width:0}
+.ai-badge{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-size:23px;background:#ffffff26;box-shadow:inset 0 0 0 1px #ffffff3d;flex:0 0 auto}
+.ai-title h2{margin:0;font:700 21px/1.25 "Songti SC","Noto Serif CJK SC","SimSun",serif;letter-spacing:1.5px;color:#fff;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.ai-title h2 em{font-style:normal;font:700 11px/1 system-ui;background:#f8dfae;color:#7a2416;padding:4px 8px;border-radius:999px;letter-spacing:.6px}
+.ai-title p{margin:3px 0 0;font-size:12px;color:#ffe9dd;opacity:.94;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ai-close{border:0;background:#ffffff1f;color:#fff;width:36px;height:36px;border-radius:50%;padding:0;font-size:16px;line-height:1;cursor:pointer;flex:0 0 auto}
+.ai-close:hover{background:#ffffff3d;color:#fff}
+.ai-body{display:grid;grid-template-columns:372px minmax(0,1fr);height:min(840px,calc(94vh - 76px));min-height:0;overflow:hidden;flex:1 1 auto}
+.ai-controls{padding:14px 20px 18px;overflow-y:auto;background:#fbf8f3;border-right:1px solid #eee3d8;min-height:0}
+.ai-controls::-webkit-scrollbar,.ai-results::-webkit-scrollbar,.ai-right::-webkit-scrollbar,.ai-tabs::-webkit-scrollbar{width:7px;height:6px}
+.ai-controls::-webkit-scrollbar-thumb,.ai-results::-webkit-scrollbar-thumb,.ai-right::-webkit-scrollbar-thumb,.ai-tabs::-webkit-scrollbar-thumb{background:#ddcfc2;border-radius:9px}
+.ai-upload{position:relative;border:1.5px dashed #d7b8a8;border-radius:14px;background:#fff;min-height:102px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:border-color .15s,background .15s,box-shadow .15s;overflow:hidden}
+.ai-upload:hover,.ai-upload.drag{border-color:#bd3026;background:#fff6f0;box-shadow:0 0 0 3px #bd302616}
+.ai-upload input[type=file]{display:none}
+#aiUpEmpty{text-align:center;padding:13px 10px;color:#8a7a6c;font-size:12px;line-height:1.65}
+#aiUpEmpty b{display:block;color:#b13a2c;font-size:14px;margin-bottom:1px;font-weight:700}
+.ai-upicon{font-size:22px;display:block;line-height:1.2;margin-bottom:2px}
+#aiUpPrev{display:flex;align-items:center;gap:12px;padding:10px 12px;width:100%}
+#aiSrcImg{width:78px;height:78px;object-fit:cover;border-radius:10px;border:1px solid #eadfd4;background:#f5efe8;flex:0 0 auto}
+.ai-upmeta{flex:1;min-width:0}
+.ai-upmeta b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#3c2f27}
+.ai-upmeta small{display:block;font-size:11px;margin:2px 0 6px;color:#93857a}
+.ai-upmeta button{padding:4px 9px;font-size:11.5px;border-radius:7px}
+#aiDialog label{display:block;margin:9px 0 4px;font-size:12px;color:#65574d;font-weight:600;line-height:1.4}
+#aiDialog label .ai-opt{font-weight:400;color:#9b8e83;margin-left:5px;font-size:11px}
+#aiDialog output{float:right;color:#bd3026;font-weight:700;font-variant-numeric:tabular-nums}
+#aiDialog input[type=range]{width:100%;height:5px;margin:5px 0 2px;accent-color:#bd3026;cursor:pointer;padding:0;background:transparent;border:0}
+#aiDialog select,#aiDialog input[type=number],#aiDialog input[type=text],#aiDialog textarea{width:100%;padding:7px 9px;border:1px solid #e2d7cc;border-radius:8px;background:#fff;font-size:13px;color:#3a3029;line-height:1.45;cursor:pointer;box-shadow:none}
+#aiDialog textarea{cursor:text;resize:none;min-height:56px;line-height:1.55}
+#aiDialog select:focus,#aiDialog input:focus,#aiDialog textarea:focus{outline:2px solid #e7b1a4;outline-offset:0;border-color:#bd3026}
+.ai-row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}
+.ai-grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;align-items:end}
+.ai-row2 label,.ai-grid3 label{margin-top:8px}
+.ai-checks{display:flex;flex-direction:column;gap:6px;margin-top:9px}
+#aiDialog .ai-check{display:flex;align-items:flex-start;gap:8px;margin:0;padding:8px 10px;border:1px solid #efe4d9;border-radius:10px;background:#fff;font-weight:500;cursor:pointer}
+#aiDialog .ai-check input{width:15px;height:15px;margin:2px 0 0;accent-color:#bd3026;flex:0 0 auto;cursor:pointer}
+.ai-check span{display:block;min-width:0}
+.ai-check span b{display:block;font-size:12.5px;color:#3a3029;font-weight:700;line-height:1.35}
+.ai-check span small{display:block;font-size:11px;color:#918377;font-weight:400;line-height:1.45;margin-top:1px}
+.ai-adv{margin:10px 0 0;font-size:12px;color:#8b7c70;border-top:1px dashed #eadfd4;padding-top:9px}
+.ai-adv summary{cursor:pointer;font-size:12px;color:#8c7262;font-weight:600;list-style-position:inside}
+.ai-adv[open] summary{color:#b13a2c;margin-bottom:2px}
+.ai-generate{width:100%;margin-top:12px;padding:11px 12px!important;font-size:15px!important;font-weight:700!important;border:none!important;border-radius:11px!important;background:linear-gradient(135deg,#bd3026,#9a2118)!important;color:#fff!important;box-shadow:0 6px 18px #bd302638;letter-spacing:.6px;cursor:pointer}
+.ai-generate:hover{filter:brightness(1.07);color:#fff!important}
+.ai-generate:disabled{opacity:.62;cursor:wait;filter:saturate(.75)}
+.ai-progress{margin-top:10px;background:#fff;border:1px solid #f0e1d4;border-radius:10px;padding:9px 11px;font-size:12px;color:#6d5a4e}
+.ai-progress .ai-bar{height:5px;border-radius:99px;background:#f2e4da;overflow:hidden;margin-bottom:6px}
+.ai-progress .ai-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#d9573a,#bd3026);transition:width .25s linear}
+.ai-progress .ai-status{display:flex;justify-content:space-between;gap:10px}
+.ai-progress #aiTimer{color:#a78c7c;font-variant-numeric:tabular-nums;flex:0 0 auto}
+.ai-error{margin:9px 0 0;padding:8px 10px;border-radius:9px;background:#fdeeea;border:1px solid #f1c4b9;color:#a12c1d;font-size:12px;line-height:1.55;overflow-wrap:anywhere}
+.ai-note{margin:9px 0 0;font-size:11px;color:#a2958a;line-height:1.55}
+/* results */
+.ai-results{display:flex;flex-direction:column;min-height:0;min-width:0;overflow-y:auto;padding:14px 20px 16px;background:#fffdfb}
+.ai-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;height:100%;color:#8b7c70;padding:16px 10px}
+.ai-empty .ai-emptyicon{width:82px;height:82px;border-radius:24px;background:linear-gradient(135deg,#fff0e5,#fbe1d3);display:grid;place-items:center;font-size:40px;margin-bottom:12px;box-shadow:inset 0 0 0 1px #f3d7c8}
+.ai-empty h3{margin:0 0 5px;color:#8f2a20;font:700 20px/1.3 "Songti SC","Noto Serif CJK SC","SimSun",serif;letter-spacing:1px}
+.ai-empty p{margin:0;font-size:12.5px;line-height:1.7;max-width:540px}
+.ai-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;max-width:760px;margin-top:18px;text-align:left}
+.ai-step{background:#fbf6f0;border:1px solid #f0e4d8;border-radius:12px;padding:11px 11px 9px}
+.ai-step i{font-style:normal;font-size:18px;display:block;margin-bottom:3px}
+.ai-step b{display:block;color:#a23225;font-size:12.5px;margin-bottom:2px}
+.ai-step span{display:block;font-size:11px;color:#8a7b70;line-height:1.5}
+#aiResult{display:flex;flex-direction:column;gap:10px;min-height:0;flex:1 1 auto}
+.ai-resultgrid{display:grid;grid-template-columns:minmax(0,1fr) 268px;gap:16px;min-height:0;flex:1 1 auto}
+.ai-left{display:flex;flex-direction:column;gap:8px;min-width:0;min-height:0}
+.ai-tabs{display:flex;gap:7px;overflow-x:auto;padding:2px 1px 4px;flex:0 0 auto;scrollbar-width:thin}
+.ai-tab{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 6px 5px;border:1.5px solid #eee3d8;border-radius:10px;background:#fff;cursor:pointer;font-size:11px;color:#7a6b60;min-width:68px;transition:border-color .12s,background .12s;font-weight:500;line-height:1.3}
+.ai-tab img{width:50px;height:50px;object-fit:contain;border-radius:6px;background:#f6f0e9;display:block}
+.ai-tab:hover{border-color:#e0a99c;background:#fffaf6}
+.ai-tab.active{border-color:#bd3026;color:#bd3026;background:#fff5ef;box-shadow:0 0 0 2px #bd302614;font-weight:700}
+.ai-preview{position:relative;flex:1 1 auto;min-height:250px;border-radius:16px;background:radial-gradient(#e4d9ca .8px,transparent 1px) 0 0/14px 14px,#f4eee6;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:zoom-in;border:1px solid #efe5da}
+.ai-preview img{max-width:100%;max-height:100%;width:auto;height:auto;display:block;object-fit:contain;border-radius:3px;box-shadow:0 6px 24px #3c24131c;background:#fff}
+.ai-zoomhint{position:absolute;right:10px;bottom:8px;font-size:11px;color:#8b7c70;background:#ffffffd9;border-radius:999px;padding:2px 8px;pointer-events:none;box-shadow:0 1px 3px #0000000d}
+.ai-caption{font-size:12px;color:#7c6d62;line-height:1.55;min-height:36px;flex:0 0 auto}
+.ai-warnings{font-size:12px;background:#fff7e8;border:1px solid #f2dfb8;color:#8a5a15;border-radius:10px;padding:7px 10px;line-height:1.55;flex:0 0 auto}
+.ai-warnings b{display:block;font-size:11.5px;margin-bottom:2px;color:#9a6418}
+.ai-warnings div{padding-left:12px;position:relative}
+.ai-warnings div:before{content:"•";position:absolute;left:2px}
+.ai-right{display:flex;flex-direction:column;gap:8px;min-height:0;overflow-y:auto;padding-right:2px}
+.ai-side-title{font:700 13px/1.3 system-ui;color:#342b25;display:flex;align-items:center;gap:6px;margin:1px 0 0;flex:0 0 auto}
+.ai-side-title small{font-weight:400;color:#a09286;font-size:11px;margin-left:auto}
+.ai-metrics{display:grid;grid-template-columns:1fr 1fr;gap:7px;flex:0 0 auto}
+.ai-metric{background:#fbf7f2;border:1px solid #f0e6db;border-radius:10px;padding:6px 9px 6px;min-width:0;overflow:hidden}
+.ai-metric small{display:block;font-size:10.5px;color:#94867a;line-height:1.3;margin:0}
+.ai-metric small.ai-sub{font-size:10.5px;color:#9a8b7f;line-height:1.35;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ai-metric b{display:block;font-size:13.5px;color:#3b2f27;line-height:1.4;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ai-metric b em{font-style:normal;font-size:11px;color:#9a8b7f;font-weight:500}
+.ai-metric b.ok{color:#2c7a4b}
+.ai-metric b.warn{color:#b1531a}
+.ai-metric.wide{grid-column:span 2}
+.ai-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:3px;flex:0 0 auto}
+.ai-actions button{padding:8px 8px!important;font-size:12.5px!important;border-radius:9px;font-weight:600;line-height:1.4}
+.ai-actions #aiLoad{grid-column:span 2;padding:11px 10px!important;font-size:14px!important;background:linear-gradient(135deg,#bd3026,#9a2118)!important;color:#fff!important;border:none!important;box-shadow:0 5px 14px #bd302630;letter-spacing:.4px}
+.ai-actions #aiLoad:hover{filter:brightness(1.07);color:#fff!important}
+.ai-actions #aiPng,.ai-actions #aiSvg{background:#fff;border:1px solid #e6d9cc;color:#6d584a}
+.ai-actions #aiPng:hover,.ai-actions #aiSvg:hover{border-color:#d89b8d;color:#b23023;background:#fff8f4}
+.ai-actions #aiCompare{grid-column:span 2;background:#faf6f0;border:1px solid #eadfd4;color:#745f52;font-weight:500}
+.ai-actions #aiCompare:hover{background:#f5eee5;color:#a12d21;border-color:#dfc2b5}
+.ai-actions #aiCompare.on{background:#fff1ea;border-color:#e4a999;color:#b23023;font-weight:700}
+.ai-promptbox{font-size:11.5px;color:#86776c;line-height:1.55;flex:0 0 auto}
+.ai-promptbox summary{font-size:11.5px;color:#9a8070;margin:0;cursor:pointer}
+.ai-promptbox p{margin:5px 0 0;font-size:11.5px;color:#7a6a5e;overflow-wrap:anywhere}
+.ai-paramchips{display:flex;flex-wrap:wrap;gap:4px;margin:5px 0 0}
+.ai-paramchips span{font-size:10.5px;background:#f6f0e9;color:#7e6c5e;border-radius:999px;padding:1px 7px}
+.ai-lightbox{position:fixed;inset:0;z-index:90;background:#1b1310e0;display:flex;align-items:center;justify-content:center;padding:28px;cursor:zoom-out}
+.ai-lightbox[hidden]{display:none!important}
+.ai-lightbox img{max-width:94vw;max-height:92vh;border-radius:6px;box-shadow:0 20px 60px #000a;background:#fff}
+.ai-lightbox span{position:fixed;top:16px;right:24px;color:#fff;font-size:13px;opacity:.85}
+@media (max-width:1180px){.ai-body{grid-template-columns:330px minmax(0,1fr)}.ai-resultgrid{grid-template-columns:minmax(0,1fr) 232px;gap:12px}.ai-title p{display:none}}
+@media (max-width:980px){.ai-body{grid-template-columns:310px minmax(0,1fr);height:min(800px,calc(94vh - 70px))}.ai-resultgrid{display:flex;flex-direction:column;overflow:visible}.ai-right{overflow:visible}.ai-results{overflow-y:auto}.ai-preview{min-height:300px;flex:0 0 auto;height:min(46vh,430px)}.ai-steps{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:780px){.ai-body{display:flex;flex-direction:column;height:auto;max-height:calc(94vh - 70px);overflow-y:auto}.ai-controls{overflow:visible;border-right:0;border-bottom:1px solid #eee3d8}.ai-results{overflow:visible}.ai-head{padding:12px 14px}.ai-title h2{font-size:18px}}
+/*AI-PAPERCUT-CSS-END*/
+</style>
+<header><span id=seal>✂</span><strong>纸上生花</strong><small>交互式剪纸设计</small><small id=status></small><span class=grow></span><!--AI-PAPERCUT-ENTRY-START--><button id="aiEntry" class="ai-headbtn" type="button" title="用深度学习把照片变成可剪的传统剪纸"><i>🧠</i> AI 图生剪纸 · 深度学习</button><!--AI-PAPERCUT-ENTRY-END--><button id="realEntry" class="ai-headbtn real-headbtn" type="button" title="写实风格图生剪纸（FLUX.2 klein 4B）"><i>🎨</i> 写实图生 · FLUX.2 klein</button><button id=openProject>打开</button><input hidden id=project type=file accept=".jc,.json"><button id=saveProject>存工程</button><button id=preview>预览</button><button id=undo>↶ 撤销</button><button id=redo>↷ 重做</button><button id=svg>导出 SVG</button><button class=primary id=png>↓ 导出 PNG</button></header>
+<main><aside><h3 style="color:var(--r);font-size:18px">✦　AI 自由创作</h3>
+<label for=t2iMode>创作方式</label><select id=t2iMode><option value=free selected>自由富场景 + 保语义折剪（默认）</option><option value=native>原生团花 · 模型手绘花边（可选）</option></select>
+<label>描述你的剪纸作品</label><textarea id=idea rows=3 placeholder="描述你想剪的画面，如：元宵灯会，小女孩提着鲤鱼灯跑过石桥……"></textarea>
+<div class=row id=freeRandomRow><small>灵感</small><button id=random style="padding:4px 9px">⟳ 换个主题</button></div>
+<div id=freeShapeBox><label>构图</label><select id=shape><option>圆形团花</option><option>方形窗花</option><option>左右对称</option><option selected>自由构图</option></select></div>
+<label>剪纸风格</label><select id=styleChoice><option>传统民俗 · 细腻繁花</option><option>北方剪纸 · 粗犷朴拙</option><option>现代极简 · 大块留白</option></select>
+<div id=t2iNative hidden>
+  <div class=row style="gap:6px;margin-top:7px"><label for=t2iTheme style="margin:0;flex:0 0 auto">主题灵感</label><select id=t2iTheme style="flex:1;min-width:80px"></select><button type=button id=t2iRandom class=mini style="padding:4px 8px">⟳</button></div>
+  <label for=t2iShape>原生构图</label><select id=t2iShape><option>圆形团花</option><option>方形窗花</option><option>自由构图</option></select>
+  <label for=t2iSym>对称方式（文字引导·近似）</label><select id=t2iSym><option value=rot>旋转对称（辐射）</option><option value=lr>左右对称</option><option value=tb>上下对称</option><option value=c180>中心对称（180°）</option><option value=none>不指定对称</option></select>
+  <label for=t2iRing>外圈纹样</label><select id=t2iRing><option value=lotus>莲花与卷草</option><option value=zhi>牡丹梅花与卷草</option><option value=chrys>菊花枝叶与卷草</option><option value=geo>回纹与连珠</option></select>
+  <p id=t2iWarn>可选实验模式：由模型绘制外圈花边，适合对称装饰题材；可能出现元素复制（如“一只虎→两只”）或断片，复杂叙事/计数场景请用默认模式。</p>
+  <details id=t2iPromptBox><summary>提示词预览 <span style="font-weight:400;font-size:10.5px">（上限 5000 字）</span></summary><p id=t2iPromptPreview></p></details>
+</div>
+<div id=tradFinishBox><label>传统成形 · 外轮廓与对称</label>
+<label style="margin:0;display:flex;align-items:center;gap:4px;white-space:nowrap"><input id=finishOn type=checkbox> AI 自动成形</label>
+<div class=row style="gap:6px;align-items:center;flex-wrap:wrap;margin-top:4px"><label style="margin:0;display:flex;align-items:center;gap:3px;white-space:nowrap"><input id=finishBorder type=checkbox> 外轮廓</label><label style="margin:0;display:flex;align-items:center;gap:3px;white-space:nowrap"><input id=finishSym type=checkbox> 对称折叠</label><select id=finishFold style="flex:1;min-width:70px;padding:5px 4px"><option value=0>自动折数</option><option value=6>六折</option><option value=8>八折</option><option value=10>十折</option><option value=12>十二折</option></select></div>
+<div class=row style="margin-top:4px"><select id=finishKeep title="保语义：中央主景保持原样，只把外圈折成 n 重对称边饰；全幅：整幅折叠成纯纹样" style="flex:1;padding:5px 4px"><option value=1>保语义折剪 · 主景 + 折边</option><option value=0>全幅折叠 · 纯纹样</option></select></div>
+<div class=row style="margin-top:6px"><button class=mini id=finishApply>✂ 当前图层重新成形</button><button class=mini id=finishClear>还原未成形</button></div>
+<small id=finishInfo>当前图层未成形</small></div>
+<label>运行设备</label><select id=device><option value=cpu>CPU · 通用模式</option><option value=gpu selected>NVIDIA 显卡 · Vulkan</option></select>
+<label>生成尺寸与采样步数</label><div class=row><select id=resolution><option>512</option><option>640</option><option>768</option><option>1024</option></select><select id=steps><option value=8>8 步</option><option value=4>4 步</option><option value=10>10 步</option></select></div>
+<label>随机种子（留空每次不同）</label><input id=seed type=number min=0 max=2147483647 class=full style="padding:8px;border:1px solid #ddd;border-radius:6px">
+<label>生成方案 · 多种子选优</label><select id=batch><option value=1>单张</option><option value=2>两张对比 · 两个种子</option><option value=4>四张对比 · 四个种子</option></select><div id=variants class=pair></div>
+<button class="primary full" id=create>✦　AI 自由生成</button><p id=msg role=status></p><div id=t2iCheck hidden></div><button id=source class=full hidden>保存最近的模型原图</button><!--AI-PAPERCUT-ASIDE-START--><div class="aiAsideCard"><h3>AI 图生剪纸</h3><button type="button" class="aiOpen">上传照片生成 →</button></div><!--AI-PAPERCUT-ASIDE-END--><div class="aiAsideCard realAsideCard"><h3>写实图生剪纸 <em>FLUX.2 klein</em></h3><button type="button" class="realOpen">参考照片 · 写实重绘 →</button></div><hr><h3>从照片制作</h3><button id=photo class=full>＋　导入本地图片</button><input type=file hidden id=file accept="image/png,image/jpeg,image/webp">
+<label>明暗阈值 <output id=val></output></label><input id=threshold type=range min=1 max=254 value=155><label><input id=invert type=checkbox> 反转明暗</label></aside>
+<section><nav id=tools><button class=active>⌖ 选区</button><button>✂ 镂空</button><button>╱ 连接</button><button>◇ 柳叶刀</button><button id=pen>✒ 钢笔</button><button id=wand>✧ 魔棒</button><button id=pull>⤴ 拉形</button></nav><div id=stage><canvas id=paper width=1024 height=1024></canvas></div><div id=bar class=row><button id=minus>−</button><button id=fit>100%</button><button id=plus>＋</button><button id=move>移动变换</button><button id=mesh>网格变形</button><button id=accept hidden>应用</button><button id=cancel hidden>取消</button></div><div id=pullBar hidden>影响半径　<input aria-label="影响半径" type=range min=24 max=480 step=4 value=200 id=reach>　<output id=reachVal></output><button class=mini id=pin>固定点</button> <button class=mini id=unpin>清除</button></div><div id=actions hidden><button id=closePath>闭合路径</button> <button id=dropNode>删除锚点</button> <button id=cutArea>选区镂空</button> <button id=fillArea>选区补纸</button> <button id=clearArea>取消选区</button></div><footer><span id=tip>点击红纸选择区域</span><span>1024 × 1024</span></footer></section>
+<aside><div id=tabs><button>造型</button><button>纹样</button><button>图层</button><button>检测</button></div>
+<div class=panel id=p0><h3>刀法与对称</h3><select id=knife><option>柳叶刀</option><option>月牙刀</option><option>水滴刀</option><option>锯齿刀</option><option>连珠刀</option></select><select id=sym><option value=1>不对称 · 自由绘制</option><option value=-1>左右镜像</option><option value=-2>上下镜像</option><option value=4>四折</option><option value=6>六折</option><option value=8>八折</option></select><div id=brush></div>
+<hr style="margin:3px 0"><b>局部变换</b>
+<label>旋转角度 <output id=degV></output></label><input type=range min=-180 max=180 value=0 id=deg>
+<label>缩放比例 <output id=scaleV></output></label><input type=range min=10 max=300 value=100 id=scale>
+<div class=pair><button id=flip>水平翻转</button><button id=copy>复制到新层</button></div>
+<b>边缘精修</b><div class=row><button id=smooth>平滑</button><button id=grow>增粗</button><button id=thin>变细</button></div><hr style="margin:12px 0"><b>阴阳刻</b><div class=row><button id=yinyang class=full title="在保留外轮廓内翻转留纸与镂空">☯ 阴阳刻转换</button></div><small id=yinyangInfo hidden></small>
+</div><div id=p1 hidden class=panel><b>沿钢笔曲线排列</b><select id=stamp></select><label>纹样大小 <output id=stampSizeV></output></label><input type=range id=stampSize min=8 max=120 value=36>
+<div class=pair><button id=trailCut>沿线剪去</button><button id=trailInk>沿线补纸</button></div><h3>要素预分割</h3><button id=split class=full>重新分割</button><div id=parts></div><button class=full id=box style="margin-top:9px">▧　框选区域</button><hr>
+<h3>替换纹样</h3><div class=grid id=patterns></div><label>纹样间距 <output id=spacingV></output></label><input type=range min=18 max=100 id=spacing value=45>
+</div><div class=panel hidden id=p2><b>图层</b><div class=pair><button id=add>＋ 空白层</button><button id=merge>合并可见层</button></div><div id=layers></div><button id=recover>恢复浏览器草稿</button><b>历史记录 · 最近 16 步</b><div id=timeline></div></div>
+<div class=panel hidden id=p3><h3>当前图层 · 工艺检测</h3><label>目标宽度 <output id=widthV></output></label><input type=range min=3 max=21 step=2 value=7 id=width>
+<button id=inspect>检查细线</button><button id=fix>加固标记区域</button><div id=stats></div><div id=brushInner><label>笔触宽度 <output id=sizeV></output></label><input type=range min=2 max=80 value=16 id=size><div class=row id=tone style="margin:16px 0"></div></div><button id=check class=full>检查断开的纸片</button><label style="display:flex;align-items:center;gap:6px;margin:8px 2px 2px"><input id=autobridge type=checkbox checked> <span>生成 / 载入 / 调阈值时自动连通</span></label><button id=bridge class=full style="margin-top:7px">自动补桥 · 自然曲线</button><p id=result></p><button id=reset class=full>清空画布</button></div></aside></main>
+<!--AI-PAPERCUT-DIALOG-START-->
+<dialog id="aiDialog" aria-label="AI 图生剪纸 · 深度学习">
+<div class="ai-shell">
+  <div class="ai-head">
+    <div class="ai-title">
+      <span class="ai-badge">🧠</span>
+      <div>
+        <h2>AI 图生剪纸<em>深度学习</em></h2>
+        <p>照片重绘 · 连通优化 · 矢量输出</p>
+      </div>
+    </div>
+    <button type="button" class="ai-close" id="aiClose" title="关闭" aria-label="关闭">✕</button>
+  </div>
+  <div class="ai-body">
+    <div class="ai-controls">
+      <div class="ai-upload" id="aiDrop" role="button" tabindex="0" aria-label="上传照片">
+        <input type="file" id="aiFile" accept="image/jpeg,image/png,image/webp">
+        <div id="aiUpEmpty"><span class="ai-upicon">🖼️</span><b>点击或拖入一张照片</b>JPEG / PNG / WebP</div>
+        <div id="aiUpPrev" hidden>
+          <img id="aiSrcImg" alt="已选照片预览">
+          <div class="ai-upmeta"><b id="aiSrcName"></b><small id="aiSrcMeta"></small><button type="button" class="mini" id="aiChangeFile">更换图片</button></div>
+        </div>
+      </div>
+
+      <label for="aiDesc">补充描述<span class="ai-opt">可选</span></label>
+      <textarea id="aiDesc" rows="2" maxlength="120" placeholder="可选：描述照片主体"></textarea>
+
+      <div class="ai-row2">
+        <div><label for="aiMode">刻法</label>
+          <select id="aiMode">
+            <option value="smart" selected>智能</option>
+            <option value="yinyang">阴阳结合</option>
+            <option value="yang">阳刻</option>
+            <option value="yin">阴刻</option>
+          </select>
+        </div>
+        <div><label for="aiDeco">纹样细节 <output id="aiDecoV">62%</output></label><input type="range" id="aiDeco" min="20" max="100" step="1" value="62"></div>
+      </div>
+
+      <label for="aiStrength">艺术化程度 <output id="aiStrengthV">0.90</output></label>
+      <input type="range" id="aiStrength" min="0.70" max="0.96" step="0.01" value="0.90">
+
+      <div class="ai-checks">
+        <label class="ai-check"><input type="checkbox" id="aiRemoveBg" checked><span><b>去除背景</b></span></label>
+        <label class="ai-check"><input type="checkbox" id="aiForce" checked><span><b>强制连通</b></span></label>
+      </div>
+
+      <div class="ai-grid3">
+        <div><label for="aiMinW">最小线宽 mm</label><input type="number" id="aiMinW" value="0.6" min="0.2" max="3" step="0.1"></div>
+        <div><label for="aiMinH">最小镂空 mm</label><input type="number" id="aiMinH" value="1.5" min="0.2" max="6" step="0.1"></div>
+        <div><label for="aiSizeCm">成品边长 cm</label><input type="number" id="aiSizeCm" value="21" min="5" max="60" step="1"></div>
+      </div>
+
+      <div class="ai-row2">
+        <div><label for="aiPaper">纸色</label>
+          <select id="aiPaper">
+            <option value="#c9271c" selected>中国红</option>
+            <option value="#942034">朱砂红</option>
+            <option value="#262321">墨黑</option>
+            <option value="#b8862b">泥金</option>
+            <option value="#f4ede0">素白</option>
+          </select>
+        </div>
+        <div><label for="aiBg">背景色</label>
+          <select id="aiBg">
+            <option value="#fffdf7" selected>米白宣纸</option>
+            <option value="#ffffff">纯白</option>
+            <option value="#20242b">墨蓝展板</option>
+            <option value="#efe7d8">暖麻</option>
+            <option value="transparent">透明输出</option>
+          </select>
+        </div>
+      </div>
+
+      <details class="ai-adv">
+        <summary>高级参数</summary>
+        <label for="aiBridge">自动搭桥强度 <output id="aiBridgeV">1.00</output></label>
+        <input type="range" id="aiBridge" min="0.5" max="2.0" step="0.05" value="1.0">
+        <div class="ai-grid3">
+          <div><label for="aiSeed">随机种子</label><input type="number" id="aiSeed" min="0" max="2147483647" placeholder="随机" value=""></div>
+          <div><label for="aiSteps">采样步数</label><select id="aiSteps"><option value="8" selected>8 步</option><option value="6">6 步</option><option value="10">10 步</option><option value="12">12 步</option></select></div>
+          <div><label for="aiSize">生成尺寸</label><select id="aiSize"><option value="768" selected>768 px</option><option value="1024">1024 px</option><option value="640">640 px</option></select></div>
+        </div>
+      </details>
+
+      <button type="button" class="primary ai-generate" id="aiGenerate">✦　生成 AI 剪纸</button>
+      <div class="ai-progress" id="aiProgress" hidden>
+        <div class="ai-bar"><i id="aiBarFill"></i></div>
+        <div class="ai-status"><span id="aiStage">准备中…</span><span id="aiTimer">0.0s</span></div>
+      </div>
+      <p class="ai-error" id="aiError" role="alert" hidden></p>
+      
+    </div>
+
+    <div class="ai-results" id="aiResults">
+      <div class="ai-empty" id="aiEmpty">
+        <div class="ai-emptyicon">✂️</div>
+        <h3>上传照片，生成 AI 剪纸</h3>
+      </div>
+      <div id="aiResult" hidden>
+        <div class="ai-resultgrid">
+          <div class="ai-left">
+            <div class="ai-tabs" id="aiStageTabs" aria-label="处理阶段"></div>
+            <div class="ai-preview" id="aiPreview" title="点击查看大图"><img id="aiMainImg" alt="AI 剪纸成品预览"><span class="ai-zoomhint">点击查看大图 🔍</span></div>
+            <div class="ai-caption" id="aiCaption"></div>
+          </div>
+          <div class="ai-right">
+            <div class="ai-side-title">成品指标 <small id="aiSideSub"></small></div>
+            <div class="ai-metrics" id="aiMetrics"></div>
+            <div class="ai-actions">
+              <button type="button" class="primary" id="aiLoad">载入画布精修</button>
+              <button type="button" id="aiPng">↓ 导出 PNG</button>
+              <button type="button" id="aiSvg">↓ 导出 SVG</button>
+              <button type="button" id="aiCompare">对比传统模式</button>
+            </div>
+            <div class="ai-promptbox" id="aiPromptBox"></div>
+          </div>
+        </div>
+        <div class="ai-warnings" id="aiWarnings" hidden></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="ai-lightbox" id="aiLightbox" hidden><img id="aiLightboxImg" alt="大图预览"><span>点击任意位置或按 Esc 关闭</span></div>
+</dialog>
+<!--AI-PAPERCUT-DIALOG-END-->
+<style id="t2i-native-style">
+#t2iMode{background:#fff8f4;border-color:#e6b9a8;font-weight:600}
+#t2iNative[hidden],#freeShapeBox[hidden],#tradFinishBox[hidden],#freeRandomRow[hidden]{display:none!important}
+#t2iNative .row{margin-top:4px}
+#t2iNative label{margin:7px 0 3px}
+#t2iWarn{font-size:11px;line-height:1.55;color:#8a5f1a;background:#fff7e8;border:1px solid #f0ddb8;border-radius:9px;padding:6px 8px;margin:6px 0 4px}
+#t2iPromptBox{margin-top:5px;font-size:11.5px;color:#7b6b5f}
+#t2iPromptBox summary{cursor:pointer;color:#8b6b57;font-weight:600;font-size:11.5px}
+#t2iPromptBox p{margin:4px 0 0;line-height:1.55;max-height:130px;overflow:auto;background:#fbf7f2;border:1px solid #eee3d8;border-radius:8px;padding:6px 7px;white-space:pre-wrap;word-break:break-word}
+#variants button small{display:block;font-size:10.5px;line-height:1.4;color:#7a6b60;margin-top:2px}
+#variants button.rec{border-color:#bd3026;box-shadow:0 0 0 2px #bd30262a;background:#fff4ee}
+#variants button.rec small{color:#a72b20;font-weight:600}
+#t2iCheck{margin:7px 0 2px;padding:8px 10px;border:1px solid #f0dfd2;border-radius:10px;background:#fbf8f3;font-size:12px;line-height:1.65;color:#5d4d42}
+#t2iCheck div{padding:1px 0}
+#t2iCheck b{color:#6b4d3b;margin-right:3px}
+.t2i-ok{color:#2c7a4b;font-weight:700}.t2i-mid{color:#b1531a;font-weight:700}.t2i-bad{color:#b23023;font-weight:700}
+</style>
+<style id="real-style">
+/* ===== 写实图生剪纸 · FLUX.2 klein 4B ===== */
+#realDialog{width:min(1280px,95vw);max-width:none;max-height:94vh;padding:0;margin:auto;border:0;border-radius:22px;background:#fffdfb;color:#322d29;box-shadow:0 30px 90px #2a120866,0 0 0 1px #eadfd4;overflow:hidden;font:14px/1.5 system-ui,"Microsoft YaHei",sans-serif}
+#realDialog::backdrop{background:#1b1310b8;backdrop-filter:blur(4px)}
+#realDialog[open]{display:block}
+#realDialog [hidden]{display:none!important}
+#realDialog *{box-sizing:border-box}
+#realDialog label{display:block;margin:9px 0 4px;font-size:12px;color:#65574d;font-weight:600;line-height:1.4}
+#realDialog output{float:right;color:#bd3026;font-weight:700;font-variant-numeric:tabular-nums}
+#realDialog input[type=range]{width:100%;height:5px;margin:5px 0 2px;accent-color:#bd3026;cursor:pointer;padding:0;background:transparent;border:0}
+#realDialog select,#realDialog input[type=number],#realDialog textarea{width:100%;padding:7px 9px;border:1px solid #e2d7cc;border-radius:8px;background:#fff;font-size:13px;color:#3a3029;line-height:1.45;font-family:inherit}
+#realDialog textarea{cursor:text;resize:none;min-height:62px;line-height:1.55}
+#realDialog select:focus,#realDialog input:focus,#realDialog textarea:focus{outline:2px solid #e7b1a4;outline-offset:0;border-color:#bd3026}
+#realDialog .ai-check{display:flex;align-items:flex-start;gap:8px;margin:0;padding:8px 10px;border:1px solid #efe4d9;border-radius:10px;background:#fff;font-weight:500;cursor:pointer}
+#realDialog .ai-check input{width:15px;height:15px;margin:2px 0 0;accent-color:#bd3026;flex:0 0 auto;cursor:pointer}
+#realDialog .ai-row2 label{margin-top:8px}
+#realDialog .ai-grid3 label{margin-top:8px}
+#realUpEmpty{text-align:center;padding:13px 10px;color:#8a7a6c;font-size:12px;line-height:1.65}
+#realUpEmpty b{display:block;color:#b13a2c;font-size:14px;margin-bottom:1px;font-weight:700}
+#realUpPrev{display:flex;align-items:center;gap:12px;padding:10px 12px;width:100%}
+#realPrevImg{width:86px;height:86px;object-fit:contain;border-radius:10px;border:1px solid #eadfd4;background:#f5efe8;flex:0 0 auto}
+.real-upmeta{flex:1;min-width:0}
+.real-upmeta b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#3c2f27}
+.real-upmeta small{display:block;font-size:11px;margin:2px 0 6px;color:#93857a;line-height:1.45}
+.real-upmeta button{padding:4px 9px;font-size:11.5px;border-radius:7px}
+.real-engine{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px;padding:7px 10px;border-radius:9px;background:#fff4ec;border:1px solid #f0d8ca;font-size:11.5px;color:#7a5c4d}
+.real-engine b{color:#9a2c21;font-size:12px}
+#realReady{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#realReady.ok{color:#2c7a4b;font-weight:600}
+#realReady.bad{color:#b1531a;font-weight:600}
+.real-checks{display:flex;flex-direction:column;gap:6px;margin-top:9px}
+.real-generate{width:100%;margin-top:12px;padding:11px 12px!important;font-size:15px!important;font-weight:700!important;border:none!important;border-radius:11px!important;background:linear-gradient(135deg,#bd3026,#9a2118)!important;color:#fff!important;box-shadow:0 6px 16px #bd302630;cursor:pointer}
+.real-generate:hover{filter:brightness(1.07)}
+.real-generate:disabled{opacity:.62;cursor:wait;filter:saturate(.75)}
+.real-tier{margin:5px 0 0;font-size:11px;color:#a2846f;line-height:1.5}
+.real-tier b{color:#b04532;font-weight:600}
+.real-note{margin:8px 0 0;font-size:11px;color:#a2958a;line-height:1.5}
+.real-result{display:flex;flex-direction:column;gap:10px;min-height:0;flex:1 1 auto}
+.real-variants{display:flex;gap:8px;flex-wrap:wrap;flex:0 0 auto}
+.real-variants button{padding:4px;border-radius:10px;border:1.5px solid #eee3d8;background:#fff;cursor:pointer;width:96px}
+.real-variants button.active{border-color:#bd3026;background:#fff8f4;box-shadow:0 0 0 2px #bd302614}
+.real-variants img{width:100%;height:74px;object-fit:contain;display:block;border-radius:6px;background:#f7f1e8}
+.real-variants span{display:block;font-size:10.5px;color:#7a6b60;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.real-preview{position:relative;flex:1 1 auto;min-height:260px;border-radius:16px;background:radial-gradient(#e4d9ca .8px,transparent 1px) 0 0/14px 14px,#f4eee6;display:flex;align-items:center;justify-content:center;overflow:hidden;border:1px solid #eadfd4;padding:10px}
+.real-preview img{max-width:100%;max-height:100%;width:auto;height:auto;display:block;object-fit:contain;border-radius:4px;box-shadow:0 6px 24px #3c24131c;background:#fff}
+.real-meta{font-size:12px;color:#7c6d62;line-height:1.5;flex:0 0 auto;min-height:18px}
+.real-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:0 0 auto}
+.real-actions button{padding:9px 10px!important;border-radius:10px!important;font-size:13px!important;font-weight:700!important;cursor:pointer;line-height:1.4}
+.real-actions #realLoad{grid-column:span 2;background:linear-gradient(135deg,#bd3026,#9a2118)!important;color:#fff!important;border:none!important;box-shadow:0 5px 14px #bd302630}
+.real-actions #realLoad:hover{filter:brightness(1.07)}
+.real-actions #realDownload{grid-column:span 2;background:#fff;border:1px solid #e6d9cc;color:#6d584a}
+.real-actions #realDownload:hover{border-color:#d89b8d;color:#b23023;background:#fff8f4}
+.real-badge{background:#f8dfae;color:#7a2416}
+.real-lightbox{position:fixed;inset:0;z-index:95;background:#1b1310e0;display:flex;align-items:center;justify-content:center;padding:28px;cursor:zoom-out}
+.real-lightbox[hidden]{display:none!important}
+.real-lightbox img{max-width:94vw;max-height:92vh;border-radius:6px;box-shadow:0 20px 60px #000a;background:#fff}
+.real-lightbox span{position:fixed;top:16px;right:24px;color:#fff;font-size:13px;opacity:.85}
+
+.real-headbtn{background:linear-gradient(135deg,#8a2b4e,#c04d6e)!important;box-shadow:0 3px 12px #8a2b4e40!important}
+.real-headbtn:hover{background:linear-gradient(135deg,#74213f,#aa3d5d)!important}
+.realAsideCard{margin-top:8px;background:linear-gradient(135deg,#fff1f5,#fbe3ea);border-color:#efc9d4}
+.realAsideCard h3{color:#8a2b4e}
+.realAsideCard h3 em{font-style:normal;font-size:10.5px;background:#f8dfae;color:#7a2416;padding:2px 6px;border-radius:999px;letter-spacing:.3px}
+.realAsideCard button{color:#8a2b4e;border-color:#e7bfcd}
+.realAsideCard button:hover{background:#9a3358;color:#fff;border-color:#9a3358}
+
+</style>
+<dialog id="realDialog" aria-label="写实图生剪纸 · FLUX.2 klein 4B">
+<div class="ai-shell">
+  <div class="ai-head">
+    <div class="ai-title">
+      <span class="ai-badge">🎨</span>
+      <div>
+        <h2>写实图生剪纸<em>FLUX.2 klein 4B</em></h2>
+        <p>参考照片 · 文字描述 · 写实红纸质感</p>
+      </div>
+    </div>
+    <button type="button" class="ai-close" id="realClose" title="关闭" aria-label="关闭">✕</button>
+  </div>
+  <div class="ai-body">
+    <div class="ai-controls">
+      <div class="ai-upload" id="realDrop" role="button" tabindex="0" aria-label="上传参考照片">
+        <input type="file" id="realFile" accept="image/jpeg,image/png,image/webp">
+        <div id="realUpEmpty"><span class="ai-upicon">🖼️</span><b>点击或拖入一张参考照片</b>JPEG / PNG / WebP</div>
+        <div id="realUpPrev" hidden>
+          <img id="realPrevImg" alt="已选参考图预览">
+          <div class="real-upmeta"><b id="realSrcName"></b><small id="realSrcMeta"></small><button type="button" class="mini" id="realChangeFile">更换图片</button></div>
+        </div>
+      </div>
+      <div class="real-engine"><b>FLUX.2 klein 4B</b><span id="realReady">正在检查本地模型…</span></div>
+
+      <label for="realDesc">描述你的写实剪纸作品</label>
+      <textarea id="realDesc" rows="2" maxlength="180" placeholder="描述想保留与强调的主体、动作、纹样细节">保留参考图主体的轮廓、姿态和位置，将内部细节改成简洁流畅的镂空纹样。</textarea>
+
+      <div class="ai-row2">
+        <div><label for="realPriority">保留重点</label>
+          <select id="realPriority">
+            <option value="0" selected>主体与完整场景</option>
+            <option value="1">人物面貌、发型和姿态</option>
+            <option value="2">动物长相、斑纹和动作</option>
+            <option value="3">所有物体和前后关系</option>
+          </select>
+        </div>
+        <div><label for="realStyle">剪纸风格</label>
+          <select id="realStyle">
+            <option selected>传统民俗 · 细腻繁花</option>
+            <option>北方剪纸 · 粗犷朴拙</option>
+            <option>现代极简 · 大块留白</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="ai-row2">
+        <div><label for="realFit">参考图适配</label>
+          <select id="realFit"><option value="contain" selected>完整保留 · 留白</option><option value="cover">铺满画幅 · 居中裁切</option></select>
+        </div>
+        <div><label for="realPower">重绘强度 <output id="realPowerV">100%</output></label><input type="range" id="realPower" min="30" max="100" step="10" value="100"></div>
+      </div>
+
+      <p class="real-tier" id="realTier">当前档位：100% · 有效去噪 12 / 12 步</p>
+      <div class="real-checks">
+        <label class="ai-check"><input type="checkbox" id="realLow" checked><span><b>低显存模式 · CPU 辅助</b><small>显存紧张时更稳，速度略慢</small></span></label>
+        <label class="ai-check"><input type="checkbox" id="realTone"><span><b>预转红白色调</b><small>先引导参考图接近红纸白底</small></span></label>
+      </div>
+
+      <details class="ai-adv">
+        <summary>高级参数</summary>
+        <div class="ai-row2">
+          <div><label for="realSize">生成尺寸</label><select id="realSize"><option value="512" selected>512 px</option><option value="640">640 px</option><option value="768">768 px</option><option value="1024">1024 px</option></select></div>
+          <div><label for="realSeed">随机种子</label><input type="number" id="realSeed" min="0" max="2147483647" placeholder="随机" value=""></div>
+        </div>
+        <div class="ai-row2">
+          <div><label for="realSteps">采样步数</label><select id="realSteps"><option value="4">4 步 · 快速</option><option value="8">8 步 · 均衡</option><option value="12" selected>12 步 · 精细（推荐）</option></select></div>
+          <div><label for="realBatch">生成方案</label><select id="realBatch"><option value="1" selected>单张</option><option value="2">两张对比</option><option value="4">四张对比</option></select></div>
+        </div>
+      </details>
+
+      <button type="button" class="real-generate" id="realGenerate">✦　写实重绘</button>
+      <div class="ai-progress" id="realProgress" hidden>
+        <div class="ai-bar"><i id="realBarFill"></i></div>
+        <div class="ai-status"><span id="realStage">准备中…</span><span id="realTimer">0.0s</span></div>
+      </div>
+      <p class="ai-error" id="realError" role="alert" hidden></p>
+      <p class="real-note">本地离线推理 · 默认 12 步采样（可调 4/8/12）· 30–100% 共 8 个独立档位 · 成品已自动对齐默认纸红 #c9271c</p>
+    </div>
+
+    <div class="ai-results" id="realResults">
+      <div class="ai-empty" id="realEmpty">
+        <div class="ai-emptyicon">🎨</div>
+        <h3>上传照片，生成写实剪纸</h3>
+        <p>FLUX.2 klein 4B 在保留主体形态与构图的同时，用文字描述引导红纸质感与镂空细节；生成后可导出 PNG，或载入画布继续精修。</p>
+      </div>
+      <div id="realResult" class="real-result" hidden>
+        <div id="realVariants" class="real-variants" hidden></div>
+        <div class="real-preview" id="realPreview"><img id="realImg" alt="写实剪纸成品预览"></div>
+        <div class="real-meta" id="realMeta"></div>
+        <div class="real-actions">
+          <button type="button" id="realLoad">载入画布继续编辑</button>
+          <button type="button" id="realDownload">↓ 导出 PNG</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="real-lightbox" id="realLightbox" hidden><img id="realLightboxImg" alt="写实剪纸大图预览"><span>点击任意位置或按 Esc 关闭</span></div>
+</dialog>
+
+<div id=notice hidden></div><dialog id=showcase><div class=row><select id=backdrop><option>宣纸</option><option>木框</option><option>暖光窗格</option><option>深色展板</option></select><button id=closeScene>关闭</button></div><div id=scene><img id=art></div></dialog>
+<script>
+const $=id=>document.getElementById(id),N=1024,L=N*N,c=$('paper'),ctx=c.getContext('2d'),temp=document.createElement('canvas'),g=temp.getContext('2d',{willReadFrequently:true});temp.width=temp.height=N
+let base,mask,raw,regions,sel=0,mode=0,color='#c9271c',past=[],future=[],points,frag,chosen=-1
+let nodes=[],drag=null,closed=false,area=null,focusNode=-1,editStart=null
+const tint=document.createElement('canvas');tint.width=tint.height=N
+function resetArea(){area=drag=editStart=null;nodes=[];closed=false;focusNode=-1}
+function pathFor(){
+ const p=new Path2D()
+ if(!nodes.length)return p
+ p.moveTo(nodes[0].x,nodes[0].y)
+ for(let j=1;j<nodes.length+(closed?1:0);j++){
+ const a=nodes[j-1],b=nodes[j%nodes.length]
+ p.bezierCurveTo(a.x+a.u,a.y+a.v,b.x+b.l,b.y+b.h,b.x,b.y)
+ }
+ if(closed)p.closePath()
+ return p
+}
+function overlay(){
+ $('actions').hidden=mode<5||mode===7;$('pullBar').hidden=mode!==7;$('pull').classList.toggle('active',mode===7)
+ $('closePath').hidden=mode!==5||closed
+ $('dropNode').hidden=mode!==5
+ $('closePath').disabled=nodes.length<3
+ $('cutArea').disabled=$('fillArea').disabled=!area
+ $('pen').classList.toggle('active',mode===5)
+ $('wand').classList.toggle('active',mode===6)
+ if(!area&&!nodes.length)return
+ ctx.save()
+ const unit=N/c.getBoundingClientRect().width
+ if(area)ctx.drawImage(tint,0,0)
+ if(nodes.length){
+ let p=pathFor()
+ ctx.strokeStyle='white';ctx.lineWidth=3*unit;ctx.stroke(p)
+ ctx.strokeStyle='#1266ac';ctx.lineWidth=1.6*unit;ctx.stroke(p)
+ const dot=(x,y,r,col)=>{ctx.beginPath();ctx.arc(x,y,r*unit,0,Math.PI*2);ctx.fillStyle=col;ctx.fill();ctx.stroke()}
+ for(let i=0;i<nodes.length;i++){
+ let {x,y,u,v,l,h}=nodes[i]
+ for(let [a,b] of [[u,v],[l,h]])if(a||b){
+ ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+a,y+b);ctx.stroke();dot(x+a,y+b,4,'#fff')
+ }
+ dot(x,y,i===0?6:5,i===focusNode?'#ffcf61':'#fff')
+ }
+ }
+ ctx.restore()
+}
+function shade(){
+ let h=tint.getContext('2d'),d=h.createImageData(N,N)
+ for(let i=0;i<L;i++)if(area[i]){
+ let k=4*i,edge=!area[i-1]||!area[i+1]||!area[i+N]||!area[i-N]
+ d.data[k]=12;d.data[k+1]=123;d.data[k+2]=207;d.data[k+3]=edge?255:66
+ }
+ h.putImageData(d,0,0);draw()
+}
+function penArea(){
+ if(!closed){area=null;draw();return}
+ g.clearRect(0,0,N,N);g.fillStyle='black';g.fill(pathFor(),'evenodd')
+ let d=g.getImageData(0,0,N,N).data
+ area=new Uint8Array(L)
+ for(let i=0;i<L;i++)area[i]=+(d[i*4+3]>=128)
+ shade()
+}
+function closeCurve(){
+ if(nodes.length<3||closed)return
+ closed=true;drag=null;penArea();$('tip').textContent='拖动锚点或手柄微调 · 可换纹样、镂空或补纸'
+}
+$('closePath').onclick=closeCurve
+$('clearArea').onclick=()=>{resetArea();tool(0);select(0)}
+$('dropNode').onclick=()=>{
+ if(!nodes.length)return
+ nodes.splice(focusNode,1);focusNode=nodes.length-1
+ if(nodes.length<3)closed=false
+ penArea()
+}
+function fillArea(value){
+ if(!area)return
+ save()
+ for(let i=0;i<L;i++)if(area[i])mask[i]=value
+ segment();tool(0)
+}
+$('cutArea').onclick=()=>fillArea(0);$('fillArea').onclick=()=>fillArea(1)
+function magic(x,y,e){
+ let i=y*N+x,match=mask[i],a=new Uint8Array(L)
+ a[i]=1;q[0]=i
+ let m=match?mask:mask.map(v=>1-v)
+ flood(a,m,1)
+ if(area&&(e.shiftKey||e.altKey))for(let j=0;j<L;j++)a[j]=e.altKey?area[j]&&!a[j]:area[j]||a[j]
+ area=a;editStart=null;shade()
+ $('tip').textContent=match?'已选相连纸面 · Shift 加选 / Alt 减选':'已选相连空白 · 可用「补纸」填充'
+}
+function penStart(x,y){
+ let near=(a,b)=>Math.hypot(a-x,b-y)<11*N/c.getBoundingClientRect().width
+ if(!closed&&nodes.length>=3&&near(nodes[0].x,nodes[0].y))return closeCurve()
+ for(let i=nodes.length-1;i>=0;i--){
+ const a=nodes[i]
+ let kind=near(a.x,a.y)?'node':near(a.x+a.u,a.y+a.v)?'out':near(a.x+a.l,a.y+a.h)?'in':''
+ if(kind){focusNode=i;drag={a,kind};draw();return}
+ }
+ if(closed)return
+ let a={x,y,u:0,v:0,l:0,h:0};nodes.push(a);focusNode=nodes.length-1;drag={a,kind:'new'};draw()
+}
+function penMove(e){
+ if(!drag)return
+ let [x,y]=pos(e),{a,kind}=drag
+ if(kind==='node'&&!e.altKey){a.x=x;a.y=y}
+ else if(kind==='in'){a.l=x-a.x;a.h=y-a.y}
+ else{a.u=x-a.x;a.v=y-a.y;if(kind!=='out'){a.l=-a.u;a.h=-a.v}}
+ area=null;draw()
+}
+$('pen').onclick=()=>tool(5);$('wand').onclick=()=>tool(6)
+document.addEventListener('keydown',e=>{
+ if(/TEXTAREA|INPUT|SELECT/.test(e.target.tagName)||mode<5||mode===7)return
+ if(e.key==='Escape')$('clearArea').click()
+ if(mode===5&&['Backspace','Delete','Enter'].includes(e.key)){
+ e.preventDefault();if(e.key==='Enter')closeCurve();else $('dropNode').click()
+ }
+})
+
+let pull=null,frame=0
+const pullHint='按住实心线条拖动 · 滚轮调整范围 · Esc 取消'
+$('pull').onclick=()=>tool(7)
+function radius(){return +$('reach').value}
+function guide(x,y){
+ const scale=N/c.getBoundingClientRect().width
+ ctx.save()
+ ctx.beginPath();ctx.arc(x,y,radius(),0,Math.PI*2)
+ ctx.fillStyle='#2678cf0b';ctx.fill()
+ ctx.strokeStyle='white';ctx.lineWidth=3*scale;ctx.stroke()
+ ctx.strokeStyle='#176aa8';ctx.lineWidth=1.5*scale;ctx.setLineDash([6*scale,4*scale]);ctx.stroke()
+ ctx.setLineDash([])
+ if(pull){
+ ctx.beginPath();ctx.moveTo(pull.x,pull.y);ctx.lineTo(x,y);ctx.stroke()
+ }
+ ctx.beginPath();ctx.arc(x,y,4*scale,0,Math.PI*2);ctx.fillStyle='#176aa8';ctx.fill();ctx.strokeStyle='white';ctx.stroke()
+ ctx.restore()
+}
+function fall(t){return 1-t*t*(3-2*t)}
+function deform(u,v){
+ let {x,y,src}=pull,dx=u-x,dy=v-y,d=Math.hypot(dx,dy),r=radius()
+ if(!d)return src
+ let ux=dx/d,uy=dy/d,out=src.slice()
+ // Inverse sampling keeps the target point attached. The trailing transition
+ // grows with travel so its derivative stays positive even on long pulls.
+ let left=Math.max(0,Math.floor(Math.min(x-.6*dx,u)-1.42*r)),right=Math.min(N-1,Math.ceil(Math.max(x-.6*dx,u)+1.42*r))
+ let top=Math.max(0,Math.floor(Math.min(y-.6*dy,v)-1.42*r)),bottom=Math.min(N-1,Math.ceil(Math.max(y-.6*dy,v)+1.42*r))
+ for(let j=top;j<=bottom;j++)for(let i=left;i<=right;i++){
+ let a=i-x,b=j-y,t=Math.abs(a*uy-b*ux)/r
+ if(t>=1)continue
+ let shift=d*fall(t),s=a*ux+b*uy-shift
+ let f=s<0?-s/(r+1.6*shift):s/r
+ if(f>=1)continue
+ let delta=shift*fall(f)*anchorWeight(i,j),xx=i-ux*delta,yy=j-uy*delta
+ if(xx<0||yy<0||xx>N-1||yy>N-1){out[j*N+i]=0;continue}
+ let ix=Math.min(N-2,Math.floor(xx)),iy=Math.min(N-2,Math.floor(yy)),k=iy*N+ix,X=xx-ix,Y=yy-iy
+ out[j*N+i]=+(((1-X)*src[k]+X*src[k+1])*(1-Y)+((1-X)*src[k+N]+X*src[k+N+1])*Y>=.5)
+ }
+ return out
+}
+function stopPull(){
+ cancelAnimationFrame(frame);frame=0;pull=null
+}
+function startPull(e,x,y){
+ if(pull||!e.isPrimary)return
+ if(!mask[y*N+x]){$('tip').textContent='这里是空白，请从有颜色的纸面开始拖动';return}
+ clean();$('tip').textContent=pullHint;c.setPointerCapture(e.pointerId)
+ pull={x,y,src:mask,id:e.pointerId};draw();guide(x,y)
+}
+function movePull(e){
+ if(!e.isPrimary)return
+ let [x,y]=pos(e)
+ cancelAnimationFrame(frame)
+ frame=requestAnimationFrame(()=>{
+ if(mode!==7)return
+ draw(pull?deform(x,y):mask);guide(x,y)
+ c.style.cursor=pull?'grabbing':mask[y*N+x]?'grab':'crosshair'
+ })
+}
+function endPull(e){
+ if(!pull||pull.id!==e.pointerId)return
+ let [x,y]=pos(e),out=deform(x,y)
+ stopPull();c.style.cursor='grab'
+ if(out!==mask){save("拉形");mask=out;segment()}else draw()
+ $('tip').textContent=pullHint
+}
+c.addEventListener('pointerleave',()=>{if(mode===7&&!pull){stopPull();draw()}})
+c.addEventListener('lostpointercapture',()=>{if(pull){stopPull();draw()}})
+$('reach').oninput=()=>{$('reachVal').value=radius()+' px'}
+$('reach').oninput()
+c.addEventListener('wheel',e=>{
+ if(mode!==7||e.ctrlKey)return
+ e.preventDefault();$('reach').value=radius()-Math.sign(e.deltaY)*12;$('reach').oninput();movePull(e)
+},{passive:false})
+document.addEventListener('keydown',e=>{if(mode===7&&e.key==='Escape'){stopPull();draw();$('tip').textContent=pullHint}},true)
+
+function draw(view=mask){if(!view)return;view=composite(view);
+ let im=ctx.createImageData(N,N),d=im.data,n=parseInt(color.slice(1),16)
+ for(let i=0;i<L;i++)if(view[i]){let k=i*4,t=weak?.[i]?0xffac00:frag?.[i]?0x2678cf:sel&&regions[i]==sel?0xe89932:n;d[k]=t>>16;d[k+1]=t>>8&255;d[k+2]=t&255;d[k+3]=255}
+ ctx.putImageData(im,0,0);overlay();extras()
+}
+let layers=[{name:'底图',on:true}],idx=0,weak=null,pins=[],pinning=false,edit=null,timer,autos,latest='初始作品',db
+function notice(t){$('notice').textContent=t;$('notice').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('notice').hidden=true,2600)}
+function activePixels(){return mask}
+function editable(){if(!layers[idx].on||layers[idx].lock){notice('当前层已隐藏或锁定，请在图层中调整');return false}return true}
+function composite(view){
+ let a=layers[idx].on?view:new Uint8Array(L)
+ if(layers.length===1)return a
+ a=a.slice()
+ layers.forEach((z,j)=>{if(j!==idx&&z.on)for(let i=0;i<L;i++)a[i]|=z.m[i]})
+ return a
+}
+function renderArt(){
+ let p=document.createElement('canvas');p.width=p.height=N;let h=p.getContext('2d'),d=h.createImageData(N,N),n=parseInt(color.slice(1),16),a=composite(mask)
+ for(let i=0;i<L;i++)if(a[i]){d.data[i*4]=n>>16;d.data[i*4+1]=n>>8&255;d.data[i*4+2]=n&255;d.data[i*4+3]=255}
+ h.putImageData(d,0,0);return p
+}
+function sync(){Object.assign(layers[idx],{m:mask,b:base,v:level,i:neg,f:finishCfg?{...finishCfg}:null})}
+function snap(){sync();return {ver:2,idx,color,latest,layers:layers.map(z=>({...z,m:z.m.slice()})),pins:structuredClone(pins),prompt:$('idea').value}}
+function activate(i){idx=i;let z=layers[i];mask=z.m;base=z.b;controls(z.v,z.i);finishCfg=z.f&&typeof z.f==='object'&&FIN_SHAPES.includes(z.f.shape)?{shape:z.f.shape,fold:+z.f.fold||0,border:z.f.border!==false,sym:z.f.sym!==false,keep:z.f.keep!==false}:null;finishStatus='';if(finishCfg){let si=FIN_SHAPES.indexOf(finishCfg.shape);if(si>=0)$('shape').selectedIndex=si;$('finishBorder').checked=finishCfg.border;$('finishSym').checked=finishCfg.sym;$('finishKeep').value=finishCfg.keep?'1':'0';if(finishCfg.fold&&$('finishFold').querySelector('option[value="'+finishCfg.fold+'"]'))$('finishFold').value=finishCfg.fold;else $('finishFold').value='0'}tool(0);segment();panels();showFinish()}
+function restore(s){color=s.color;latest=s.latest;layers=s.layers.map(z=>({...z,m:z.m.slice()}));pins=structuredClone(s.pins);activate(s.idx);buttons()}
+function save(name){
+ past.push(snap());if(past.length>16)past.shift();future=[]
+ latest=name||document.activeElement?.closest('button')?.textContent?.slice(0,12)||['编辑','镂空','连接','刀法','框选','钢笔','魔棒','拉形'][mode]||'编辑'
+ buttons();queueMicrotask(panels);schedule()
+}
+function buttons(){$('undo').disabled=!past.length;$('redo').disabled=!future.length}
+let level=155,neg=false
+function back(a,b){if(!a.length)return;b.push(snap());restore(a.pop());schedule()}
+function schedule(){
+ clearTimeout(autos);$('status').textContent='编辑中'
+ autos=setTimeout(()=>{if(!db){$('status').textContent='请手动存工程';return}
+ let tx=db.transaction('work','readwrite');tx.objectStore('work').put(snap(),'draft')
+ tx.oncomplete=()=>$('status').textContent='草稿已保存';tx.onabort=()=>$('status').textContent='请手动存工程'
+ },750)
+}
+try{let r=indexedDB.open('JianChun2',1);r.onupgradeneeded=()=>r.result.createObjectStore('work');r.onsuccess=()=>db=r.result}catch{}
+$('recover').onclick=()=>{if(!db)return notice('当前浏览器无法使用草稿');let r=db.transaction('work').objectStore('work').get('draft');r.onsuccess=()=>{if(!r.result)return notice('当前地址没有草稿');save();restore(r.result);$('idea').value=r.result.prompt}}
+function encode(a){let s='';for(let i=0;i<L;i+=8192)s+=String.fromCharCode(...a.subarray(i,i+8192));return btoa(s)}
+function decode(s){let v=atob(s);if(v.length!==L)throw Error();return Uint8Array.from(v,x=>x.charCodeAt(0))}
+$('saveProject').onclick=()=>{let s=snap();for(let z of s.layers){z.m=encode(z.m);z.b=encode(z.b)}download(URL.createObjectURL(new Blob([JSON.stringify(s)])),'jc')}
+$('openProject').onclick=()=>$('project').click()
+$('project').onchange=async e=>{
+ try{let f=e.target.files[0];if(!f)return;if(f.size>40000000)throw Error()
+ let s=JSON.parse(await f.text());if(s.ver!==2||!Array.isArray(s.layers)||!s.layers.length||s.layers.length>10||!Number.isInteger(s.idx)||!s.layers[s.idx]||!/^#[0-9a-f]{6}$/i.test(s.color)||!Array.isArray(s.pins)||s.pins.length>32||s.pins.some(a=>!Array.isArray(a)||a.length!==2||!a.every(Number.isFinite)))throw Error()
+ for(let z of s.layers){z.m=decode(z.m);z.b=decode(z.b);if(z.m.some(x=>x>1)||typeof z.name!=='string'||!Number.isFinite(z.v))throw Error()}
+ save();restore(s);$('idea').value=s.prompt||'';notice('已打开工程')
+ }catch{notice('无法读取工程，请使用本版 .jc 文件')}e.target.value=''
+}
+function makeBtn(p,t,f,cl=''){let b=document.createElement('button');b.textContent=t;b.className=cl;b.onclick=f;p.append(b);return b}
+function panels(){mark('tone',['#c9271c','#942034','#db6429','#225653','#244d77','#292625'].indexOf(color));
+ $('layers').replaceChildren();$('timeline').replaceChildren()
+ layers.forEach((z,i)=>{
+ let row=document.createElement('div');row.className='row';$('layers').prepend(row)
+ makeBtn(row,z.name,()=>{sync();activate(i);schedule()},'grow '+(i===idx?'active':''))
+ for(let [label,fn] of [[z.on?'隐藏':'显示',()=>z.on=!z.on],[z.lock?'解锁':'锁',()=>z.lock=!z.lock],['↑',()=>swap(i,i+1)],['↓',()=>swap(i,i-1)],['删',()=>{if(layers.length>1&&!z.lock){layers.splice(i,1);idx=Math.max(0,idx-(i<=idx?1:0))}}]])makeBtn(row,label,()=>{save('图层 · '+label);fn();activate(idx)})
+ })
+ let items=[...past,{latest},...future.slice().reverse()]
+ items.forEach((z,i)=>makeBtn($('timeline'),(i+1)+'　'+z.latest,()=>{while(i<past.length)back(past,future);while(i>past.length)back(future,past)},i===past.length?'active':''))
+}
+function swap(i,j){if(!layers[j])return;let a=layers[idx];[layers[i],layers[j]]=[layers[j],layers[i]];idx=layers.indexOf(a)}
+function newLayer(m){
+ if(layers.length>=10)return notice('最多 10 层')
+ save('新建图层');layers.push({name:'纸层 '+(layers.length+1),on:true,m,b:m.map(x=>x?0:255),v:155,i:false});activate(layers.length-1);tab(2)
+}
+$('add').onclick=()=>newLayer(new Uint8Array(L))
+$('merge').onclick=()=>{if(!layers.some(z=>z.on)||layers.some(z=>z.on&&z.lock))return notice('请先显示并解锁要合并的层')
+ save('合并图层');let m=composite(mask);layers=layers.filter(z=>!z.on);layers.push({name:'合并层',on:true,m,b:m.map(x=>x?0:255),v:155,i:false});activate(layers.length-1)}
+$('undo').onclick=()=>back(past,future);$('redo').onclick=()=>back(future,past)
+function controls(v,i){$('val').value=$('threshold').value=level=v;$('invert').checked=neg=i}
+let lastBridge=null;
+function convert(){
+ if(!base)return
+ if(finishCfg&&finishCfg.shape!=='free'){mask=finishMask(base,level,neg,finishCfg)}
+ else{mask=new Uint8Array(L);for(let i=0;i<L;i++)mask[i]=+(neg?base[i]>level:base[i]<level);finishStatus=''}
+ if($('autobridge').checked){let t=performance.now();try{let r=organicBridge(mask,{gray:base,level:level,neg:neg});lastBridge=Object.assign({total:performance.now()-t},r.stats);mask=r.mask}catch(e){console.warn('auto bridge skipped',e)}}else lastBridge=null;
+ segment();showFinish()
+}
+function loadPic(src,cfg,cb){if(typeof cfg==='function'){cb=cfg;cfg=null}let pic=new Image();pic.onload=()=>{if(mask&&!editable())return;if(mask)save('载入图片');let w=pic.width,h=pic.height,s=N/Math.max(w,h);g.fillStyle='white';g.fillRect(0,0,N,N);g.drawImage(pic,(N-w*s)/2,(N-h*s)/2,w*s,h*s);let d=g.getImageData(0,0,N,N).data;base=new Uint8Array(L);for(let i=0;i<L;i++)base[i]=.299*d[i*4]+.587*d[i*4+1]+.114*d[i*4+2];controls(155,false);finishCfg=cfg?{shape:cfg.shape,fold:+cfg.fold||0,keep:cfg.keep!==false}:null;finishStatus='';convert();buttons();cb&&cb();if(src.startsWith('blob'))URL.revokeObjectURL(src)};pic.onerror=()=>$('msg').textContent='图片解码失败';pic.src=src}
+$('photo').onclick=()=>$('file').click();$('file').onchange=e=>{if(e.target.files[0])loadPic(URL.createObjectURL(e.target.files[0]));e.target.value=''}
+$('threshold').oninput=e=>$('val').value=e.target.value
+$('threshold').onchange=$('invert').onchange=()=>{save();controls(+$('threshold').value,$('invert').checked);convert()}
+// ===== 传统成形：折剪对称（D_n / D4 / 竖直镜像折叠）+ 装饰边环 =====
+let finishCfg=null,finishStatus='',finishPhase=0,finishLastN=0
+const FIN_SHAPES=['circle','square','mirror','free'],FIN_K=52
+const finBorder=document.createElement('canvas');finBorder.width=finBorder.height=N
+const finBx=finBorder.getContext('2d',{willReadFrequently:true})
+function finishSoftArray(base,level,neg){
+ let s=new Float32Array(L),inv=1/FIN_K
+ if(neg){for(let i=0;i<L;i++){let v=(base[i]-level)*inv+.5;s[i]=v<0?0:v>1?1:v}}
+ else{for(let i=0;i<L;i++){let v=(level-base[i])*inv+.5;s[i]=v<0?0:v>1?1:v}}
+ return s
+}
+function finishBilin(soft,x,y){
+ if(!(x>=0&&y>=0&&x<N-1&&y<N-1))return 0
+ let ix=x|0,iy=y|0,fx=x-ix,fy=y-iy,k=iy*N+ix,a=soft[k],b=soft[k+1],c=soft[k+N],d=soft[k+N+1]
+ return a+(b-a)*fx+(c-a)*fy+(a-b-c+d)*fx*fy
+}
+function finishMeasure(raw){
+ let x0=N,y0=N,x1=-1,y1=-1,count=0
+ for(let i=0;i<L;i++)if(raw[i]){let x=i&1023,y=i>>10;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;count++}
+ if(!count)return null
+ let cx=(x0+x1+1)/2,cy=(y0+y1+1)/2,hist=new Int32Array(1026),rmax=0
+ for(let i=0;i<L;i++)if(raw[i]){let x=(i&1023)+.5-cx,y=(i>>10)+.5-cy,r=Math.sqrt(x*x+y*y),b=r|0;if(b>1024)b=1024;hist[b]++;if(r>rmax)rmax=r}
+ let cum=0,R=rmax;for(let b=1024;b>=0;b--){cum+=hist[b];if(cum>=count*.003){R=b+1;break}}
+ // 以质心方向轻微校正圆心：纸面整体偏置时取纸面质量中心与包围盒中心的中点
+ return {cx,cy,R:Math.max(R+1.5,24),count,w:x1-x0+1,h:y1-y0+1}
+}
+function finishClean(m,minArea=30,minHole=16){
+ let [a,list]=components(m),out=new Uint8Array(L),keep=new Set()
+ for(let [id,size] of list)if(size>=minArea)keep.add(id)
+ for(let i=0;i<L;i++)if(a[i]&&keep.has(a[i]))out[i]=1
+ let inv=new Uint8Array(L);for(let i=0;i<L;i++)inv[i]=out[i]?0:1
+ let [b,bl]=components(inv),fill=new Set()
+ for(let [id,size] of bl)if(size<minHole)fill.add(id)
+ for(let i=0;i<L;i++)if(b[i]&&fill.has(b[i]))out[i]=1
+ return out
+}
+function finishErode(m,k){
+ for(let t=0;t<k;t++){let b=new Uint8Array(L);for(let y=1;y<N-1;y++){let row=y*N;for(let x=1;x<N-1;x++){let i=row+x;if(m[i]&&m[i-1]&&m[i+1]&&m[i-N]&&m[i+N]&&m[i-N-1]&&m[i-N+1]&&m[i+N-1]&&m[i+N+1])b[i]=1}}m=b}
+ return m
+}
+// ---- 折剪点集（目标像元 -> 源图采样极坐标）----
+function finishPts(cx,cy,scale,kind,stride){
+ const idx=[],rs=[],ts=[],dxs=[],dys=[],RI=360,SRI=342,ERX=394,ERY=402
+ for(let y=0;y<N;y+=stride)for(let x=0;x<N;x+=stride){
+  let dx=x+.5-512,dy=y+.5-512,r=Math.sqrt(dx*dx+dy*dy),ok=false
+  if(kind==='circle')ok=r<=RI
+  else if(kind==='square')ok=Math.abs(dx)<=SRI&&Math.abs(dy)<=SRI
+  else ok=(dx/ERX)**2+(dy/ERY)**2<=1
+  if(!ok)continue
+  idx.push(y*N+x);rs.push(r/scale);ts.push(Math.atan2(dy,dx));dxs.push(dx);dys.push(dy)
+ }
+ return {idx,rs,ts,dxs,dys,n:idx.length}
+}
+function finishFoldPts(pts,soft,cx,cy,n,phase,out){
+ let period=2*Math.PI/n,half=period/2,dens=0
+ if(out)out.fill(0)
+ for(let j=0;j<pts.n;j++){
+  let t=(pts.ts[j]-phase)%period;if(t<0)t+=period;if(t>half)t=period-t
+  let bx=phase+t,r=pts.rs[j],v=finishBilin(soft,cx+r*Math.cos(bx),cy+r*Math.sin(bx))
+  if(v>=.5){dens++;if(out)out[pts.idx[j]]=1}
+ }
+ return dens/pts.n
+}
+function finishFoldScore(pts,soft,cx,cy,n,phase,grid,gs){
+ let dens=finishFoldPts(pts,soft,cx,cy,n,phase,null);grid.fill(0)
+ for(let j=0;j<pts.n;j++){
+  let t=(pts.ts[j]-phase)%(2*Math.PI/n);if(t<0)t+=2*Math.PI/n;if(t>Math.PI/n)t=2*Math.PI/n-t
+  let bx=phase+t,r=pts.rs[j],v=finishBilin(soft,cx+r*Math.cos(bx),cy+r*Math.sin(bx))
+  if(v>=.5)grid[pts.idx[j]]=1
+ }
+ let edges=0,gn=Math.ceil(N/gs)
+ for(let y=0;y<gn;y++)for(let x=0;x<gn;x++){let i=(y*gs)*N+x*gs,v=grid[i];if(x+1<gn&&grid[i+gs]!==v)edges++;if(y+1<gn&&grid[i+gs*N]!==v)edges++}
+ let pen=Math.max(0,dens-.55)*26000+Math.max(0,.32-dens)*26000
+ return edges-pen
+}
+function finishAutoPhase(pts4,soft,cx,cy,n,grid,gs){
+ let period=2*Math.PI/n,best=-1e9,bphase=0
+ for(let k=0;k<32;k++){let ph=k*period/32,sc=finishFoldScore(pts4,soft,cx,cy,n,ph,grid,gs);if(sc>best){best=sc;bphase=ph}}
+ return bphase
+}
+// ---- 边环绘制（2D 矢量，缩放无关；destination-out 镂刻）----
+function finDrawStart(){finBx.setTransform(1,0,0,1,0,0);finBx.clearRect(0,0,N,N);finBx.globalCompositeOperation='source-over';finBx.fillStyle='#fff'}
+function finCut(){finBx.globalCompositeOperation='destination-out'}
+function finPaper(){finBx.globalCompositeOperation='source-over'}
+function finLens(cx,cy,ang,H,Wd){
+ let ca=Math.cos(ang),sa=Math.sin(ang),pts=[]
+ for(let i=0;i<=32;i++){let t=i/32,v=(t*2-1)*H,w=Wd*Math.pow(Math.sin(Math.PI*t),.72);pts.push([w,v])}
+ for(let i=32;i>=0;i--){let t=i/32,v=(t*2-1)*H,w=Wd*Math.pow(Math.sin(Math.PI*t),.72);pts.push([-w,v])}
+ finBx.beginPath()
+ for(let i=0;i<pts.length;i++){let u=pts[i][0],v=pts[i][1],x=cx+u*(-sa)+v*ca,y=cy+u*ca+v*sa;if(i)finBx.lineTo(x,y);else finBx.moveTo(x,y)}
+ finBx.closePath();finBx.fill()
+}
+function finPoly(cx,cy,ang,pts){
+ let ca=Math.cos(ang),sa=Math.sin(ang);finBx.beginPath()
+ for(let i=0;i<pts.length;i++){let u=pts[i][0],v=pts[i][1],x=cx+u*(-sa)+v*ca,y=cy+u*ca+v*sa;if(i)finBx.lineTo(x,y);else finBx.moveTo(x,y)}
+ finBx.closePath();finBx.fill()
+}
+function finishBorderCircle(n,phase){
+ const C=512,RO=482,RIM=15,BI=350,BO=RO-RIM,M=2*n,rmid=(BO+BI)/2-1,TAU=Math.PI*2
+ finDrawStart();finPaper();finBx.save();finBx.translate(C,C);finBx.rotate(phase||0);finBx.translate(-C,-C);finBx.beginPath();finBx.arc(C,C,RO,0,TAU);finBx.fill()
+ finCut();finBx.beginPath();finBx.arc(C,C,BI,0,TAU);finBx.fill()
+ let rb=BO-17
+ for(let k=0;k<2*M;k++){let a=k*Math.PI/M;finBx.beginPath();finBx.arc(C+rb*Math.cos(a),C+rb*Math.sin(a),6.6,0,TAU);finBx.fill()}
+ for(let k=0;k<M;k++){
+  let a=k*TAU/M;finLens(C+rmid*Math.cos(a),C+rmid*Math.sin(a),a,29,20)
+  let b=a+Math.PI/M;finPoly(C+rmid*Math.cos(b),C+rmid*Math.sin(b),b,[[0,-22],[11.5,0],[0,22],[-11.5,0]])
+ }
+ for(let k=0;k<M;k++){let a=(k+.5)*TAU/M,r=BI+17;finBx.beginPath();finBx.arc(C+r*Math.cos(a),C+r*Math.sin(a),4.2,0,TAU);finBx.fill()}
+ finBx.restore();finPaper()
+}
+function finishBorderSquare(){
+ const C=512,SO=482,SIN=336,RIM=15,rmid=409,TAU=Math.PI*2
+ finDrawStart();finPaper();finBx.fillRect(C-SO,C-SO,SO*2,SO*2)
+ finCut();finBx.fillRect(C-SIN,C-SIN,SIN*2,SIN*2)
+ for(let side=0;side<4;side++){
+  const P=(u,v)=>{if(side===0)return[C+u,C-rmid+v];if(side===1)return[C+rmid+v,C+u];if(side===2)return[C-u,C+rmid-v];return[C-rmid-v,C-u]}
+  for(let j=0;j<11;j++){let a=(j-5)*56+28,p=P(a,0);finBx.beginPath();finBx.moveTo(p[0],p[1]-23);finBx.lineTo(p[0]+12,p[1]);finBx.lineTo(p[0],p[1]+23);finBx.lineTo(p[0]-12,p[1]);finBx.closePath();finBx.fill()}
+  for(let j=0;j<12;j++){
+   let a=(j-5.5)*56,p=P(a,SO-RIM-15.5);finBx.beginPath();finBx.arc(p[0],p[1],6.7,0,TAU);finBx.fill()
+   let q=P(a,SIN+24.5);finBx.beginPath();finBx.arc(q[0],q[1],4.6,0,TAU);finBx.fill()
+  }
+ }
+ for(let sx of [-1,1])for(let sy of [-1,1])for(let ox of [30,67,104])for(let oy of [30,67,104]){let x=C+sx*(SO-ox),y=C+sy*(SO-oy);finBx.fillRect(x-8.5,y-8.5,17,17)}
+ finPaper()
+}
+function finishBorderEllipse(){
+ const C=512,RX=474,RY=482,RIM=15,RXI=388,RYI=396,M=24,TAU=Math.PI*2
+ finDrawStart();finPaper();finBx.beginPath();finBx.ellipse(C,C,RX,RY,0,0,TAU);finBx.fill()
+ finCut();finBx.beginPath();finBx.ellipse(C,C,RXI,RYI,0,0,TAU);finBx.fill()
+ let rboX=RX-RIM-13,rboY=RY-RIM-13
+ for(let k=0;k<2*M;k++){let th=k*Math.PI/M;finBx.beginPath();finBx.arc(C+rboX*Math.cos(th),C+rboY*Math.sin(th),6.5,0,TAU);finBx.fill()}
+ let rmx=(RX-RIM+RXI)/2,rmy=(RY-RIM+RYI)/2
+ for(let k=0;k<M;k++){
+  let th=k*TAU/M,cx=C+rmx*Math.cos(th),cy=C+rmy*Math.sin(th),nx=Math.cos(th)/rmx,ny=Math.sin(th)/rmy,ln=Math.hypot(nx,ny);nx/=ln;ny/=ln;let tx=-ny,ty=nx,H=27,Wd=19
+  finBx.beginPath()
+  for(let i=0;i<=32;i++){let t=i/32,v=(t*2-1)*H,w=Wd*Math.pow(Math.sin(Math.PI*t),.72);let x=cx+w*tx+v*nx,y=cy+w*ty+v*ny;if(i)finBx.lineTo(x,y);else finBx.moveTo(x,y)}
+  for(let i=32;i>=0;i--){let t=i/32,v=(t*2-1)*H,w=Wd*Math.pow(Math.sin(Math.PI*t),.72);let x=cx-w*tx+v*nx,y=cy-w*ty+v*ny;finBx.lineTo(x,y)}
+  finBx.closePath();finBx.fill()
+  let th2=th+Math.PI/M,cx2=C+rmx*Math.cos(th2),cy2=C+rmy*Math.sin(th2);nx=Math.cos(th2)/rmx;ny=Math.sin(th2)/rmy;ln=Math.hypot(nx,ny);nx/=ln;ny/=ln;tx=-ny;ty=nx
+  finBx.beginPath();for(let [u,v] of [[0,-21],[11,0],[0,21],[-11,0]]){let x=cx2+u*tx+v*nx,y=cy2+u*ty+v*ny;if(u===0&&v===-21)finBx.moveTo(x,y);else finBx.lineTo(x,y)}finBx.closePath();finBx.fill()
+ }
+ let rbiX=RXI+12,rbiY=RYI+12
+ for(let k=0;k<M;k++){let th=(k+.5)*TAU/M;finBx.beginPath();finBx.arc(C+rbiX*Math.cos(th),C+rbiY*Math.sin(th),4.2,0,TAU);finBx.fill()}
+ finPaper()
+}
+function finishUnionBorder(out,kind,n,phase){
+ if(kind==='circle')finishBorderCircle(n,phase);else if(kind==='square')finishBorderSquare();else finishBorderEllipse()
+ let d=finBx.getImageData(0,0,N,N).data
+ for(let i=0;i<L;i++)if(d[i*4+3]>=128)out[i]=1
+ return out
+}
+// ---- 主体与边环的纸桥连接（保持对称轨道）----
+function finishStampDisc(out,cx,cy,r){
+ let x0=Math.max(0,Math.floor(cx-r)),x1=Math.min(N-1,Math.ceil(cx+r)),y0=Math.max(0,Math.floor(cy-r)),y1=Math.min(N-1,Math.ceil(cy+r)),r2=r*r
+ for(let y=y0;y<=y1;y++){let dy=y+.5-cy;for(let x=x0;x<=x1;x++){let dx=x+.5-cx;if(dx*dx+dy*dy<=r2)out[y*N+x]=1}}
+}
+function finishBridge(out,kind,n,phase){
+ phase=phase||0
+ let mainPix=(512-475)*N+512
+ for(let iter=0;iter<16;iter++){
+  let [lab,list]=components(out),mainId=lab[mainPix]||(list[0]&&list[0][0]),best=null
+  for(let [id,size] of list){if(id===mainId||size<40)continue;if(!best||size>best[1])best=[id,size]}
+  if(!best)break
+  let id=best[0],maxr=-1,th=0
+  for(let i=0;i<L;i++)if(lab[i]===id){let dx=(i&1023)+.5-512,dy=(i>>10)+.5-512,r=Math.sqrt(dx*dx+dy*dy);if(r>maxr){maxr=r;th=Math.atan2(dy,dx)}}
+  let angs=[]
+  if(kind==='circle'){let per=2*Math.PI/n;for(let k=0;k<n;k++){angs.push(th+k*per,2*phase-th+k*per)}}
+  else if(kind==='square'){for(let k=0;k<4;k++){let per=Math.PI/2;angs.push(th+k*per,-th+k*per)}}
+  else angs=[th,Math.PI-th]
+  let uniq=[];for(let a of angs){a=((a%(2*Math.PI))+2*Math.PI)%(2*Math.PI);if(!uniq.some(u=>Math.min(Math.abs(u-a),2*Math.PI-Math.abs(u-a))<.03))uniq.push(a)}
+  for(let a of uniq){
+   let ca=Math.cos(a),sa=Math.sin(a),r0=maxr-3.5,rt
+   if(kind==='circle')rt=357
+   else if(kind==='square')rt=336/Math.max(Math.abs(ca),Math.abs(sa))+9
+   else rt=1/Math.sqrt((ca/388)**2+(sa/396)**2)+9
+   for(let r=r0;r<=rt;r+=.6)finishStampDisc(out,512+r*ca,512+r*sa,3.3)
+  }
+ }
+ // 清除无法成桥的零星碎纸（保留主连通片）
+ let [lab2,list2]=components(out),mainId=lab2[mainPix]||(list2[0]&&list2[0][0])
+ for(let i=0;i<L;i++)if(out[i]&&lab2[i]!==mainId)out[i]=0
+ return out
+}
+// ---- 三种构图 ----
+function finishCircle(soft,geo,n,border=true){
+ const RI=360,scale=(350+5)/geo.R,cx=geo.cx,cy=geo.cy
+ let pts=finishPts(cx,cy,scale,'circle',1),pts4=finishPts(cx,cy,scale,'circle',4),grid=new Uint8Array(L)
+ let phase=finishAutoPhase(pts4,soft,cx,cy,n,grid,4)
+ let out=new Uint8Array(L);let dens=finishFoldPts(pts,soft,cx,cy,n,phase,out)
+ let er=dens>.55?Math.min(4,Math.ceil((dens-.52)*22)):0
+ if(er)out=finishErode(out,er)
+ out=finishClean(out,30,16);finishPhase=phase
+ if(border===false)return finishNaturalConnect(out)
+ return finishBridge(finishUnionBorder(out,'circle',n,phase),'circle',n,phase)
+}
+function finishSquare(soft,geo,border=true){
+ const scale=342/geo.R,cx=geo.cx,cy=geo.cy
+ let pts=finishPts(cx,cy,scale,'square',1),pts4=finishPts(cx,cy,scale,'square',4),grid=new Uint8Array(L)
+ let p0=finishFoldScore(pts4,soft,cx,cy,4,0,grid,4),p1=finishFoldScore(pts4,soft,cx,cy,4,Math.PI/4,grid,4),phase=p1>p0?Math.PI/4:0
+ let out=new Uint8Array(L);let dens=finishFoldPts(pts,soft,cx,cy,4,phase,out)
+ if(dens>.66)out=finishErode(out,Math.min(3,Math.ceil((dens-.66)*20)))
+ out=finishClean(out,30,16)
+ if(border===false)return finishNaturalConnect(out)
+ return finishNaturalConnect(finishUnionBorder(out,'square',4))
+}
+function finishMirror(soft,geo,border=true){
+ const scale=(388+4)/geo.R,cx=geo.cx,cy=geo.cy
+ let pts=finishPts(cx,cy,scale,'ellipse',1),pts4=finishPts(cx,cy,scale,'ellipse',4),grid=new Uint8Array(L)
+ let best=-1e9,side=1
+ for(let sgn of [1,-1]){
+  let dens=0;for(let j=0;j<pts4.n;j++){
+   let v=finishBilin(soft,cx+sgn*Math.abs(pts4.dxs[j])/scale,cy+pts4.dys[j]/scale);if(v>=.5){dens++;grid[pts4.idx[j]]=1}
+  }
+  dens/=pts4.n;let edges=0;for(let y=0;y<N;y+=4)for(let x=0;x<N;x+=4){let i=y*N+x,v=grid[i];if(x+4<N&&grid[i+4]!==v)edges++;if(y+4<N&&grid[i+4*N]!==v)edges++}
+  grid.fill(0)
+  let sc=edges-Math.max(0,dens-.55)*26000-Math.max(0,.30-dens)*20000;if(sc>best){best=sc;side=sgn}
+ }
+ let out=new Uint8Array(L),dens=0
+ for(let j=0;j<pts.n;j++){let v=finishBilin(soft,cx+side*Math.abs(pts.dxs[j])/scale,cy+pts.dys[j]/scale);if(v>=.5){out[pts.idx[j]]=1;dens++}}
+ dens/=pts.n
+ if(dens>.64)out=finishErode(out,Math.min(3,Math.ceil((dens-.62)*18)))
+ out=finishClean(out,30,16)
+ if(border===false)return finishNaturalConnect(out)
+ return finishBridge(finishUnionBorder(out,'mirror',0),'mirror',0)
+}
+function finishNaturalConnect(out){
+ let [a,list]=components(out)
+ if(list.length<=1)return out
+ try{let r=organicBridge(out,{});return r.mask}catch(e){return out}
+}
+function finishUnsym(soft,geo,shape,fold){
+ let raw=new Uint8Array(L),x0=N,y0=N,x1=-1,y1=-1
+ for(let i=0;i<L;i++)if(soft[i]>=.5){raw[i]=1;let x=i&1023,y=i>>10;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+ if(x1<0)return raw
+ let w=x1-x0+1,h=y1-y0+1,out=new Uint8Array(L),cx=(x0+x1+1)/2,cy=(y0+y1+1)/2
+ let rx,ry
+ if(shape==='circle'){rx=ry=322}else if(shape==='square'){rx=ry=310}else{rx=352;ry=360}
+ let sc=Math.min(2*rx/w,2*ry/h)
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++){
+  let dx=x+.5-512,dy=y+.5-512
+  if(shape==='circle'){if(dx*dx+dy*dy>(rx+2)*(rx+2))continue}
+  else if(shape==='square'){if(Math.abs(dx)>rx+2||Math.abs(dy)>ry+2)continue}
+  else if((dx/(rx+2))**2+(dy/(ry+2))**2>1)continue
+  let sx=cx+(x+.5-512)/sc,sy=cy+(y+.5-512)/sc
+  if(finishBilin(soft,sx,sy)>=.5)out[y*N+x]=1
+ }
+ out=finishClean(out,30,16)
+ let n=shape==='circle'?((fold>=6&&fold<=12)?fold:8):4
+ out=finishUnionBorder(out,shape==='mirror'?'mirror':shape,n,0)
+ return finishNaturalConnect(out)
+}
+function finishDilateBin(m,k){for(let t=0;t<k;t++){let b=new Uint8Array(L);for(let y=1;y<N-1;y++){let row=y*N;for(let x=1;x<N-1;x++){let i=row+x;if(m[i]||m[i-1]||m[i+1]||m[i-N]||m[i+N]||m[i-N-1]||m[i-N+1]||m[i+N-1]||m[i+N+1])b[i]=1}}m=b}return m}
+function finishCloseBin(m,k){return finishErode(finishDilateBin(m,k),k)}
+// ---- 保语义折剪：中央主景保持原构图（不折叠），外圈按 n 折复制成对称边饰 ----
+const FIN_CORE=0.8,FIN_BANDMIN=0.1
+function finishDilate(s){
+ let d=new Float32Array(L)
+ for(let y=0;y<N;y++){let row=y*N;for(let x=0;x<N;x++){let i=row+x,m=s[i]
+  if(x>0&&s[i-1]>m)m=s[i-1];if(x<N-1&&s[i+1]>m)m=s[i+1];if(y>0&&s[i-N]>m)m=s[i-N];if(y<N-1&&s[i+N]>m)m=s[i+N]
+  d[i]=m}}
+ return d}
+function finishStamp(out){let d=finBx.getImageData(0,0,N,N).data;for(let i=0;i<L;i++)if(d[i*4+3]>=128)out[i]=1;return out}
+// 环带/方环带内的目标像元（极坐标），供折剪与相位搜索复用
+function finishBandPts(scale,rLo,rHi,kind,stride){
+ const idx=[],rs=[],ts=[]
+ for(let y=0;y<N;y+=stride)for(let x=0;x<N;x+=stride){
+  let dx=x+.5-512,dy=y+.5-512,m=kind==='circle'?Math.sqrt(dx*dx+dy*dy):Math.max(Math.abs(dx),Math.abs(dy))
+  if(m<rLo||m>=rHi)continue
+  idx.push(y*N+x);rs.push(m/scale);ts.push(Math.atan2(dy,dx))}
+ return {idx,rs,ts,n:idx.length}}
+// 波浪内环：内缘 r0+amp·cos(n(θ-phase))，外缘再加 w；n 重对称，一眼可数
+function finishWavyRing(n,phase,r0,w,amp){
+ const C=512,TAU=Math.PI*2,ST=Math.max(360,n*32)
+ finDrawStart();finPaper();finBx.beginPath()
+ for(let i=0;i<=ST;i++){let a=i/ST*TAU,r=r0+w+amp*Math.cos(n*(a-phase)),x=C+r*Math.cos(a),y=C+r*Math.sin(a);if(i)finBx.lineTo(x,y);else finBx.moveTo(x,y)}
+ for(let i=ST;i>=0;i--){let a=i/ST*TAU,r=r0+amp*Math.cos(n*(a-phase));finBx.lineTo(C+r*Math.cos(a),C+r*Math.sin(a))}
+ finBx.closePath();finBx.fill('evenodd')
+}
+function finishFrameRing(h,w){finDrawStart();finPaper();finBx.fillRect(512-h-w,512-h-w,2*(h+w),2*(h+w));finCut();finBx.fillRect(512-h,512-h,2*h,2*h);finPaper()}
+// 主景：按原图方向等比缩放进 clip 区域；缩小后用膨胀图补回被吃掉的细线
+function finishCoreScene(soft,softD,cx,cy,scale,clip){
+ let out=new Uint8Array(L)
+ for(let y=0;y<N;y++){let dy=y+.5-512,row=y*N;for(let x=0;x<N;x++){let dx=x+.5-512
+  if(clip(dx,dy))continue
+  let sx=cx+dx/scale,sy=cy+dy/scale,v=finishBilin(soft,sx,sy)
+  if(v<.5){let w=finishBilin(softD,sx,sy)-.25;if(w>v)v=w}
+  if(v>=.5)out[row+x]=1}}
+ return out}
+// 对称桥接：把零散纸片沿对称轨道连到主连通片（outward=false 时向内连到内环）
+function finishSymBridge(out,kind,n,phase,seed,rTarget,inward){
+ phase=phase||0
+ for(let iter=0;iter<16;iter++){
+  let [lab,list]=components(out),mainId=lab[seed]||(list[0]&&list[0][0]),best=null
+  for(let [id,size] of list){if(id===mainId||size<40)continue;if(!best||size>best[1])best=[id,size]}
+  if(!best)break
+  let id=best[0],ext=inward?1e9:-1,th=0
+  for(let i=0;i<L;i++)if(lab[i]===id){let dx=(i&1023)+.5-512,dy=(i>>10)+.5-512,r=Math.sqrt(dx*dx+dy*dy);if(inward?r<ext:r>ext){ext=r;th=Math.atan2(dy,dx)}}
+  let angs=[]
+  if(kind==='circle'){let per=2*Math.PI/n;for(let k=0;k<n;k++)angs.push(th+k*per,2*phase-th+k*per)}
+  else for(let k=0;k<4;k++)angs.push(th+k*Math.PI/2,-th+k*Math.PI/2)
+  let uniq=[];for(let a of angs){a=((a%(2*Math.PI))+2*Math.PI)%(2*Math.PI);if(!uniq.some(u=>Math.min(Math.abs(u-a),2*Math.PI-Math.abs(u-a))<.03))uniq.push(a)}
+  for(let a of uniq){
+   let ca=Math.cos(a),sa=Math.sin(a),rt=kind==='square'?rTarget/Math.max(Math.abs(ca),Math.abs(sa)):rTarget
+   if(inward){for(let r=ext+3.5;r>=rt;r-=.6)finishStampDisc(out,512+r*ca,512+r*sa,3.3)}
+   else{for(let r=ext-3.5;r<=rt;r+=.6)finishStampDisc(out,512+r*ca,512+r*sa,3.3)}
+  }
+ }
+ let [lab2,list2]=components(out),mainId=lab2[seed]||(list2[0]&&list2[0][0])
+ for(let i=0;i<L;i++)if(out[i]&&lab2[i]!==mainId)out[i]=0
+ return out}
+function finishKeep(soft,geo,fold,kind,border){
+ const circ=kind==='circle',RI=circ?350:336,RC=Math.round(RI*FIN_CORE),W=circ?9:8,AMP=circ?7:0,cx=geo.cx,cy=geo.cy
+ let softD=finishDilate(soft),core
+ if(circ)core=finishCoreScene(soft,softD,cx,cy,(RC-AMP+1)/geo.R,(dx,dy)=>dx*dx+dy*dy>RC*RC)
+ else core=finishCoreScene(soft,softD,cx,cy,Math.min(2*(RC-1)/geo.w,2*(RC-1)/geo.h),(dx,dy)=>Math.abs(dx)>RC||Math.abs(dy)>RC)
+ core=finishClean(core,10,6)
+ // 外圈边饰：把原图外环按 n 折复制；自动折数时按“每折边缘数”挑 n
+ let grid=new Uint8Array(L),n,phase,band=new Uint8Array(L),dens=-1
+ if(!circ)n=4
+ else if(fold>=6&&fold<=12)n=fold
+ else{n=8;let best=-1e9,pb=finishBandPts(RI/geo.R,RC,RI,'circle',8)
+  for(let k of [6,8,10,12])for(let j=0;j<16;j++){let sc=finishFoldScore(pb,soft,cx,cy,k,j*2*Math.PI/k/16,grid,8)/k;if(sc>best){best=sc;n=k}}}
+ // 取样环带：默认取画面最外一圈；外圈太稀（四周留白）时向内换一环，保证边饰有内容
+ for(let k of [1,1.3,1.6]){
+  let p4=finishBandPts(RI/geo.R*k,RC,RI,kind,4),ph
+  if(circ)ph=finishAutoPhase(p4,soft,cx,cy,n,grid,4)
+  else ph=finishFoldScore(p4,soft,cx,cy,4,0,grid,4)>=finishFoldScore(p4,soft,cx,cy,4,Math.PI/4,grid,4)?0:Math.PI/4
+  let b=new Uint8Array(L),d=finishFoldPts(finishBandPts(RI/geo.R*k,RC,RI,kind,1),soft,cx,cy,n,ph,b)
+  if(d>dens){dens=d;band=b;phase=ph}
+  if(d>=FIN_BANDMIN)break
+ }
+ if(dens>.55)band=finishErode(band,Math.min(3,Math.ceil((dens-.5)*20)))
+ band=finishClean(finishCloseBin(band,2),30,16)
+ let out=new Uint8Array(L)
+ if(circ)finishWavyRing(n,phase,RC,W,AMP);else finishFrameRing(RC,W)
+ finishStamp(out)
+ for(let i=0;i<L;i++)if(core[i])out[i]=1
+ out=finishNaturalConnect(out)
+ for(let i=0;i<L;i++)if(band[i])out[i]=1
+ if(border)finishUnionBorder(out,kind,n,phase)
+ finishPhase=phase;finishLastN=n
+ let seed=border?(512-(circ?475:400))*N+512:512*N+512+RC+4
+ return border?finishSymBridge(out,kind,n,phase,seed,circ?357:345,false):finishSymBridge(out,kind,n,phase,seed,RC,true)
+}
+function finishBaseLabel(shape,fold,border,sym,keep,n){
+ if(!sym){
+  if(shape==='circle')return (border?'圆形外框':'圆形构图')+' · 不对称主体'+(border?' · 莲瓣连珠圆环':'')
+  if(shape==='square')return (border?'方形外框':'方形构图')+' · 不对称主体'+(border?' · 回纹角花方窗框':'')
+  return (border?'椭圆外框':'椭圆构图')+' · 不对称主体'+(border?' · 椭圆莲瓣花边':'')
+ }
+ if(shape==='circle'){let nn=(fold>=6&&fold<=12)?fold:(n||8);return keep?'圆形团花 · 保语义折剪 · 主景 + D'+nn+' 折边'+(border?' · 莲瓣连珠圆环':' · 无外框'):'圆形团花 · D'+nn+' 折剪对称'+(border?' · 莲瓣连珠圆环':' · 无外框')}
+ if(shape==='square')return keep?'方形窗花 · 保语义折剪 · 主景 + D4 折边'+(border?' · 回纹角花方窗框':' · 无外框'):'方形窗花 · D4 四折对称'+(border?' · 回纹角花方窗框':' · 无外框')
+ return '左右对称 · 竖直镜像折叠'+(border?' · 椭圆莲瓣花边':' · 无外框')
+}
+function finishMask(base,level,neg,cfg){
+ let t0=performance.now()
+ let s=finishSoftArray(base,level,neg),raw=new Uint8Array(L);for(let i=0;i<L;i++)raw[i]=s[i]>=.5?1:0
+ let shape=cfg&&cfg.shape,fold=cfg&&+cfg.fold||0
+ if(!shape||shape==='free'){finishStatus='';return raw}
+ let border=!cfg||cfg.border!==false,sym=!cfg||cfg.sym!==false,keep=!cfg||cfg.keep!==false
+ if(!border&&!sym){finishStatus='未施加对称/外框 · 保持原始剪影 · '+Math.round(performance.now()-t0)+' ms';return raw}
+ let geo=finishMeasure(raw);if(!geo){finishStatus='未检测到红纸，保持原始结果';return raw}
+ let out
+ if(shape==='circle'){let n=(fold>=6&&fold<=12)?fold:8;finishLastN=n;out=sym?(keep?finishKeep(s,geo,n,'circle',border):finishCircle(s,geo,n,border)):finishUnsym(s,geo,'circle',n)}
+ else if(shape==='square'){finishLastN=4;out=sym?(keep?finishKeep(s,geo,4,'square',border):finishSquare(s,geo,border)):finishUnsym(s,geo,'square',4)}
+ else if(shape==='mirror'){out=sym?finishMirror(s,geo,border):finishUnsym(s,geo,'mirror',0)}
+ else return raw
+ finishStatus=finishBaseLabel(shape,fold,border,sym,keep,finishLastN)+' · '+Math.round(performance.now()-t0)+' ms'
+ return out
+}
+function pendingFinish(force){
+ let shape=FIN_SHAPES[$('shape').selectedIndex]||'circle'
+ if(shape==='free')return null
+ if(!force&&!$('finishOn').checked)return null
+ let border=$('finishBorder').checked,sym=$('finishSym').checked
+ if(!border&&!sym)return null
+ return {shape,fold:+$('finishFold').value||0,border,sym,keep:$('finishKeep').value!=='0'}
+}
+function finishLabel(cfg){
+ if(!cfg)return ''
+ return finishBaseLabel(cfg.shape,+cfg.fold||0,cfg.border!==false,cfg.sym!==false,cfg.keep!==false)
+}
+function showFinish(){
+ let el=$('finishInfo');if(!el)return
+ el.textContent=finishCfg?('当前：'+(finishStatus||finishLabel(finishCfg))):'当前图层未成形'
+}
+$('finishApply').onclick=()=>{
+ if(!editable()||!base)return
+ let cfg=pendingFinish(true)
+ if(!cfg){save('保持原剪影');finishCfg=null;controls(level,neg);convert();notice('当前未勾选外轮廓/对称折叠，保持原始剪影');return}
+ save('传统成形');finishCfg=cfg;controls(level,neg);convert();notice('已按当前外轮廓/对称设置成形 · 可撤销或调整')
+}
+$('finishClear').onclick=()=>{
+ if(!editable()||!base)return
+ if(!finishCfg){notice('当前图层未成形');return}
+ save('还原未成形');finishCfg=null;convert();notice('已还原为未成形的原始剪影')
+}
+function refitFinish(){
+ if(!finishCfg||!base||!editable())return
+ save('调整成形');finishCfg={...finishCfg,border:$('finishBorder').checked,sym:$('finishSym').checked,keep:$('finishKeep').value!=='0'};controls(level,neg);convert();notice('已更新外轮廓/对称设置')
+}
+$('finishBorder').onchange=refitFinish
+$('finishSym').onchange=refitFinish
+$('finishKeep').onchange=refitFinish
+$('finishFold').onchange=()=>{
+ if(!finishCfg||!base||!editable())return
+ save('更换折数');finishCfg={...finishCfg,fold:+$('finishFold').value||0,keep:$('finishKeep').value!=='0'};controls(level,neg);convert();notice('已按新折数重新成形')
+}
+$('shape').onchange=showFinish
+const q=new Int32Array(L)
+$('yinyang').onclick=()=>{
+ if(!editable()||!mask)return
+ let ink=0;for(let i=0;i<L;i++)if(mask[i])ink++;
+ if(!ink){notice('当前图案为空，无法转换');return}
+ // 阴刻：背景变成纸，原来是纸的位置镂空（整幅取反）；再点一次还原
+ let next=new Uint8Array(L);
+ for(let i=0;i<L;i++)next[i]=mask[i]?0:1;
+ save('阴阳刻转换');mask=next;segment();
+ $('yinyangInfo').textContent='已转换：背景成为纸面，原纸面位置镂空；再点一次可切回。';
+ notice('已完成阴阳刻转换（背景变纸面，原纸面镂空）· 可撤销或再次切换');
+}
+/* Organic bridge algorithm - pure JS, 1024x1024 binary mask. */
+function organicBridge(input, opt) {
+  opt = opt || {};
+  const N = 1024, L = N * N, T0 = performance.now();
+  const out = new Uint8Array(input);
+  let K = 0;
+  // ---------- 1. label paper components (4-connected) ----------
+  const lab = new Int32Array(L), queue = new Int32Array(L), comps = [];
+  for (let i = 0; i < L; i++) {
+    if (!out[i] || lab[i]) continue;
+    const id = ++K;
+    let head = 0, tail = 0, area = 0, sx = 0, sy = 0;
+    queue[tail++] = i; lab[i] = id;
+    while (head < tail) {
+      const p = queue[head++], x = p & 1023, y = p >> 10;
+      area++; sx += x; sy += y;
+      if (x > 0 && out[p - 1] && !lab[p - 1]) { lab[p - 1] = id; queue[tail++] = p - 1; }
+      if (x < N - 1 && out[p + 1] && !lab[p + 1]) { lab[p + 1] = id; queue[tail++] = p + 1; }
+      if (p >= N && out[p - N] && !lab[p - N]) { lab[p - N] = id; queue[tail++] = p - N; }
+      if (p < L - N && out[p + N] && !lab[p + N]) { lab[p + N] = id; queue[tail++] = p + N; }
+    }
+    comps.push({ id: id, area: area, cx: sx / area, cy: sy / area });
+  }
+  if (K < 2) return { mask: out, layer: new Uint8Array(L), bridges: [], added: 0,
+    stats: { before: K, after: K, bridges: 0, length: 0, ms: performance.now() - T0 } };
+
+  // ---------- 1b. optional grayscale guide (from original / base luminance) ----------
+  // guide[i] in [0,1]: how "paper-like / dark" a blank pixel looks in the source gray image.
+  // pure white -> 0, threshold boundary -> 1. Used for MST edge cost and path routing.
+  let guide = null;
+  if (opt && opt.gray) {
+    const gr = opt.gray, lv = opt.level || 155, neg = !!opt.neg;
+    guide = new Float32Array(L);
+    if (neg) { const den = Math.max(1, lv); for (let i = 0; i < L; i++) { let v = gr[i] / den; guide[i] = v < 0 ? 0 : v > 1 ? 1 : v; } }
+    else { const den = Math.max(1, 255 - lv); for (let i = 0; i < L; i++) { let v = (255 - gr[i]) / den; guide[i] = v < 0 ? 0 : v > 1 ? 1 : v; } }
+  }
+
+  // ---------- 2. distance transforms (chamfer 1 / sqrt2) ----------
+  const INF = 1e9, S2 = 1.41421356;
+  // din: distance from paper pixel to nearest blank (half local thickness)
+  const din = new Float32Array(L);
+  for (let i = 0; i < L; i++) din[i] = out[i] ? INF : 0;
+  for (let y = 0; y < N; y++) {
+    const row = y * N;
+    for (let x = 0; x < N; x++) {
+      const p = row + x; let d = din[p];
+      if (x > 0 && din[p - 1] + 1 < d) d = din[p - 1] + 1;
+      if (y > 0) {
+        if (din[p - N] + 1 < d) d = din[p - N] + 1;
+        if (x > 0 && din[p - N - 1] + S2 < d) d = din[p - N - 1] + S2;
+        if (x < N - 1 && din[p - N + 1] + S2 < d) d = din[p - N + 1] + S2;
+      }
+      din[p] = d;
+    }
+  }
+  for (let y = N - 1; y >= 0; y--) {
+    const row = y * N;
+    for (let x = N - 1; x >= 0; x--) {
+      const p = row + x; let d = din[p];
+      if (x < N - 1 && din[p + 1] + 1 < d) d = din[p + 1] + 1;
+      if (y < N - 1) {
+        if (din[p + N] + 1 < d) d = din[p + N] + 1;
+        if (x > 0 && din[p + N - 1] + S2 < d) d = din[p + N - 1] + S2;
+        if (x < N - 1 && din[p + N + 1] + S2 < d) d = din[p + N + 1] + S2;
+      }
+      din[p] = d;
+    }
+  }
+  // dist/near: nearest paper cell (Voronoi) for every cell
+  const dist = new Float32Array(L), near = new Int32Array(L);
+  for (let i = 0; i < L; i++) { if (out[i]) { dist[i] = 0; near[i] = lab[i]; } else { dist[i] = INF; near[i] = 0; } }
+  for (let y = 0; y < N; y++) {
+    const row = y * N;
+    for (let x = 0; x < N; x++) {
+      const p = row + x; let d = dist[p], l = near[p];
+      if (x > 0 && dist[p - 1] + 1 < d) { d = dist[p - 1] + 1; l = near[p - 1]; }
+      if (y > 0) {
+        if (x > 0 && dist[p - N - 1] + S2 < d) { d = dist[p - N - 1] + S2; l = near[p - N - 1]; }
+        if (dist[p - N] + 1 < d) { d = dist[p - N] + 1; l = near[p - N]; }
+        if (x < N - 1 && dist[p - N + 1] + S2 < d) { d = dist[p - N + 1] + S2; l = near[p - N + 1]; }
+      }
+      dist[p] = d; near[p] = l;
+    }
+  }
+  for (let y = N - 1; y >= 0; y--) {
+    const row = y * N;
+    for (let x = N - 1; x >= 0; x--) {
+      const p = row + x; let d = dist[p], l = near[p];
+      if (x < N - 1 && dist[p + 1] + 1 < d) { d = dist[p + 1] + 1; l = near[p + 1]; }
+      if (y < N - 1) {
+        if (x < N - 1 && dist[p + N + 1] + S2 < d) { d = dist[p + N + 1] + S2; l = near[p + N + 1]; }
+        if (dist[p + N] + 1 < d) { d = dist[p + N] + 1; l = near[p + N]; }
+        if (x > 0 && dist[p + N - 1] + S2 < d) { d = dist[p + N - 1] + S2; l = near[p + N - 1]; }
+      }
+      dist[p] = d; near[p] = l;
+    }
+  }
+
+  // ---------- 3. candidate gap pairs from Voronoi boundaries ----------
+  const pairs = new Map();
+  function addPair(a, b, p, q, g) {
+    if (a > b) { const t = a; a = b; b = t; const u = p; p = q; q = u; }
+    const key = a * 4096 + b, old = pairs.get(key);
+    if (!old || g < old.gap) pairs.set(key, { u: a, v: b, gap: g, p: p, q: q, ax: (p & 1023), ay: (p >> 10), bx: (q & 1023), by: (q >> 10) });
+  }
+  for (let y = 0; y < N; y++) {
+    const row = y * N;
+    for (let x = 0; x < N; x++) {
+      const p = row + x, lu = near[p]; if (!lu) continue;
+      const du = dist[p];
+      if (x < N - 1) {
+        const q = p + 1, lv = near[q];
+        if (lv && lv !== lu) addPair(lu, lv, p, q, du + dist[q] + 1 - 1);
+        if (y < N - 1) { const q2 = p + N + 1, lv2 = near[q2]; if (lv2 && lv2 !== lu) addPair(lu, lv2, p, q2, du + dist[q2] + S2 - 1); }
+      }
+      if (y < N - 1) {
+        const q3 = p + N, lv3 = near[q3];
+        if (lv3 && lv3 !== lu) addPair(lu, lv3, p, q3, du + dist[q3] + 1 - 1);
+        if (x > 0) { const q4 = p + N - 1, lv4 = near[q4]; if (lv4 && lv4 !== lu) addPair(lu, lv4, p, q4, du + dist[q4] + S2 - 1); }
+      }
+    }
+  }
+
+  // composite edge cost: gap length + how much pure-white space the gap crosses (darker guide = cheaper)
+  for (const e of pairs.values()) {
+    let white = 0;
+    if (guide) {
+      const n = Math.max(2, Math.ceil(e.gap)); let s = 0;
+      for (let k = 0; k <= n; k++) { const t = k / n, x = Math.round(e.ax + (e.bx - e.ax) * t), y = Math.round(e.ay + (e.by - e.ay) * t); s += 1 - guide[Math.min(L - 1, Math.max(0, y * N + x))]; }
+      white = s / (n + 1);
+    }
+    e.white = white; e.cost = e.gap * (1 + 0.18 * white);
+  }
+
+  // ---------- 4. minimum spanning tree (Prim from largest piece) ----------
+  const adj = Array.from({ length: K + 1 }, () => []);
+  for (const e of pairs.values()) { adj[e.u].push(e); adj[e.v].push(e); }
+  let start = 1;
+  for (let i = 2; i <= K; i++) if (comps[i - 1].area > comps[start - 1].area) start = i;
+  const used = new Uint8Array(K + 1), heap = [];
+  function hpush(e) {
+    heap.push(e); let i = heap.length - 1;
+    while (i > 0) { const j = (i - 1) >> 1; if (heap[j].cost <= heap[i].cost) break; const t = heap[j]; heap[j] = heap[i]; heap[i] = t; i = j; }
+  }
+  function hpop() {
+    const top = heap[0], last = heap.pop();
+    if (heap.length) {
+      heap[0] = last; let i = 0;
+      for (;;) {
+        let l = 2 * i + 1, r = l + 1, m = i;
+        if (l < heap.length && heap[l].cost < heap[m].cost) m = l;
+        if (r < heap.length && heap[r].cost < heap[m].cost) m = r;
+        if (m === i) break; const t = heap[m]; heap[m] = heap[i]; heap[i] = t; i = m;
+      }
+    }
+    return top;
+  }
+  used[start] = 1; let covered = 1; const chosen = [];
+  for (const e of adj[start]) hpush(e);
+  while (covered < K && heap.length) {
+    const e = hpop(), ua = used[e.u], va = used[e.v];
+    if (ua && va) continue;
+    const other = ua ? e.v : e.u; used[other] = 1; covered++; chosen.push(e);
+    for (const f of adj[other]) if (!(used[f.u] && used[f.v])) hpush(f);
+  }
+  // graph should be connected; fallback: connect any missing comp to nearest connected comp by brute force
+  if (covered < K) {
+    for (let id = 1; id <= K; id++) if (!used[id]) {
+      let best = null;
+      for (const e of pairs.values()) {
+        if ((e.u === id && used[e.v]) || (e.v === id && used[e.u])) if (!best || e.cost < best.cost) best = e;
+      }
+      if (best) { used[id] = 1; covered++; chosen.push(best); }
+    }
+  }
+
+  // ---------- 5. route each bridge ----------
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function hash(x, y, s) {
+    let h = Math.imul(x + 1, 374761393) ^ Math.imul(y + 1, 668265263) ^ Math.imul(s + 1, 2246822519);
+    h = Math.imul(h ^ (h >>> 13), 1274126177);
+    return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
+  }
+  const thickCache = new Float32Array(L).fill(-1);
+  function thicknessAt(i) {
+    let t = thickCache[i]; if (t >= 0) return t;
+    const x = i & 1023, y = i >> 10; t = 0;
+    for (let dy = -6; dy <= 6; dy++) {
+      const yy = y + dy; if (yy < 0 || yy >= N) continue;
+      const ro = yy * N;
+      for (let dx = -6; dx <= 6; dx++) {
+        if (dx * dx + dy * dy > 36) continue;
+        const xx = x + dx; if (xx < 0 || xx >= N) continue;
+        const v = din[ro + xx]; if (v > t) t = v;
+      }
+    }
+    thickCache[i] = t; return t;
+  }
+  // outward unit normal at boundary pixel i (disk centroid heuristic)
+  function outward(i, fx, fy) {
+    const x = i & 1023, y = i >> 10; let sx = 0, sy = 0, sw = 0;
+    for (let dy = -5; dy <= 5; dy++) {
+      const yy = y + dy; if (yy < 0 || yy >= N) continue;
+      for (let dx = -5; dx <= 5; dx++) {
+        const r2 = dx * dx + dy * dy; if (r2 > 25 || !r2) continue;
+        const xx = x + dx; if (xx < 0 || xx >= N) continue;
+        if (out[yy * N + xx]) { const w = 1 / r2; sx += dx * w; sy += dy * w; sw += w; }
+      }
+    }
+    let nx = -sx, ny = -sy, nl = Math.hypot(nx, ny);
+    if (nl < 1e-4 * sw + 1e-5) return [fx, fy];
+    return [nx / nl, ny / nl];
+  }
+  function isBoundary(i) {
+    const x = i & 1023;
+    return x === 0 || !out[i - 1] || x === N - 1 || !out[i + 1] || i < N || !out[i - N] || i >= L - N || !out[i + N];
+  }
+  // thin-stroke helpers: tangent / contour alignment for endpoint scoring
+  const thinCache = new Float32Array(L).fill(-1);
+  function thinnessAt(i) {
+    let v = thinCache[i]; if (v >= 0) return v;
+    const t = thicknessAt(i); v = t >= 3.6 ? 0 : (3.6 - t) / 2.0; if (v > 1) v = 1; if (v < 0) v = 0;
+    thinCache[i] = v; return v;
+  }
+  function fastNormal(i) {
+    const x = i & 1023, y = i >> 10;
+    const gx = din[y * N + Math.min(N - 1, x + 1)] - din[y * N + Math.max(0, x - 1)];
+    const gy = din[Math.min(N - 1, y + 1) * N + x] - din[Math.max(0, y - 1) * N + x];
+    const l = Math.hypot(gx, gy); return l < 1e-6 ? [0, 0] : [-gx / l, -gy / l];
+  }
+  function sampleList(list, cap) {
+    if (list.length <= cap) return list;
+    const step = list.length / cap, res = [];
+    for (let k = 0; k < cap; k++) res.push(list[Math.floor(k * step)]);
+    return res;
+  }
+  // Grayscale-guided A* routing for visible bridges (gap >= 9 px).
+  // Cost per step = length * (1 + W_WHITE * whiteness + W_DEV * deviation^2 + bend penalty + obstacle penalty).
+  // A route is only accepted if it stays close to the direct span and measurably follows darker guide pixels;
+  // otherwise the bridge falls back to the organic cubic used before (adaptive, no regression).
+  function tryRoute(Ax, Ay, Bx, By, P0x, P0y, P3x, P3y, e, d, rRootA, rRootB, rMid) {
+    const span = Math.hypot(P3x - P0x, P3y - P0y);
+    if (!guide || span < 9) return null;
+    const dxs = [1, 1, 0, -1, -1, -1, 0, 1], dys = [0, 1, 1, 1, 0, -1, -1, -1], lens = [1, 1.41421356, 1, 1.41421356, 1, 1.41421356, 1, 1.41421356];
+    const nS = Math.max(8, Math.ceil(span));
+    let wStraight = 0;
+    for (let k = 0; k <= nS; k++) {
+      const t = k / nS, x = clamp(Math.round(P0x + (P3x - P0x) * t), 0, 1023), y = clamp(Math.round(P0y + (P3y - P0y) * t), 0, 1023);
+      wStraight += 1 - guide[y * N + x];
+    }
+    wStraight /= nS + 1;
+    const margin = Math.min(84, Math.ceil(span * 0.34 + 14));
+    const x0 = Math.max(0, Math.floor(Math.min(P0x, P3x) - margin)), x1 = Math.min(N - 1, Math.ceil(Math.max(P0x, P3x) + margin));
+    const y0 = Math.max(0, Math.floor(Math.min(P0y, P3y) - margin)), y1 = Math.min(N - 1, Math.ceil(Math.max(P0y, P3y) + margin));
+    const W = x1 - x0 + 1, H = y1 - y0 + 1, S = W * H * 8;
+    const gScore = new Float32Array(S).fill(1e9), prev = new Int32Array(S).fill(-1);
+    const hf = [], hs = [];
+    function hp(f, s) {
+      let i = hf.length; hf.push(f); hs.push(s);
+      while (i > 0) { const p = (i - 1) >> 1; if (hf[p] <= hf[i]) break; const tf = hf[p]; hf[p] = hf[i]; hf[i] = tf; const ts = hs[p]; hs[p] = hs[i]; hs[i] = ts; i = p; }
+    }
+    function hpop() {
+      const f = hf[0], s = hs[0], lf = hf.pop(), ls = hs.pop();
+      if (hf.length) {
+        hf[0] = lf; hs[0] = ls; let i = 0;
+        for (;;) { let l = 2 * i + 1, r = l + 1, m = i; if (l < hf.length && hf[l] < hf[m]) m = l; if (r < hf.length && hf[r] < hf[m]) m = r; if (m === i) break; const tf = hf[m]; hf[m] = hf[i]; hf[i] = tf; const ts = hs[m]; hs[m] = hs[i]; hs[i] = ts; i = m; }
+      }
+      return [f, s];
+    }
+    const sx = clamp(Math.round(P0x), x0, x1), sy = clamp(Math.round(P0y), y0, y1), gx = clamp(Math.round(P3x), x0, x1), gy = clamp(Math.round(P3y), y0, y1);
+    for (let nd = 0; nd < 8; nd++) { const ns = ((sy - y0) * W + (sx - x0)) * 8 + nd; gScore[ns] = 0; hp(Math.hypot(gx - sx, gy - sy), ns); }
+    const tx = (P3x - P0x) / span, ty = (P3y - P0y) / span, goalCell = (gy - y0) * W + (gx - x0);
+    let goalState = -1, expansions = 0;
+    while (hf.length) {
+      const pop = hpop(), s = pop[1], cell = s >> 3, dir = s & 7;
+      if (cell === goalCell) { goalState = s; break; }
+      if (++expansions > 280000) break;
+      const g0 = gScore[s], cx = (cell % W) + x0, cy = ((cell / W) | 0) + y0;
+      for (let nd = 0; nd < 8; nd++) {
+        const nx = cx + dxs[nd], ny = cy + dys[nd];
+        if (nx < x0 || nx > x1 || ny < y0 || ny > y1) continue;
+        const i = ny * N + nx, l = lab[i];
+        let cc;
+        if (out[i]) {
+          if (l !== e.u && l !== e.v) { if (din[i] >= 2.2) continue; cc = 3.4; }
+          else cc = 1 + 3.4 * Math.min(1, din[i] / 3.2);
+        } else cc = 1 + 3.2 * (1 - guide[i]);
+        const vx = nx - P0x, vy = ny - P0y, perp = Math.abs(vx * -ty + vy * tx);
+        if (perp > margin) continue;
+        const pr = perp / (0.42 * span + 10); cc += 0.9 * pr * pr;
+        let dd = Math.abs(nd - dir); if (dd > 4) dd = 8 - dd;
+        cc += dd === 0 ? 0 : dd === 1 ? 0.50 : dd === 2 ? 1.35 : dd === 3 ? 3.1 : 5.0;
+        const ng = g0 + lens[nd] * cc, ns = ((ny - y0) * W + (nx - x0)) * 8 + nd;
+        if (ng < gScore[ns] - 1e-6) { gScore[ns] = ng; prev[ns] = s; hp(ng + 1.15 * Math.hypot(gx - nx, gy - ny), ns); }
+      }
+    }
+    if (goalState < 0) return null;
+    const cells = [];
+    for (let s = goalState; s !== -1; s = prev[s]) { const cell = s >> 3; cells.push([(cell % W) + x0, ((cell / W) | 0) + y0]); if (prev[s] === -1) break; }
+    cells.reverse();
+    // simplify the grid path to ~20 control points, then smooth with Chaikin so micro-staircases vanish
+    let pts = [[P0x, P0y]];
+    const simplify = Math.max(1, Math.round((cells.length - 1) / 18));
+    const addPt = (x, y) => { const l = pts[pts.length - 1]; if (Math.hypot(x - l[0], y - l[1]) > 1.2) pts.push([x, y]); };
+    for (let k = 0; k < cells.length; k += simplify) addPt(cells[k][0], cells[k][1]);
+    if (cells.length > 1) addPt(cells[cells.length - 1][0], cells[cells.length - 1][1]);
+    const lastPt = pts[pts.length - 1];
+    if (Math.hypot(P3x - lastPt[0], P3y - lastPt[1]) < 1.2) pts[pts.length - 1] = [P3x, P3y]; else pts.push([P3x, P3y]);
+    if (pts.length < 4) return null;
+    for (let it = 0; it < 4; it++) {
+      const np = [pts[0]];
+      for (let k = 0; k < pts.length - 1; k++) {
+        const ax = pts[k][0], ay = pts[k][1], bx = pts[k + 1][0], by = pts[k + 1][1];
+        np.push([ax * 0.75 + bx * 0.25, ay * 0.75 + by * 0.25]); np.push([ax * 0.25 + bx * 0.75, ay * 0.25 + by * 0.75]);
+      }
+      np.push(pts[pts.length - 1]); pts = np;
+    }
+    // resample uniformly at ~1 px and smooth twice with a triangular 9-tap kernel to remove residual corner energy
+    let rawLen = 0; const rawCum = [0];
+    for (let k = 1; k < pts.length; k++) { rawLen += Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1]); rawCum.push(rawLen); }
+    const M = Math.max(8, Math.round(rawLen)); let U = [];
+    for (let k = 0; k <= M; k++) {
+      const target = rawLen * k / M; let j = 1; while (j < rawCum.length - 1 && rawCum[j] < target) j++;
+      const t = (target - rawCum[j - 1]) / Math.max(1e-6, rawCum[j] - rawCum[j - 1]);
+      U.push([pts[j - 1][0] + (pts[j][0] - pts[j - 1][0]) * t, pts[j - 1][1] + (pts[j][1] - pts[j - 1][1]) * t]);
+    }
+    for (let pass = 0; pass < 2; pass++) {
+      const V = U.map(p => [p[0], p[1]]);
+      for (let k = 1; k < M; k++) {
+        let sx = 0, sy = 0, sw = 0;
+        for (let r = -4; r <= 4; r++) { let idx = k + r; if (idx < 0) idx = 0; if (idx > M) idx = M; const w = 5 - Math.abs(r); sx += U[idx][0] * w; sy += U[idx][1] * w; sw += w; }
+        V[k][0] = sx / sw; V[k][1] = sy / sw;
+      }
+      U = V;
+    }
+    pts = U;
+    let len = 0; const cum = [0];
+    for (let k = 1; k < pts.length; k++) { len += Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1]); cum.push(len); }
+    if (len > 1.45 * span + 8 || len < span * 0.95) return null;
+    let wRoute = 0; const wN = Math.max(8, Math.ceil(len / 2));
+    for (let k = 0; k <= wN; k++) {
+      const target = len * k / wN; let j = 1; while (j < cum.length - 1 && cum[j] < target) j++;
+      const t = (target - cum[j - 1]) / Math.max(1e-6, cum[j] - cum[j - 1]);
+      const x = clamp(Math.round(pts[j - 1][0] + (pts[j][0] - pts[j - 1][0]) * t), 0, 1023), y = clamp(Math.round(pts[j - 1][1] + (pts[j][1] - pts[j - 1][1]) * t), 0, 1023);
+      wRoute += 1 - guide[y * N + x];
+    }
+    wRoute /= wN + 1;
+    const gain = wStraight - wRoute;
+    // smoothness guard on the smoothed centerline: max heading change over any 8 px arc-length window
+    let maxTurn8 = 0;
+    {
+      const segs = []; for (let k = 1; k < pts.length; k++) segs.push(Math.atan2(pts[k][1] - pts[k - 1][1], pts[k][0] - pts[k - 1][0]));
+      const head = []; for (let k = 0; k < segs.length; k++) { if (!k) head.push(segs[0]); else { let d = segs[k] - segs[k - 1]; if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI; head.push(head[k - 1] + d); } }
+      let j = 0;
+      for (let i = 0; i < head.length; i++) {
+        while (j < head.length - 1 && cum[j + 1] - cum[i] < 8) j++;
+        if (j <= i) { j = i + 1; continue; }
+        if (j >= head.length) break;
+        const t = Math.abs(head[j] - head[i]); if (t > maxTurn8) maxTurn8 = t;
+      }
+      maxTurn8 = maxTurn8 * 180 / Math.PI;
+    }
+    // adaptive acceptance: only when the grayscale line really saves whiteness, detour is modest, and the route is smooth;
+    // otherwise fall back to the organic cubic (so flat/white gaps keep the previous smooth behavior).
+    if (!(gain >= 0.075 && len <= 1.32 * span + 10 && maxTurn8 <= 32)) return null;
+    const nDraw = Math.max(8, Math.ceil(len / 0.7)), lineStep = Math.max(1, Math.floor(nDraw / 28)), line = [];
+    h.beginPath(); let minR = 99, maxR = 0;
+    for (let k = 0; k <= nDraw; k++) {
+      const target = len * k / nDraw; let j = 1; while (j < cum.length - 1 && cum[j] < target) j++;
+      const t = (target - cum[j - 1]) / Math.max(1e-6, cum[j] - cum[j - 1]);
+      const x = pts[j - 1][0] + (pts[j][0] - pts[j - 1][0]) * t, y = pts[j - 1][1] + (pts[j][1] - pts[j - 1][1]) * t;
+      const u = k / nDraw, w = Math.pow(1 - u, 2.8), w2 = Math.pow(u, 2.8);
+      const r = rMid + (rRootA - rMid) * w + (rRootB - rMid) * w2;
+      if (r < minR) minR = r; if (r > maxR) maxR = r;
+      if (k % lineStep === 0 || k === nDraw) line.push([Math.round(x * 10) / 10, Math.round(y * 10) / 10]);
+      h.moveTo(x + r, y); h.arc(x, y, r, 0, Math.PI * 2);
+    }
+    h.fill();
+    return { ax: Ax, ay: Ay, bx: Bx, by: By, gap: d, length: len, rMid: rMid, rRootA: rRootA, rRootB: rRootB, widthMin: 2 * minR, widthMax: 2 * maxR, bow: 0, c: null, line: line, guideRoute: true,
+      wStraight: Math.round(wStraight * 1000) / 1000, wRoute: Math.round(wRoute * 1000) / 1000, guideGain: Math.round(gain * 1000) / 1000, routeTurn8: Math.round(maxTurn8 * 10) / 10 };
+  }
+
+  const bridges = [];
+  let statWMin = 99, statWMax = 0;
+  const cv = document.createElement('canvas'); cv.width = cv.height = N;
+  const h = cv.getContext('2d', { willReadFrequently: true });
+  h.fillStyle = '#fff';
+  for (const e of chosen) {
+    // local search around the Voronoi collision
+    const cx = (e.ax + e.bx) >> 1, cy = (e.ay + e.by) >> 1;
+    let R = Math.min(400, Math.ceil(e.gap * 0.9 + 22)), listU = [], listV = [];
+    for (let attempt = 0; attempt < 4; attempt++) {
+      const x0 = Math.max(0, cx - R), x1 = Math.min(N - 1, cx + R), y0 = Math.max(0, cy - R), y1 = Math.min(N - 1, cy + R);
+      listU.length = 0; listV.length = 0;
+      for (let y = y0; y <= y1; y++) {
+        const ro = y * N;
+        for (let x = x0; x <= x1; x++) {
+          const p = ro + x, l = lab[p];
+          if (!l || (l !== e.u && l !== e.v)) continue;
+          if (!isBoundary(p)) continue;
+          if (l === e.u) listU.push(p); else listV.push(p);
+        }
+      }
+      if (listU.length && listV.length) break;
+      R = Math.min(512, R * 2);
+    }
+    if (!listU.length || !listV.length) continue;
+    const cap = 520, su = sampleList(listU, cap), sv = sampleList(listV, cap);
+    // closest distance first
+    let dmin = 1e9;
+    for (let a = 0; a < su.length; a++) {
+      const pa = su[a], ax = pa & 1023, ay = pa >> 10;
+      for (let b = 0; b < sv.length; b++) {
+        const pb = sv[b], d = Math.hypot((pb & 1023) - ax, (pb >> 10) - ay);
+        if (d < dmin) dmin = d;
+      }
+    }
+    const slack = Math.min(20, Math.max(3.5, dmin * 0.38));
+    let best = null, bestVal = -1e9;
+    for (let a = 0; a < su.length; a++) {
+      const pa = su[a], ax = pa & 1023, ay = pa >> 10;
+      for (let b = 0; b < sv.length; b++) {
+        const pb = sv[b], d = Math.hypot((pb & 1023) - ax, (pb >> 10) - ay);
+        if (d > dmin + slack) continue;
+        let bonus = 0;
+        const fA = thinnessAt(pa), fB = thinnessAt(pb);
+        if (fA > 0 || fB > 0) {
+          const ux = ((pb & 1023) - ax) / d, uy = ((pb >> 10) - ay) / d;
+          if (fA > 0) { const nn = fastNormal(pa); bonus += 0.62 * fA * Math.abs(-nn[1] * ux + nn[0] * uy); }
+          if (fB > 0) { const nn = fastNormal(pb); bonus += 0.62 * fB * Math.abs(-nn[1] * ux + nn[0] * uy); }
+        }
+        const val = 0.82 * (Math.min(thicknessAt(pa), 9) + Math.min(thicknessAt(pb), 9)) - 0.85 * (d - dmin) + bonus;
+        if (val > bestVal) { bestVal = val; best = [pa, pb, d]; }
+      }
+    }
+    // refine to exact closest pixel pair near the chosen pair (undo sampling)
+    let Ax = best[0] & 1023, Ay = best[0] >> 10, Bx = best[1] & 1023, By = best[1] >> 10, d = best[2];
+    if (listU.length > cap || listV.length > cap) {
+      const rad = 8; let bestD = d, ba = best[0], bb = best[1];
+      const candA = listU.filter(p => Math.abs((p & 1023) - Ax) <= rad && Math.abs((p >> 10) - Ay) <= rad);
+      const candB = listV.filter(p => Math.abs((p & 1023) - Bx) <= rad && Math.abs((p >> 10) - By) <= rad);
+      for (const pa of candA) for (const pb of candB) {
+        const dd = Math.hypot((pb & 1023) - (pa & 1023), (pb >> 10) - (pa >> 10));
+        if (dd < bestD) { bestD = dd; ba = pa; bb = pb; }
+      }
+      Ax = ba & 1023; Ay = ba >> 10; Bx = bb & 1023; By = bb >> 10; d = bestD;
+    }
+    const tA = Math.max(0.8, thicknessAt(Ay * N + Ax)), tB = Math.max(0.8, thicknessAt(By * N + Bx));
+    const ddx = Bx - Ax, ddy = By - Ay, dl = Math.hypot(ddx, ddy) || 1, Dx = ddx / dl, Dy = ddy / dl;
+    const nA = outward(Ay * N + Ax, Dx, Dy), nB = outward(By * N + Bx, -Dx, -Dy);
+    const sA = Math.max(0, nA[0] * Dx + nA[1] * Dy), sB = Math.max(0, nB[0] * -Dx + nB[1] * -Dy);
+    let uAx = Dx + nA[0] * sA * 0.9, uAy = Dy + nA[1] * sA * 0.9, uAl = Math.hypot(uAx, uAy) || 1; uAx /= uAl; uAy /= uAl;
+    let uBx = -Dx + nB[0] * sB * 0.9, uBy = -Dy + nB[1] * sB * 0.9, uBl = Math.hypot(uBx, uBy) || 1; uBx /= uBl; uBy /= uBl;
+    // thickness driven widths
+    let rRootA = clamp(0.74 * tA, 2.2, 6.4), rRootB = clamp(0.74 * tB, 2.2, 6.4);
+    let rMid = clamp(1.85 + 0.013 * Math.min(d, 130), 1.9, 3.45);
+    rMid = Math.min(rMid, 1.55 + 0.26 * d);
+    rMid = Math.max(1.55, rMid);
+    // embed roots safely inside paper along inward normal (shrink until inside)
+    let eA = clamp(0.72 * tA, 1.2, 5.8), eB = clamp(0.72 * tB, 1.2, 5.8);
+    let P0x = Ax - nA[0] * eA, P0y = Ay - nA[1] * eA;
+    while (eA > 0 && !(out[(Math.round(P0y) * N + Math.round(P0x))] && Math.round(P0x) >= 0 && Math.round(P0x) < N && Math.round(P0y) >= 0 && Math.round(P0y) < N)) { eA *= 0.6; P0x = Ax - nA[0] * eA; P0y = Ay - nA[1] * eA; }
+    let P3x = Bx - nB[0] * eB, P3y = By - nB[1] * eB;
+    while (eB > 0 && !(out[(Math.round(P3y) * N + Math.round(P3x))] && Math.round(P3x) >= 0 && Math.round(P3x) < N && Math.round(P3y) >= 0 && Math.round(P3y) < N)) { eB *= 0.6; P3x = Bx - nB[0] * eB; P3y = By - nB[1] * eB; }
+    if (eA <= 0) { eA = 0; P0x = Ax; P0y = Ay; }
+    if (eB <= 0) { eB = 0; P3x = Bx; P3y = By; }
+    const span = Math.hypot(P3x - P0x, P3y - P0y) || 1;
+    if (guide && d >= 9) {
+      const rb = tryRoute(Ax, Ay, Bx, By, P0x, P0y, P3x, P3y, e, d, rRootA, rRootB, rMid);
+      if (rb) { bridges.push(rb); continue; }
+    }
+    const r1 = hash(Ax, Ay, 7), r2 = hash(Bx, By, 13), r3 = hash(Ax + Bx, Ay + By, 29);
+    const c1 = 0.33 + 0.09 * r1, c2 = 0.33 + 0.09 * r2;
+    const rb = hash(Ax * 3 + Bx, Ay * 3 + By, 41);
+    let bow = (r3 < 0.5 ? -1 : 1) * (span > 10 && d > 8 ? (0.16 + 0.16 * rb) * Math.min(span, 55) : (0.055 + 0.085 * rb) * Math.min(span, 190));
+    // P1 = P0 + uA*span*c1 + perp*bow ; P2 = P3 + uB*span*c2 + perp*bow*0.9
+    const px = -Dy, py = Dx;
+    const P1x = P0x + uAx * span * c1 + px * bow, P1y = P0y + uAy * span * c1 + py * bow;
+    const P2x = P3x + uBx * span * c2 + px * bow * 0.9, P2y = P3y + uBy * span * c2 + py * bow * 0.9;
+    // sample cubic
+    let arc = 0, prevx = P0x, prevy = P0y;
+    const ns = Math.max(8, Math.ceil((span + Math.abs(bow) * 1.5) / 0.7)), lineStep = Math.max(1, Math.floor(ns / 28)), line = [];
+    const lineAdd = (k, x, y) => { if (k % lineStep === 0 || k === ns) line.push([Math.round(x * 10) / 10, Math.round(y * 10) / 10]); };
+    h.beginPath();
+    let minR = 99, maxR = 0;
+    for (let j = 0; j <= ns; j++) {
+      const t = j / ns, mt = 1 - t;
+      const b0 = mt * mt * mt, b1 = 3 * mt * mt * t, b2 = 3 * mt * t * t, b3 = t * t * t;
+      const x = b0 * P0x + b1 * P1x + b2 * P2x + b3 * P3x;
+      const y = b0 * P0y + b1 * P1y + b2 * P2y + b3 * P3y;
+      if (j) arc += Math.hypot(x - prevx, y - prevy);
+      prevx = x; prevy = y;
+      const w = Math.pow(1 - t, 2.8), w2 = Math.pow(t, 2.8);
+      let r = rMid + (rRootA - rMid) * w + (rRootB - rMid) * w2;
+      if (r < minR) minR = r; if (r > maxR) maxR = r;
+      lineAdd(j, x, y);
+      h.moveTo(x + r, y); h.arc(x, y, r, 0, Math.PI * 2);
+    }
+    h.fill();
+    if (2 * minR < statWMin) statWMin = 2 * minR; if (2 * maxR > statWMax) statWMax = 2 * maxR;
+    bridges.push({ ax: Ax, ay: Ay, bx: Bx, by: By, gap: d, length: arc, rMid: rMid, rRootA: rRootA, rRootB: rRootB, widthMin: 2 * minR, widthMax: 2 * maxR, bow: bow,
+      c: [P0x, P0y, P1x, P1y, P2x, P2y, P3x, P3y], line: line, guideRoute: false });
+  }
+  // ---------- 6. composite bridge layer onto mask ----------
+  const img = h.getImageData(0, 0, N, N).data, layer = new Uint8Array(L);
+  let added = 0, totalLen = 0, wMin = 99, wMax = 0;
+  for (let i = 0; i < L; i++) {
+    if (img[i * 4 + 3] >= 128) { layer[i] = 1; if (!out[i]) { out[i] = 1; added++; } }
+  }
+  for (const b of bridges) { totalLen += b.length; if (b.widthMin < wMin) wMin = b.widthMin; if (b.widthMax > wMax) wMax = b.widthMax; }
+  if (statWMin < 99) wMin = statWMin; if (statWMax > 0) wMax = statWMax;
+  // count resulting comps
+  let after = 0; { const seen = new Uint8Array(L); const st = new Int32Array(L);
+    for (let i = 0; i < L; i++) if (out[i] && !seen[i]) { after++; let hd = 0, tl = 0; st[tl++] = i; seen[i] = 1;
+      while (hd < tl) { const p = st[hd++], x = p & 1023;
+        if (x > 0 && out[p - 1] && !seen[p - 1]) { seen[p - 1] = 1; st[tl++] = p - 1; }
+        if (x < N - 1 && out[p + 1] && !seen[p + 1]) { seen[p + 1] = 1; st[tl++] = p + 1; }
+        if (p >= N && out[p - N] && !seen[p - N]) { seen[p - N] = 1; st[tl++] = p - N; }
+        if (p < L - N && out[p + N] && !seen[p + N]) { seen[p + N] = 1; st[tl++] = p + N; }
+      } } }
+  return { mask: out, layer: layer, bridges: bridges, added: added,
+    stats: { before: K, after: after, bridges: bridges.length, length: totalLen, widthMin: wMin, widthMax: wMax, added: added, guided: !!guide, routed: bridges.filter(b => b.guideRoute).length, ms: performance.now() - T0 } };
+}
+
+$('bridge').onclick=()=>{
+ let [a,list]=components(mask);
+ if(list.length<2){$('check').click();return}
+ let t0=performance.now();
+ save('自然补桥');
+ let r=organicBridge(mask,{gray:base,level:level,neg:neg});
+ mask=r.mask; let dt=performance.now()-t0; lastBridge=Object.assign({total:dt},r.stats);
+ segment();$('check').click();
+ $('result').textContent='共 '+r.stats.after+' 片。自然补桥 '+r.stats.bridges+' 条曲线 · '+list.length+' → '+r.stats.after+' 片 · 用时 '+dt.toFixed(0)+' ms · 新增 '+r.stats.added+' 像素'+(r.stats.guided?' · 灰度导引 '+r.stats.routed+' 条':'');
+}
+function flood(a,m,end){
+ for(let h=0;h<end;h++){
+ let i=q[h],v=a[i]
+ function push(j){if(m[j]&&!a[j]){a[j]=v;q[end++]=j}}
+ if(i%N)push(i-1);if(i%N<N-1)push(i+1);push(i-N);push(i+N)
+ }return end
+}
+function components(m){
+ let a=new Int32Array(L),list=[]
+ for(let i=0;i<L;i++)if(m[i]&&!a[i]){a[i]=i+1;q[0]=i;list.push([i+1,flood(a,m,1)])}
+ return [a,list.sort((a,b)=>b[1]-a[1])]
+}
+function clean(){$('stats').textContent='';weak=null;frag=null;$('result').textContent=''}
+function segment(){abortEdit();stopPull();
+ resetArea();
+ clean();raw=mask.slice();let m=mask
+ for(let t=0;t<7;t++)m=m.map((v,i)=>v&&m[i-1]&&m[i+1]&&m[i-N]&&m[i+N]?1:0)
+ let [a,list]=components(m)
+ if(!list.length)[a,list]=components(mask)
+ let ids=list.slice(0,12).map(x=>x[0]),end=0
+ regions=new Uint8Array(L)
+ for(let i=0;i<L;i++)if(a[i]&&(regions[i]=ids.indexOf(a[i])+1))q[end++]=i
+ flood(regions,mask,end)
+ let extra=false
+ for(let i=0;i<L;i++)if(mask[i]&&!regions[i]){regions[i]=ids.length+1;extra=true}
+ $('parts').replaceChildren()
+ for(let i=1;i<=ids.length+extra;i++){let b=document.createElement('button');b.textContent=i>ids.length?'其余':i;b.onclick=()=>{tool(0);select(i)};$('parts').append(b)}
+ select(0)
+}
+$('split').onclick=segment
+function mark(id,k){Array.from($(id).children).forEach((b,i)=>b.classList.toggle('active',i===k))}
+function select(i){resetArea();clean();sel=i;chosen=-1;mark('parts',i-1);mark('patterns',-1);draw()}
+$('check').onclick=()=>{select(0);let [a,list]=components(mask);frag=a.map(x=>+(x&&x!==list[0][0]));$('result').textContent='共 '+list.length+' 片，蓝色为主片之外的部分。可用连接笔修补。';draw()}
+function tool(i){abortEdit();pinning=false;$('pin').classList.remove('active');stopPull();c.style.cursor="crosshair";resetArea();mode=i;mark('tools',i<4?i:-1);$('box').classList.toggle('active',i===4);$('tip').textContent=['点击纸面选择区域','拖动剪去纸面','拖动补纸连接','拖出两头尖的弧形切口','拖动框选要替换的部分','单击布点，按住拖出曲线 · 点起点闭合 · Alt 拖锚点拉出手柄','点击相连纸面或空白 · Shift 加选 / Alt 减选',pullHint][i];select(0)}
+Array.from($('tools').children).slice(0,4).forEach((b,i)=>b.onclick=()=>tool(i));$('box').onclick=()=>tool(4)
+function pos(e){let r=c.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top].map(x=>Math.max(0,Math.min(N-1,Math.floor(x*N/r.width))))}
+c.onpointerdown=e=>{if(!mask||!mask.includes(1))return;let [x,y]=pos(e);if(mode===7)return startPull(e,x,y);if(mode===6)return magic(x,y,e);if(mode===5){c.setPointerCapture(e.pointerId);return penStart(x,y)}if(!mode)return select(regions[y*N+x]);c.setPointerCapture(e.pointerId);points=[[x,y]]}
+function stroke(){
+ let [x,y]=points[0],[u,v]=points.at(-1),w=+$('size').value
+ g.clearRect(0,0,N,N);g.fillStyle=g.strokeStyle=mode===2?color:'#fffefa';g.lineWidth=w;g.lineJoin=g.lineCap='round';g.beginPath();g.moveTo(x,y)
+ if(mode===3&&$('knife').selectedIndex){blade(x,y,u,v,w)}else if(mode===3){let dx=u-x,dy=v-y,k=w/(Math.hypot(dx,dy)||1);g.bezierCurveTo(x+dx*.25-dy*k,y+dy*.25+dx*k,u-dx*.25-dy*k,v-dy*.25+dx*k,u,v);g.quadraticCurveTo((x+u)/2+dy*k*.4,(y+v)/2-dx*k*.4,x,y);g.fill()}
+ else{for(let i=1;i<points.length;i++){let [a,b]=points[i-1],[d,f]=points[i];g.quadraticCurveTo(a,b,(a+d)/2,(b+f)/2)}g.lineTo(u+.01,v);g.stroke()}
+ mirrorStroke()
+}
+c.onpointermove=e=>{if(mode===7)return movePull(e);if(mode===5)return penMove(e);if(!points)return;points.push(pos(e));draw();if(mode===4){let [x,y]=points[0],[u,v]=points.at(-1);ctx.strokeStyle='#d98b27';ctx.lineWidth=4;ctx.strokeRect(x,y,u-x,v-y)}else{stroke();ctx.drawImage(temp,0,0)}}
+c.onpointercancel=()=>{stopPull();points=drag=null;penArea()}
+c.onpointerup=e=>{if(mode===7)return endPull(e);if(mode===5){if(drag){drag=null;penArea()}return}if(!points)return;points.push(pos(e))
+ if(mode===4){let [x,y]=points[0],[u,v]=points.at(-1);segment();for(let j=Math.min(y,v);j<=Math.max(y,v);j++)for(let i=Math.min(x,u);i<=Math.max(x,u);i++)if(mask[j*N+i])regions[j*N+i]=99;tool(0);select(99)}
+ else{stroke();save(["","镂空","连接",$("knife").value][mode]);let d=g.getImageData(0,0,N,N).data;for(let i=0;i<L;i++)if(d[4*i+3]>127)mask[i]=+(mode===2);segment()}
+ points=null}
+function motif(h,t,s){
+ h.fillStyle='#c9271c';h.fillRect(0,0,h.canvas.width,h.canvas.height);h.fillStyle='white'
+ for(let y=s/2,j=0;y<h.canvas.height+s/2;y+=s,j++)for(let x=s/2-(j%2)*s/2;x<h.canvas.width+s/2;x+=s){
+ h.save();h.translate(x,y);h.scale(s/100,s/100)
+ if(t>=6)ornament(h,t);if(t===0){for(let k=0;k<5;k++){h.rotate(Math.PI*.4);h.beginPath();h.ellipse(0,23,9,15,0,0,7);h.fill()}}
+ if(t===1)h.fill(new Path2D('M-45 -16 Q0 58 45 -16 Q0 24 -45 -16'))
+ if(t===2)h.fill(new Path2D('M-30 30 Q-30 -24 30 -30 Q30 24 -30 30'))
+ if(t===3)h.fill(new Path2D('M0 -33 L22 0 0 33 -22 0Z'))
+ if(t===4){h.beginPath();h.arc(0,0,15,0,7);h.fill()}
+ h.restore()}
+}
+function apply(t){
+ if(!sel&&!area){$('tip').textContent='请先点击纸面或框选区域';return}
+ if(area&&!editStart)editStart=mask.slice()
+ save();clean();chosen=t;mark('patterns',t);motif(g,t,+$('spacing').value);let d=g.getImageData(0,0,N,N).data
+ for(let i=0;i<L;i++)if(area?area[i]:regions[i]===sel)mask[i]=(area?editStart[i]:raw[i])&&d[4*i+1]<128?1:0
+ draw()
+}
+;['梅花','鱼鳞','柳叶','菱花','珠点','原纹','月牙','水滴','星芒','竹节','回纹','花瓣'].forEach((name,t)=>{let b=document.createElement('button'),p=document.createElement('canvas');p.width=p.height=100;motif(p.getContext('2d'),t,50);b.append(p,name);b.onclick=()=>apply(t);$('patterns').append(b)})
+for(let id of ['spacing','size']){let el=$(id);el.oninput=()=>$(id+'V').value=el.value+' px';el.oninput()}
+$('spacing').onchange=()=>{if(chosen>=0)apply(chosen)}
+;[color,'#942034','#db6429','#225653','#244d77','#292625'].forEach((v,i)=>{let b=document.createElement('button');b.style.background=v;b.title=v;b.onclick=()=>{save('更换纸色');color=v;mark('tone',i);draw()};$('tone').append(b)});mark('tone',0)
+function download(url,ext){let a=document.createElement('a');a.href=url;a.download='纸上生花.'+ext;a.click();setTimeout(()=>URL.revokeObjectURL(url),3000)}
+$('png').onclick=()=>renderArt().toBlob(b=>download(URL.createObjectURL(b),'png'))
+$('svg').onclick=()=>{let mask=composite(activePixels())
+ let edges=new Map(),W=N+1
+ function edge(a,b){if(!edges.has(a))edges.set(a,[]);edges.get(a).push(b)}
+ for(let i=0;i<L;i++)if(mask[i]){let x=i%N,a=i+Math.floor(i/N)
+ if(!mask[i-N])edge(a,a+1);if(x===N-1||!mask[i+1])edge(a+1,a+1+W);if(!mask[i+N])edge(a+1+W,a+W);if(!x||!mask[i-1])edge(a+W,a)}
+ let path=[]
+ for(let [start] of edges)while(edges.has(start)){let a=start,prev=0;path.push('M'+a%W+' '+Math.floor(a/W))
+ do{let arr=edges.get(a),b=arr.pop();if(!arr.length)edges.delete(a);if(prev&&prev!==b-a)path.push(Math.abs(prev)==1?'H'+a%W:'V'+Math.floor(a/W));prev=b-a;a=b}while(a!==start);path.push('Z')}
+ download(URL.createObjectURL(new Blob(['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><path fill="'+color+'" fill-rule="evenodd" d="'+path.join('')+'"/></svg>'],{type:'image/svg+xml'})),'svg')}
+let ideas=['喜鹊立在弯曲的梅枝上，花瓣层层交叠，枝梢连到窗框','月下玉兔与桂花，流云穿过圆月','凤凰展翅，尾羽化作缠枝牡丹','一只猫坐在江南水乡的花窗前，远处小桥流水']
+$('random').onclick=()=>{$('idea').value=ideas[0];ideas.push(ideas.shift())}
+/* ===== 可选：原生团花 · 模型手绘花边（同事方案的可选整合版；默认关闭） ===== */
+const T2I_RINGS={zhi:{desc:'缠枝牡丹、梅花与卷草纹',kind:'花卉'},lotus:{desc:'缠枝莲花、牡丹与卷草纹',kind:'花卉'},chrys:{desc:'菊花、枝叶与卷草纹',kind:'花卉'},geo:{desc:'回纹与连珠纹',kind:'纹样'}};
+const T2I_STYLES={'传统民俗 · 细腻繁花':'传统民俗风格，细腻繁花刀法','北方剪纸 · 粗犷朴拙':'北方剪纸风格，粗犷朴拙刀法','现代极简 · 大块留白':'现代极简风格，大块留白'};
+const T2I_THEMES=[
+ {name:'双鲤绕莲',desc:'两条锦鲤围绕一朵盛开的莲花首尾相逐',sym:'rot',ring:'lotus',shape:'圆形团花'},
+ {name:'喜鹊登梅',desc:'两只喜鹊落在弯曲的梅枝上相对而望，梅花盛开，枝条从两侧向中间合拢',sym:'lr',ring:'zhi',shape:'圆形团花'},
+ {name:'双兔望月',desc:'两只玉兔蹲坐在桂花树下抬头望月，左右各一只，桂花枝叶对称舒展',sym:'lr',ring:'zhi',shape:'圆形团花'},
+ {name:'双鹤朝阳',desc:'两只仙鹤相对而立、展翅引颈，松枝与祥云左右对称',sym:'lr',ring:'zhi',shape:'圆形团花'},
+ {name:'鸳鸯戏莲',desc:'两只鸳鸯在盛开的荷花与莲叶间相对游动，水波向两侧展开',sym:'lr',ring:'lotus',shape:'圆形团花'},
+ {name:'对蝶恋花',desc:'两只蝴蝶围绕盛开的牡丹翩翩起舞，花枝左右对称',sym:'lr',ring:'zhi',shape:'圆形团花'},
+ {name:'锦鲤倒影',desc:'一尾锦鲤跃出水面，浪花与倒影上下对称，莲花点缀',sym:'tb',ring:'lotus',shape:'圆形团花'},
+ {name:'灯彩迎春',desc:'两盏红灯笼上下对称悬挂，流苏与祥云纹样相映成趣',sym:'tb',ring:'geo',shape:'圆形团花'},
+ {name:'龙凤呈祥',desc:'一龙一凤围绕一颗火珠首尾盘旋，龙与凤呈中心对称',sym:'c180',ring:'zhi',shape:'圆形团花'},
+ {name:'双狮戏球',desc:'两只醒狮围绕绣球一上一下相对嬉戏',sym:'c180',ring:'zhi',shape:'圆形团花'},
+ {name:'八角莲花',desc:'八朵莲花围绕中心均匀排列，花叶相间，层层展开',sym:'rot',ring:'lotus',shape:'圆形团花'},
+ {name:'四季花卉',desc:'梅、兰、竹、菊四组花卉绕圆心均匀分布，枝叶首尾相接',sym:'rot',ring:'zhi',shape:'圆形团花'},
+ {name:'雪花寒梅',desc:'六组雪花与梅花纹样绕圆心均匀放射排列',sym:'rot',ring:'zhi',shape:'圆形团花'},
+ {name:'月下玉兔',desc:'月下玉兔与桂花，流云穿过圆月',sym:'none',ring:'zhi',shape:'圆形团花'},
+ {name:'凤凰展翅',desc:'凤凰展翅，尾羽化作缠枝牡丹',sym:'none',ring:'zhi',shape:'圆形团花'},
+ {name:'江南花窗猫',desc:'一只猫坐在江南水乡的花窗前，远处小桥流水',sym:'none',ring:'zhi',shape:'方形窗花'}
+];
+const T2I_TESTED=['双鲤绕莲','喜鹊登梅','月下玉兔','江南花窗猫'];
+let t2iApplyingTheme=false, t2iPrevMode='free', t2iSavedFreeIdea='';
+function t2iMode(){return $('t2iMode').value==='native'}
+function t2iClause(sym,center){return sym==='lr'?'主体沿竖直中轴左右对称，形态完整饱满':sym==='tb'?'主体沿水平中轴上下对称，形态完整饱满':sym==='c180'?'主体绕'+center+'呈中心对称（旋转 180° 后重合），形态完整饱满':sym==='rot'?'主体绕'+center+'呈旋转对称，形态完整饱满':'主体形态完整饱满'}
+function t2iNativePrompt(){
+ let desc=$('idea').value.trim().replace(/[。．.]+$/,''),shape=$('t2iShape').value,sym=$('t2iSym').value,ring=T2I_RINGS[$('t2iRing').value]||T2I_RINGS.zhi,style=$('styleChoice').value
+ let tail=(T2I_STYLES[style]||style)+'，平面剪影，锐利清晰，无渐变无阴影，无文字。',conn='所有红纸与线条彼此连接成一体，无孤立碎片，无断裂。'
+ if(shape==='圆形团花')return '中国传统单色剪纸团花作品，纯白背景，纯红色剪纸。整体为正圆形团花：最外圈是由'+ring.desc+'组成的完整圆形花边，'+ring.kind+'首尾相连围成一圈闭合圆环；花边内是一圈镂空圆环，正中圆形开光内是主体：'+desc+'。'+t2iClause(sym,'圆心')+'；'+conn+tail
+ if(shape==='方形窗花')return '中国传统单色剪纸窗花作品，纯白背景，纯红色剪纸。整体为正方形窗花：最外圈是由'+ring.desc+'组成的完整方形边框，'+ring.kind+'首尾相连围成一圈闭合边框；边框内是一圈镂空边线，正中方形开光内是主体：'+desc+'。'+t2iClause(sym,'画面中心')+'；'+conn+tail
+ return '中国传统单色剪纸艺术作品，纯白背景，纯红色剪纸。画面主体：'+desc+'。'+t2iClause(sym,'画面中心')+'；'+conn+'四周留白，精美镂空，'+tail
+}
+function t2iPreview(){let p=$('t2iPromptPreview');if(p)p.textContent=t2iNativePrompt()}
+function t2iApplyTheme(idx){
+ const t=T2I_THEMES[idx];if(!t)return;
+ t2iApplyingTheme=true;
+ try{
+  $('idea').value=t.desc;$('t2iTheme').value=String(idx);$('t2iShape').value=t.shape;$('t2iSym').value=t.sym;$('t2iRing').value=t.ring;
+ }finally{t2iApplyingTheme=false}
+ t2iPreview();
+}
+function t2iInit(){
+ let sel=$('t2iTheme');if(!sel)return;
+ sel.replaceChildren(new Option('自定义描述',''));
+ let g1=document.createElement('optgroup');g1.label='已实测模板（推荐）';let g2=document.createElement('optgroup');g2.label='其它对称预设（待逐一验证）';
+ T2I_THEMES.forEach((t,i)=>{let o=new Option(T2I_TESTED.includes(t.name)?t.name+' · 已验证':t.name+' · 待验证',String(i));(T2I_TESTED.includes(t.name)?g1:g2).append(o)});
+ sel.append(g1,g2);sel.value='';
+ sel.addEventListener('change',()=>{if(sel.value==='')return;t2iApplyTheme(Number(sel.value));});
+ $('t2iRandom').addEventListener('click',()=>{let cur=+sel.value;let idx=Math.floor(Math.random()*T2I_THEMES.length);if(!Number.isFinite(cur)||idx===cur)idx=(idx+1)%T2I_THEMES.length;t2iApplyTheme(idx);});
+ $('idea').addEventListener('input',()=>{if(t2iApplyingTheme||!t2iMode())return;sel.value='';t2iPreview();});
+ ['t2iShape','t2iSym','t2iRing','styleChoice'].forEach(id=>$(id).addEventListener('change',()=>{if(t2iApplyingTheme||!t2iMode())return;sel.value='';t2iPreview();}));
+ $('t2iMode').addEventListener('change',updateT2iMode);
+ updateT2iMode();
+}
+function updateT2iMode(){
+ let nat=t2iMode();
+ if(nat&&t2iPrevMode!=='native'){
+  t2iSavedFreeIdea=$('idea').value;
+  if(!$('idea').value.trim()){t2iApplyTheme(0)}else{$('t2iTheme').value='';t2iPreview()}
+ }else if(!nat&&t2iPrevMode==='native'){
+  if(t2iSavedFreeIdea!==null)$('idea').value=t2iSavedFreeIdea;
+ }
+ t2iPrevMode=nat?'native':'free';
+ $('t2iNative').hidden=!nat;$('freeShapeBox').hidden=nat;$('tradFinishBox').hidden=nat;$('freeRandomRow').hidden=nat;
+ $('t2iCheck').hidden=true;
+ $('msg').textContent=nat?'原生团花模式（可选实验功能）：对称/连通为模型倾向，不保证精确；复杂叙事请切回默认模式。':'';
+ if(nat)t2iPreview();
+}
+
+/* ---- 生成后检测（移植同事思路并修正：方框专用指标、灰底/投影提示、不输出未证实的阳/阴刻建议） ---- */
+let t2iScanCv=null,t2iScanCx=null;
+function t2iScan(){if(!t2iScanCv){t2iScanCv=document.createElement('canvas');t2iScanCv.width=t2iScanCv.height=512;t2iScanCx=t2iScanCv.getContext('2d',{willReadFrequently:true})}return t2iScanCx}
+function t2iAnalyze(data,S){
+ let L=S*S,mask=new Uint8Array(L),red=[];
+ let neutral=0;
+ for(let i=0,k=0;i<L;i++,k+=4){
+  let r=data[k],g=data[k+1],b=data[k+2];
+  if(r-Math.max(g,b)>40){mask[i]=1;red.push(i)}
+  let mx=Math.max(r,g,b),mn=Math.min(r,g,b);if(mx-mn<20&&mx<245)neutral++;
+ }
+ if(red.length<20)return {empty:true};
+ let cx=(S-1)/2,cy=(S-1)/2,rr=new Float32Array(L);
+ for(let y=0;y<S;y++)for(let x=0;x<S;x++)rr[y*S+x]=Math.hypot(x-cx,y-cy);
+ let d=new Float32Array(red.length);for(let j=0;j<red.length;j++)d[j]=rr[red[j]];
+ d.sort();let p=(d.length-1)*0.995,pl=Math.floor(p),ph=Math.ceil(p),R=d[pl]+(d[ph]-d[pl])*(p-pl);if(!(R>0))R=1;
+ let u=R/20,binAll=new Int32Array(20),binRed=new Int32Array(20),oAll=0,oRed=0,outAll=0,outRed=0,angHit=new Uint8Array(72),lim=0.55*R;
+ for(let y=0;y<S;y++)for(let x=0;x<S;x++){
+  let i=y*S+x,r=rr[i],m=mask[i];
+  if(r<R){let b=Math.floor(r/u);if(b>=0&&b<20){binAll[b]++;if(m)binRed[b]++}}
+  if(r>=0.75*R&&r<0.95*R){oAll++;if(m)oRed++}
+  if(r>=1.05*R){outAll++;if(m)outRed++}
+  if(m&&r>=0.8*R&&r<0.95*R){let a=Math.atan2(y-cy,x-cx),s=Math.floor((a+Math.PI)/(2*Math.PI)*72);angHit[(Math.min(71,Math.max(0,s)))%72]=1}
+ }
+ let prof=[];for(let b=0;b<20;b++)prof.push(binAll[b]?binRed[b]/binAll[b]:0);
+ let valley=Math.min(...prof.slice(7,12)),outer=oAll?oRed/oAll:0,vd=Math.max(0,1-valley/Math.max(outer,1e-6));
+ let ang_cov=angHit.reduce((a,b)=>a+b,0)/72,outside=outAll?outRed/outAll:0;
+ function iouP(map,inner){
+  let inter=0,uni=0;
+  for(let y=0;y<S;y++)for(let x=0;x<S;x++){
+   let i=y*S+x;if(inner&&rr[i]>=lim)continue;
+   let j=map(x,y),a=mask[i],b=mask[j];
+   if(inner&&rr[j]>=lim)b=0;
+   if(a&&b)inter++;if(a||b)uni++;
+  }
+  return inter/Math.max(1,uni);
+ }
+ let lr=iouP((x,y)=>y*S+S-1-x),tb=iouP((x,y)=>(S-1-y)*S+x),r180=iouP((x,y)=>(S-1-y)*S+S-1-x),r90=iouP((x,y)=>x*S+S-1-y);
+ let lr_in=iouP((x,y)=>y*S+S-1-x,1),tb_in=iouP((x,y)=>(S-1-y)*S+x,1),r180_in=iouP((x,y)=>(S-1-y)*S+S-1-x,1),r90_in=iouP((x,y)=>x*S+S-1-y,1);
+ function rotIou(k,inner){
+  let ang=2*Math.PI/k,co=Math.cos(ang),si=Math.sin(ang),inter=0,uni=0;
+  for(let y=0;y<S;y++)for(let x=0;x<S;x++){
+   let i=y*S+x;if(inner&&rr[i]>=lim)continue;
+   let dx=x-cx,dy=y-cy,sx=cx+dx*co+dy*si,sy=cy-dx*si+dy*co,v=0;
+   if(sx>=0&&sy>=0&&sx<=S-1&&sy<=S-1){
+    let x0=Math.floor(sx),y0=Math.floor(sy),x1=Math.min(S-1,x0+1),y1=Math.min(S-1,y0+1),fx=sx-x0,fy=sy-y0;
+    let v00=mask[y0*S+x0],v10=mask[y0*S+x1],v01=mask[y1*S+x0],v11=mask[y1*S+x1];
+    if(inner){if(rr[y0*S+x0]>=lim)v00=0;if(rr[y0*S+x1]>=lim)v10=0;if(rr[y1*S+x0]>=lim)v01=0;if(rr[y1*S+x1]>=lim)v11=0}
+    v=(1-fx)*(1-fy)*v00+fx*(1-fy)*v10+(1-fx)*fy*v01+fx*fy*v11;
+   }
+   let a=inner?(mask[i]&&rr[i]<lim?1:0):mask[i],b=v>0.5?1:0;
+   if(a&&b)inter++;if(a||b)uni++;
+  }
+  return inter/Math.max(1,uni);
+ }
+ let best_k=2,best_k_iou=r180,best_k_in=2,best_k_in_iou=r180_in;
+ for(let k of [3,4,5,6,8]){let s=rotIou(k,0);if(s>best_k_iou){best_k=k;best_k_iou=s}let si=rotIou(k,1);if(si>best_k_in_iou){best_k_in=k;best_k_in_iou=si}}
+ let lab=new Int32Array(L),st=new Int32Array(L),sizes=[],cur=0;
+ for(let i=0;i<L;i++)if(mask[i]&&!lab[i]){
+  cur++;let sp=0;st[sp++]=i;lab[i]=cur;let area=0;
+  while(sp){let q=st[--sp];area++;let x=q%S,y=(q/S)|0;
+   for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;let nx=x+dx,ny=y+dy;if(nx<0||ny<0||nx>=S||ny>=S)continue;let ni=ny*S+nx;if(mask[ni]&&!lab[ni]){lab[ni]=cur;st[sp++]=ni}}
+  }
+  sizes.push(area);
+ }
+ sizes.sort((a,b)=>b-a);let sig=sizes.filter(v=>v>=15),n_comp=sig.length,largest_share=n_comp?sig[0]/red.length:0;
+ // 方形框指标：从红掩膜 bbox 向内逐圈统计环带密度（外框实红→紧邻白/空隙→内窗）
+ let sqOuter=0,sqValley=0,sqDepth=0;
+ let x0=S,y0=S,x1=-1,y1=-1;for(let i of red){let x=i%S,y=(i/S)|0;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+ if(x1>=x0&&y1>=y0){let bw=x1-x0+1,bh=y1-y0+1;if(Math.min(bw,bh)/Math.max(bw,bh)>=0.72&&Math.min(bw,bh)>=80){let dens=[];for(let i=0;i<12;i++){let a=4*i,xa=x0+a,xb=x1-a,ya=y0+a,yb=y1-a;if(xb<=xa+4||yb<=ya+4)break;let tot=0,hit=0;for(let y=ya;y<=yb;y++)for(let x=xa;x<=xb;x++){if(x>=xa+4&&x<=xb-4&&y>=ya+4&&y<=yb-4)continue;tot++;if(mask[y*S+x])hit++}dens.push(tot?hit/tot:0)}if(dens.length>=10){sqOuter=dens.slice(0,5).reduce((a,b)=>a+b,0)/5;sqValley=Math.min(...dens.slice(5,10));if(sqOuter>=0.35)sqDepth=Math.max(0,1-sqValley/Math.max(sqOuter,1e-6))}}}
+ return {empty:false,coverage:red.length/L,valley_depth:vd,outer_density:outer,ang_cov,outside_red:outside,lr,tb,r180,r90,lr_in,tb_in,r180_in,r90_in,best_k,best_k_iou,best_k_in,best_k_in_iou,n_comp,largest_share,top3:sig.slice(0,3).join('/'),square_outer:sqOuter,square_valley:sqValley,square_frame_depth:sqDepth,neutral_ratio:neutral/L};
+}
+function t2iAnalyzeBlob(blob){return new Promise((res,rej)=>{let im=new Image(),u=URL.createObjectURL(blob);im.onload=()=>{try{let cx=t2iScan();cx.fillStyle='#fff';cx.fillRect(0,0,512,512);cx.drawImage(im,0,0,512,512);res(t2iAnalyze(cx.getImageData(0,0,512,512).data,512))}catch(e){rej(e)}finally{URL.revokeObjectURL(u)}};im.onerror=()=>{URL.revokeObjectURL(u);rej(Error('decode'))};im.src=u})}
+function t2iNativeSym(a){
+ let arr=[{label:'左右对称',short:'左右',inner:a.lr_in,whole:a.lr},{label:'上下对称',short:'上下',inner:a.tb_in,whole:a.tb},{label:'中心对称（180°）',short:'中心',inner:a.r180_in,whole:a.r180},{label:'四折旋转（90°）',short:'四折',inner:a.r90_in,whole:a.r90}];
+ if(a.best_k>=3&&a.best_k!==4)arr.push({label:a.best_k+' 折旋转',short:a.best_k+'折',inner:a.best_k_in_iou,whole:a.best_k_iou});
+ let b=arr[0];for(let it of arr)if(it.inner>b.inner)b=it;return b;
+}
+function t2iFrameOk(a,shape){if(shape==='圆形团花')return a.valley_depth>=0.52;if(shape==='方形窗花')return a.square_outer>=0.35&&a.square_frame_depth>=0.45;return null}
+function t2iNativeReport(a,shape){
+ let sp=t2iNativeSym(a),out=[];
+ if(shape==='圆形团花')out.push('<div><b>型制</b>：'+(t2iFrameOk(a,shape)?'<span class="t2i-ok">✓ 双环团花倾向</span>':'<span class="t2i-bad">⚠ 内外圈分隔不明显</span>')+'（径向白环深度 '+a.valley_depth.toFixed(2)+'；估算值）</div>');
+ else if(shape==='方形窗花')out.push('<div><b>型制</b>：'+(t2iFrameOk(a,shape)?'<span class="t2i-ok">✓ 方形外框+内框倾向</span>':'<span class="t2i-bad">⚠ 方形边框/分隔不明显</span>')+'（方框分离度 '+a.square_frame_depth.toFixed(2)+'，外框密度 '+a.square_outer.toFixed(2)+'；估算值）</div>');
+ else out.push('<div><b>型制</b>：自由构图（不做双环判定）</div>');
+ out.push('<div><b>对称</b>：<span class="t2i-mid">近似倾向</span> · 最接近 '+sp.label+'，主体 IoU '+sp.inner.toFixed(2)+'（整幅 '+sp.whole.toFixed(2)+'）</div>');
+ let c;
+ if(a.n_comp<=1)c='<span class="t2i-ok">✓ 单连通</span>';
+ else if(a.largest_share>=0.99)c='<span class="t2i-mid">基本单连通（最大片 '+Math.round(a.largest_share*100)+'%，另有 '+(a.n_comp-1)+' 处小片）</span>；可载入画布后自动补桥';
+ else c='<span class="t2i-bad">多片断开（'+a.n_comp+' 片，最大片 '+Math.round(a.largest_share*100)+'%）</span>；可载入画布后自动补桥';
+ out.push('<div><b>连通</b>：'+c+'</div>');
+ out.push('<div><b>背景</b>：'+(a.neutral_ratio>0.015?'<span class="t2i-bad">⚠ 灰底/投影偏多（中性灰影像素 '+(a.neutral_ratio*100).toFixed(1)+'%）</span>':'<span class="t2i-ok">✓ 背景较干净（中性灰影像素 '+(a.neutral_ratio*100).toFixed(1)+'%）</span>')+'</div>');
+ out.push('<div style="color:#9a8372;font-size:11px;margin-top:2px">估算指标，不识别元素数量或折痕伪影；叙事/精确计数请用默认模式。</div>');
+ return out.join('');
+}
+function t2iNativeShort(a,shape){
+ let sp=t2iNativeSym(a),s=[],ok=t2iFrameOk(a,shape);
+ if(shape==='圆形团花')s.push(ok?'双环✓':'双环弱');
+ else if(shape==='方形窗花')s.push(ok?'方框✓':'方框弱');
+ s.push(sp.short+'≈'+sp.inner.toFixed(2));
+ s.push(a.n_comp<=1?'单片':a.largest_share>=0.99?'基本单片':a.n_comp+'片');
+ if(a.neutral_ratio>0.015)s.push('灰影');
+ return s.join(' · ');
+}
+function t2iNativeScore(a,shape){let s=0,ok=t2iFrameOk(a,shape);if(ok)s+=2;s+=a.n_comp<=1?1.5:(a.largest_share>=0.99?0.8:0);s+=t2iNativeSym(a).inner;if(a.neutral_ratio>0.015)s-=0.5;return s}
+t2iInit();
+window.__t2iNative={mode:()=>$('t2iMode').value,setMode:v=>{$('t2iMode').value=v;updateT2iMode()},prompt:()=>t2iNativePrompt(),applyTheme:i=>t2iApplyTheme(i),analyze:t2iAnalyze,analyzeBlob:t2iAnalyzeBlob,report:t2iNativeReport,short:t2iNativeShort,score:t2iNativeScore,sym:t2iNativeSym};
+
+let pending,original
+function genPrompt(desc){
+ let si=$('shape').selectedIndex,style=$('styleChoice').value,fold=+$('finishFold').value||0,n=(fold>=6&&fold<=12)?fold:8
+ let head='中国传统单色剪纸艺术，纯白背景，纯红色剪纸，平面剪影，锐利清晰，无渐变无阴影无多余文字。'
+ if(!$('finishOn').checked||(!$('finishBorder').checked&&!$('finishSym').checked)){
+  let tail=style.includes('现代极简')?'自由构图，画面简洁，主体突出，大块面镂空，四周留白，平面剪影，锐利清晰，无渐变无阴影，无多余文字。':'自由构图，画面丰富，主体完整，四周留白，精美镂空，平面剪影，锐利清晰，无渐变无阴影，无多余文字。';
+  return '中国传统单色剪纸艺术，纯白背景，纯红色剪纸。'+desc+'。'+tail+'风格：'+style+'。';
+ }
+ if(si===0){let dirs=n===8?'（分别位于正上、右上、正右、右下、正下、左下、正左、左上八个方向）':'（按 '+n+' 等分方向均匀排列）';return head+'题材：'+desc+'。构图为圆形团花：主体不是单独出现一次，而是以完全相同的 '+n+' 组围绕圆心重复出现'+dirs+'，并左右镜像对称，所有纹样严格'+n+'重旋转对称；外围是一整圈连续镂空花边与完整闭合的圆形外框，红纸连成一体。风格：'+style+'。';}
+ if(si===1)return head+'题材：'+desc+'。构图：方形窗花，严格四折对称——完全相同的主体纹样在四个角或四个方向旋转 90° 重复出现，并左右、上下镜像对称，不要只画单独的一只；四周是闭合的方形回纹窗框与四角角花，红纸连成一体。风格：'+style+'。';
+ if(si===2)return head+'题材：'+desc+'。构图：左右严格镜像对称——主体在竖直中轴两侧成对出现、互为镜像，中轴上的物体自身左右对称；外围是闭合的椭圆花边外框，红纸连成一体。风格：'+style+'。';
+ return '中国传统单色剪纸艺术，纯白背景，纯红色剪纸。'+desc+'。自由构图，画面丰富，主体完整，四周留白，精美镂空，平面剪影，锐利清晰，无渐变无阴影，无多余文字。风格：'+style+'。';
+}
+$('create').onclick=async()=>{
+ if(pending){pending.abort();return}
+ let desc=$('idea').value.trim(),m=$('msg'),btn=$('create')
+ if(!desc){m.textContent='请先写下想画的场景';return}
+ let seed=$('seed').value.trim()===''?Math.floor(Math.random()*2147483647):Number($('seed').value)
+ if(!Number.isInteger(seed)||seed<0||seed>2147483647){m.textContent='种子需为 0 到 2147483647 之间的整数';return}
+ let nat=t2iMode(),nativeShape=nat?$('t2iShape').value:''
+ let prompt=nat?t2iNativePrompt():genPrompt(desc)
+ if(prompt.length>5000){m.textContent='描述过长，请精简后重试（提示词 '+prompt.length+' 字，上限 5000）';return}
+ if(nat)t2iPreview()
+ let body={Prompt:prompt,Steps:+$('steps').value,Size:+$('resolution').value,Seed:seed,Device:$('device').value}
+ pending=new AbortController();btn.textContent='停止生成';let t=Date.now(),batchNo=1
+ function tick(){m.textContent='正在生成第 '+batchNo+' 张 · '+Math.floor((Date.now()-t)/1000)+' 秒 · 种子 '+seed+'。进度见启动窗口。'}
+ tick();let timer=setInterval(tick,1000)
+ try{
+ if(location.protocol==='file:')throw Error('AI 生图请从 JianChun.exe 启动。')
+ const count=+$('batch').value,picks=[]
+ $('variants').replaceChildren();if($('t2iCheck'))$('t2iCheck').hidden=true
+ for(let k=0;k<count;k++){
+  batchNo=k+1;tick();body.Seed=(seed+k)%2147483648
+  let r=await fetch('/generate',{method:'POST',headers:{'X-Local':'LOCAL_TOKEN','Content-Type':'application/json'},body:JSON.stringify(body),signal:pending.signal})
+  if(!r.ok)throw Error(await r.text())
+  let blob=await r.blob();if(!blob.type.includes('image'))throw Error('模型未返回图片')
+  let pick=document.createElement('button'),im=new Image()
+  im.src=URL.createObjectURL(blob);pick.append(im,'种子 '+body.Seed)
+  let tag=null,ana=null
+  if(nat){
+   tag=document.createElement('small');tag.textContent='分析中…';pick.append(tag)
+   try{ana=await t2iAnalyzeBlob(blob)}catch(e){}
+   if(ana&&!ana.empty){pick._ana=ana;tag.textContent=t2iNativeShort(ana,nativeShape)}else tag.textContent='分析不可用'
+  }
+  pick.onclick=()=>{
+   if(!editable())return
+   original=blob;$('source').hidden=false
+   loadPic(URL.createObjectURL(blob),nat?null:pendingFinish())
+   if(nat&&$('t2iCheck')){
+    let box=$('t2iCheck')
+    if(ana&&!ana.empty){box.hidden=false;box.innerHTML=t2iNativeReport(ana,nativeShape)}else{box.hidden=true}
+   }
+  }
+  $('variants').append(pick);picks.push(pick);if(count===1)pick.click()
+ }
+ if(nat&&count>1){
+  let best=-1,bestS=-1
+  picks.forEach((p,i)=>{if(p._ana){let sc=t2iNativeScore(p._ana,nativeShape);if(sc>bestS){bestS=sc;best=i}}})
+  if(best>=0){picks[best].classList.add('rec');let sm=picks[best].querySelector('small');if(sm)sm.textContent+=' · ★ 估算推荐'}
+ }
+ m.textContent=count>1?(nat?'点击方案加载到当前层（★ 为估算推荐；对称/连通为近似指标）':'点击方案加载到当前层'):(nat?'生成完成 · 种子 '+seed+'（可查看检测报告）':'生成完成 · 种子 '+seed)
+ }catch(e){m.textContent=e.name==='AbortError'?'已停止生成':'生成未完成。'+e.message+' 请保持启动窗口打开。'}
+ finally{pending=null;clearInterval(timer);btn.textContent='✦　AI 自由生成'}
+}
+$('source').onclick=()=>download(URL.createObjectURL(original),'png')
+function tab(i){mark('tabs',i);for(let j=0;j<4;j++)$('p'+j).hidden=j!==i}
+Array.from($('tabs').children).forEach((b,i)=>b.onclick=()=>tab(i));tab(0);$('brush').append($('brushInner'));panels()
+function uiRange(id,suffix){let e=$(id);e.oninput=()=>{$(id+'V').value=e.value+suffix;if(edit?.type==='move')showEdit()};e.oninput()}
+for(let id of ['deg','scale','stampSize','width'])uiRange(id,id==='deg'?'°':id==='scale'?'%':' px')
+let zoom=1,px=0,py=0,pan,space=false
+const stage=$('stage')
+function fit(){
+ let size=Math.min(stage.clientWidth-20,stage.clientHeight-12)*zoom
+ px=Math.max(-size*.7,Math.min(size*.7,px));py=Math.max(-size*.7,Math.min(size*.7,py))
+ Object.assign(c.style,{width:size+'px',height:size+'px',transform:'translate('+px+'px,'+py+'px)'})
+ $('fit').textContent=Math.round(zoom*100)+'%'
+}
+new ResizeObserver(fit).observe(stage)
+function magnify(k,x=0,y=0){let v=Math.max(.5,Math.min(8,zoom*k));px=x+(px-x)*v/zoom;py=y+(py-y)*v/zoom;zoom=v;fit()}
+$('minus').onclick=()=>magnify(.8);$('plus').onclick=()=>magnify(1.25);$('fit').onclick=()=>{zoom=1;px=py=0;fit()}
+stage.addEventListener('wheel',e=>{if(mode===7&&!e.ctrlKey&&e.target===c)return;e.preventDefault();let r=stage.getBoundingClientRect();magnify(e.deltaY>0?.85:1/.85,e.clientX-r.x-r.width/2,e.clientY-r.y-r.height/2)},{passive:false})
+document.addEventListener('keydown',e=>{
+ if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return
+ if(e.code==='Space'){space=true;e.preventDefault()}
+ if(e.key==='Escape'&&edit){abortEdit();draw()}
+ if(e.ctrlKey&&e.key==='z'){e.preventDefault();$(e.shiftKey?'redo':'undo').click()}
+})
+window.addEventListener('keyup',e=>{if(e.code==='Space')space=false});window.addEventListener('blur',()=>{space=false;pan=null})
+function picked(){return area|| (sel?regions.map(x=>+(x===sel)):null)}
+function selection(){let a=picked();return a?mask.map((v,i)=>v&a[i]):mask.slice()}
+$('copy').onclick=()=>newLayer(selection())
+function extras(){
+ ctx.save()
+ ctx.lineWidth=2*N/c.getBoundingClientRect().width;ctx.strokeStyle='#1369a7';ctx.fillStyle='#fff'
+ function dot(x,y){ctx.beginPath();ctx.arc(x,y,ctx.lineWidth*2.6,0,Math.PI*2);ctx.fill();ctx.stroke()}
+ if(mode===7)for(let p of pins)dot(...p)
+ if(edit?.type==='mesh'){
+ const a=edit.grid
+ for(let i=0;i<25;i++){let [x,y]=a[i];ctx.beginPath();if(i%5) {ctx.moveTo(x,y);ctx.lineTo(...a[i-1])}if(i>=5){ctx.moveTo(x,y);ctx.lineTo(...a[i-5])}ctx.stroke()}
+ a.forEach(p=>dot(...p))
+ }
+ ctx.restore()
+}
+function anchorWeight(x,y){let t=1;for(let [a,b] of pins)t=Math.min(t,((x-a)**2+(y-b)**2)/3600);return t*(2-t)}
+$('pin').onclick=()=>{$('pin').classList.toggle('active',pinning=!pinning);$('tip').textContent=pinning?'点击添加或移除固定点，完成后再点固定点按钮':pullHint}
+$('unpin').onclick=()=>{pins=[];draw();schedule()}
+function abortEdit(){edit=null;$('cancel').hidden=$('accept').hidden=true}
+function beginEdit(type){
+ if(!editable())return
+ let a=selection(),l=N,r=0,t=N,b=0
+ for(let i=0;i<L;i++)if(a[i]){let x=i%N,y=i>>10;l=Math.min(l,x);r=Math.max(r,x);t=Math.min(t,y);b=Math.max(b,y)}
+ if(l>r)return notice('请先选择有颜色的纸面')
+ tool(0);tab(0)
+ edit={type,a,bg:mask.map((v,i)=>v&&!a[i]?1:0),x:(l+r)/2,y:(t+b)/2,dx:0,dy:0,sign:1,grid:Array.from({length:25},(_,i)=>[i%5*255.75,Math.floor(i/5)*255.75])}
+ $('deg').value=0;$('scale').value=100;$('degV').value='0°';$('scaleV').value='100%'
+ $('cancel').hidden=$('accept').hidden=false;$('tip').textContent=type==='move'?'拖动图案，调节角度或比例，点击应用':'拖动网格节点后点击应用'
+ showEdit()
+}
+function showEdit(){
+ const {a,bg,x,y,dx,dy,sign,grid,type}=edit
+ let out=bg.slice(),theta=+$('deg').value*Math.PI/180,co=Math.cos(theta)*100/$('scale').value,si=Math.sin(theta)*100/$('scale').value
+ function sample(i,j,k){i=Math.round(i);j=Math.round(j);if(i>=0&&j>=0&&i<N&&j<N)out[k]|=a[j*N+i]}
+ if(type==='move'){
+ for(let j=0;j<N;j++)for(let i=0;i<N;i++){let u=i-x-dx,v=j-y-dy;sample(x+sign*(co*u+si*v),y+co*v-si*u,j*N+i)}
+ }else{
+ function tri(I,J,K){
+ let [u,v]=grid[I],[b,d]=grid[J],[e,f]=grid[K],det=(b-u)*(f-v)-(e-u)*(d-v)
+ if(!det)return
+ for(let j=Math.ceil(Math.min(v,d,f));j<=Math.max(v,d,f);j++)for(let i=Math.ceil(Math.min(u,b,e));i<=Math.max(u,b,e);i++){
+ let s=((i-u)*(f-v)-(j-v)*(e-u))/det,t=((j-v)*(b-u)-(i-u)*(d-v))/det,w=1-s-t
+ if(Math.min(s,t,w)>=-1e-7)sample((I%5*w+J%5*s+K%5*t)*255.75,((I/5|0)*w+(J/5|0)*s+(K/5|0)*t)*255.75,j*N+i)
+ }}
+ for(let i=0;i<20;i++)if(i%5!==4){tri(i,i+1,i+6);tri(i,i+6,i+5)}
+ }
+ edit.out=out;draw(out)
+}
+for(let id of ['move','mesh'])$(id).onclick=()=>beginEdit(id)
+$('flip').onclick=()=>{if(edit?.type!=='move')beginEdit('move');if(edit){edit.sign*=-1;showEdit()}}
+$('cancel').onclick=()=>{abortEdit();tool(0)}
+$('accept').onclick=()=>{if(!edit)return;save(edit.type==='mesh'?'网格变形':'移动变换');mask=edit.out;segment();tool(0)}
+function intercept(e){e.stopImmediatePropagation();e.preventDefault()}
+stage.addEventListener('pointerdown',e=>{
+ if(space||e.button===1){pan=[e.clientX-px,e.clientY-py];stage.setPointerCapture(e.pointerId);return intercept(e)}
+ if(e.target!==c||!mask)return
+ let [x,y]=pos(e)
+ if(edit){intercept(e);c.setPointerCapture(e.pointerId);let k=edit.grid.findIndex(([a,b])=>Math.hypot(a-x,b-y)<18*N/c.getBoundingClientRect().width);edit.drag=[x-edit.dx,y-edit.dy,k];return}
+ if(mode===7&&pinning){
+ intercept(e);let k=pins.findIndex(([a,b])=>Math.hypot(a-x,b-y)<20)
+ if(k>=0)pins.splice(k,1);else if(pins.length<32)pins.push([x,y]);draw();schedule();return}
+ if([1,2,3,7].includes(mode)&&!editable())intercept(e)
+},true)
+stage.addEventListener('pointermove',e=>{
+ if(pan){intercept(e);px=e.clientX-pan[0];py=e.clientY-pan[1];fit();return}
+ if(!edit)return;intercept(e);if(!edit.drag)return
+ let [x,y]=pos(e),[u,v,k]=edit.drag
+ if(edit.type==='move'){edit.dx=x-u;edit.dy=y-v}else if(k>=0)edit.grid[k]=[x,y]
+ showEdit()
+},true)
+for(let name of ['pointerup','pointercancel'])stage.addEventListener(name,e=>{if(pan||edit){intercept(e);pan=null;if(edit)edit.drag=null}},true)
+function blade(x,y,u,v,w){
+ let dx=u-x,dy=v-y,d=Math.hypot(dx,dy)
+ g.save();g.translate(x,y);g.rotate(Math.atan2(dy,dx));let k=$('knife').selectedIndex
+ if(k<=2){g.scale(Math.max(1,d)/100,w/40);g.fill(new Path2D(k===1?'M0 0 Q50 80 100 0 Q50 40 0 0':'M0 0 C140 -70 125 70 0 0'))}
+ else for(let a=0;a<d;a+=w*1.35){g.beginPath();if(k===3){g.moveTo(a,0);g.lineTo(a+w/2,-w);g.lineTo(a+w,0)}else g.arc(a,0,w*.45,0,Math.PI*2);g.fill()}
+ g.restore()
+}
+$('knife').onchange=()=>{tool(3);$('tools').children[3].textContent='◇ '+$('knife').value}
+function mirrorStroke(){
+ let n=+$('sym').value;if(n===1)return
+ let p=document.createElement('canvas');p.width=p.height=N;p.getContext('2d').drawImage(temp,0,0)
+ g.save();g.translate(512,512)
+ if(n<0){g.scale(n===-1?-1:1,n===-2?-1:1);g.drawImage(p,-512,-512)}
+ else for(let i=1;i<n;i++){g.rotate(2*Math.PI/n);g.drawImage(p,-512,-512)}
+ g.restore()
+}
+function ornament(h,t){
+ let paths=['M-42 -20 Q0 82 42 -20 Q0 29 -42 -20','M0 -42 C-72 59 72 59 0 -42','M0 -44L10 -10 43 0 10 10 0 44 -10 10 -43 0 -10 -10Z','M-13 -34H13L10 24H-10Z M-16 29H16V37H-16Z','M-35 -35H35V35H-35V-16H15V16H-15V5H5V-6H-25V25H25V-25H-35Z','M0 -8Q-35 -45 0 -45Q35 -45 0 -8M0 8Q-35 45 0 45Q35 45 0 8M8 0Q45 -35 45 0Q45 35 8 0M-8 0Q-45 -35 -45 0Q-45 35 -8 0']
+ h.fill(new Path2D(paths[t-6]))
+}
+for(let b of $('patterns').children)if(b.textContent!=='原纹')$('stamp').add(new Option(b.textContent))
+function trail(ink){
+ if(nodes.length<2)return notice('请先用钢笔画曲线，至少两点')
+ let p=document.createElementNS('http://www.w3.org/2000/svg','path')
+ let str='M'+nodes[0].x+' '+nodes[0].y
+ for(let j=1;j<nodes.length+Number(closed);j++){let a=nodes[j-1],b=nodes[j%nodes.length];str+='C'+[a.x+a.u,a.y+a.v,b.x+b.l,b.y+b.h,b.x,b.y].join(' ')}
+ p.setAttribute('d',str)
+ let len=p.getTotalLength(),num=Math.max(1,Math.round(len/+$('spacing').value)),s=+$('stampSize').value
+ let tile=document.createElement('canvas');tile.width=tile.height=100;let h=tile.getContext('2d')
+ let t=$('stamp').selectedIndex;motif(h,t>=5?t+1:t,100);let d=h.getImageData(0,0,100,100)
+ for(let i=0;i<40000;i+=4)d.data[i+3]=d.data[i+1]>127?255:0
+ h.putImageData(d,0,0);g.clearRect(0,0,N,N)
+ for(let j=0;j<num+Number(!closed);j++){let a=j*len/num,q=p.getPointAtLength(a),r=p.getPointAtLength(a+1),b=p.getPointAtLength(a-1)
+ g.save();g.translate(q.x,q.y);g.rotate(Math.atan2(r.y-b.y,r.x-b.x));g.drawImage(tile,-s/2,-s/2,s,s);g.restore()}
+ save('沿曲线排列');let data=g.getImageData(0,0,N,N).data;for(let i=0;i<L;i++)if(data[4*i+3]>127)mask[i]=ink
+ segment();tool(0)
+}
+$('trailInk').onclick=()=>trail(1);$('trailCut').onclick=()=>trail(0)
+function morph(a,plus,steps=1){
+ for(let j=0;j<steps;j++){
+ let b=new Uint8Array(L)
+ for(let i=N;i<L-N;i++)if(i%N&&i%N!==N-1){
+ let s=a[i]+a[i-1]+a[i+1]+a[i-N]+a[i+N]+a[i-N-1]+a[i+N+1]+a[i-N+1]+a[i+N-1]
+ b[i]=+(s>=(plus===2?5:plus?1:9))
+ }
+ a=b
+ }
+ return a
+}
+for(let [i,id] of ['thin','grow','smooth'].entries())$(id).onclick=()=>{
+ let a=picked(),b=morph(mask,i);save($(id).textContent)
+ for(let k=0;k<L;k++)if(!a||a[k])mask[k]=b[k]
+ segment()
+}
+$('inspect').onclick=()=>{
+ select(0);let n=(+$('width').value-1)/2,opened=morph(morph(mask,0,n),1,n)
+ weak=mask.map((x,i)=>x&&!opened[i]?1:0)
+ $('stats').textContent='疑似过细区域共 '+weak.reduce((a,b)=>a+b,0)+' 像素';draw()
+}
+$('width').onchange=$('inspect').onclick
+$('fix').onclick=()=>{if(!weak)$('inspect').click();let b=morph(weak,1,(+$('width').value-1)/2);save('加固');for(let i=0;i<L;i++)mask[i]|=b[i];segment();$('inspect').click()}
+$('preview').onclick=()=>{$('art').src=renderArt().toDataURL();$('showcase').showModal();$('backdrop').onchange()}
+$('closeScene').onclick=()=>$('showcase').close()
+$('backdrop').onchange=()=>{
+ let n=$('backdrop').selectedIndex,v=$('scene').style
+ v.background=['repeating-linear-gradient(30deg,#fffdf6,#f7f1e5 3px)','#fcf6e7','linear-gradient(90deg,transparent 48%,#8e482321 48% 52%,transparent 52%),linear-gradient(transparent 48%,#8e482321 48% 52%,transparent 52%),radial-gradient(#fff8d8,#f6b864)','#242930'][n]
+ v.border=n===1?'22px ridge #90522f':'none'
+}
+document.addEventListener('click',e=>{
+ let b=e.target.closest('button');if(!b)return
+ if(edit&&!['accept','cancel','flip','fit','minus','plus'].includes(b.id)&&!b.closest('#tabs')){intercept(e);notice('先应用或取消当前变换');return}
+ if((b.closest('#patterns')||['bridge','smooth','grow','thin','fix','trailCut','trailInk','fillArea','cutArea','reset','photo','yinyang','finishApply','finishClear'].includes(b.id))&&!editable())intercept(e)
+},true)
+for(let id of ['threshold','invert','spacing'])$(id).addEventListener('change',e=>{if(!editable()){intercept(e);controls(level,neg)}},true)
+if(location.protocol==='file:')$('msg').textContent='直接打开可离线编辑。AI 生图请通过 JianChun.exe 启动。'
+
+function resetBlank(){
+ base=new Uint8Array(L).fill(255);mask=new Uint8Array(L);raw=mask.slice();base=base.slice()
+ layers=[{name:'底图',on:true,m:mask,b:base,v:155,i:false}];idx=0;past=[];future=[];finishCfg=null;finishStatus=''
+ controls(155,false);segment();draw();buttons();panels();showFinish()
+}
+$('reset').onclick=()=>{
+ if(!editable())return
+ save('清空画布');layers=[{name:'底图',on:true,m:new Uint8Array(L),b:new Uint8Array(L).fill(255),v:155,i:false}];idx=0
+ activate(0);buttons();showFinish();notice('画布已清空')
+}
+resetBlank()
+</script>
+<script id="aiPapercutScript">
+/*AI-PAPERCUT-JS-START*/
+/* ===== AI 图生剪纸 · 深度学习 (dialog logic) ===== */
+(function () {
+  const A = (id) => document.getElementById(id);
+  const dialog = A('aiDialog');
+  if (!dialog) return;
+  let srcDataUrl = null;
+  let busy = false;
+  let result = null;
+  let currentKey = 'final';
+  let compareOn = false;
+  let tickHandle = null;
+  let progressStart = 0;
+
+  const CAPTIONS = {
+    original: '① 原图：上传的照片（自动按 EXIF 方向校正）。AI 会保留主体特征、构图与姿态，同时重绘为剪纸语言。',
+    subject: '② 深度主体分割：DeepLabV3-MobileNetV3 提取显著主体，置于纯白留白的画布作为 img2img 初始图，避免杂乱背景干扰。',
+    art: '③ AI 艺术稿：Z-Image-Turbo 图生图（本地 RTX 3090）生成的传统红纸剪纸，带有纸纹、浮雕与轻微投影，接下来做颜色感知二值化。',
+    binary: '④ 颜色感知二值化：CIELAB a* 红度 + Otsu 自动分离红纸与浅色背景/投影/纸纹，并平滑放大到 1024×1024。',
+    topology: '⑤ 拓扑与可剪性修复：清理孤立噪点、按纸面厚度自然曲线搭桥、局部加粗过细线条、填充小于最小镂空的孔洞——成品仅保留一片可剪的纸。',
+    final: '⑥ 最终成品：1024×1024 二值剪纸（按所选纸色/背景色呈现）。可载入画布继续精修，或导出 PNG 与平滑矢量 SVG。',
+    traditional: '传统模式（对比）：仅按灰度阈值切分明暗，没有纹样概括，也不保证线条连通与可剪性——这正是「AI 图生剪纸」要升级的部分。'
+  };
+
+  function showError(msg) {
+    const el = A('aiError');
+    el.textContent = msg || '操作失败，请重试';
+    el.hidden = false;
+  }
+  function hideError() {
+    const el = A('aiError');
+    el.hidden = true;
+    el.textContent = '';
+  }
+
+  function openDialog() {
+    hideError();
+    if (!dialog.open) {
+      dialog.showModal();
+      const target = srcDataUrl ? A('aiGenerate') : A('aiDrop');
+      setTimeout(() => { try { target.focus(); } catch (e) {} }, 60);
+    }
+  }
+  function closeDialog() {
+    A('aiLightbox').hidden = true;
+    if (dialog.open) dialog.close();
+  }
+  document.querySelectorAll('.aiOpen, #aiEntry').forEach((b) => b.addEventListener('click', openDialog));
+  A('aiClose').addEventListener('click', closeDialog);
+  dialog.addEventListener('click', (e) => { if (e.target === dialog) closeDialog(); });
+  dialog.addEventListener('close', () => { A('aiLightbox').hidden = true; });
+
+  // ---- sliders
+  A('aiDeco').addEventListener('input', (e) => { A('aiDecoV').textContent = e.target.value + '%'; });
+  A('aiStrength').addEventListener('input', (e) => { A('aiStrengthV').textContent = (+e.target.value).toFixed(2); });
+  A('aiBridge').addEventListener('input', (e) => { A('aiBridgeV').textContent = (+e.target.value).toFixed(2); });
+
+  // ---- upload / drag & drop
+  const drop = A('aiDrop');
+  const fileInput = A('aiFile');
+  function acceptFile(file) {
+    if (!file) return;
+    if (!/^image\/(jpeg|png|webp)$/i.test(file.type || '')) { showError('仅支持 JPEG / PNG / WebP 格式的照片'); return; }
+    if (file.size > 15 * 1024 * 1024) { showError('图片过大（' + (file.size / 1048576).toFixed(1) + ' MB），请压缩到 15 MB 以内'); return; }
+    const rd = new FileReader();
+    rd.onload = () => {
+      const dataUrl = rd.result;
+      const probe = new Image();
+      probe.onload = () => {
+        srcDataUrl = dataUrl;
+        A('aiSrcImg').src = dataUrl;
+        A('aiSrcName').textContent = file.name || '已粘贴图片';
+        A('aiSrcMeta').textContent = (file.size / 1048576).toFixed(2) + ' MB · ' + probe.width + ' × ' + probe.height + ' px';
+        A('aiUpPrev').hidden = false;
+        A('aiUpEmpty').hidden = true;
+        hideError();
+      };
+      probe.onerror = () => showError('图片解码失败，请换一张 JPEG / PNG / WebP 照片');
+      probe.src = dataUrl;
+    };
+    rd.onerror = () => showError('读取图片失败，请重试');
+    rd.readAsDataURL(file);
+  }
+  drop.addEventListener('click', (e) => { if (e.target && e.target.closest && e.target.closest('#aiChangeFile')) return; fileInput.click(); });
+  drop.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInput.click(); } });
+  A('aiChangeFile').addEventListener('click', (e) => { e.stopPropagation(); fileInput.click(); });
+  fileInput.addEventListener('change', (e) => { if (e.target.files && e.target.files[0]) acceptFile(e.target.files[0]); e.target.value = ''; });
+  ['dragenter', 'dragover'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); e.stopPropagation(); drop.classList.add('drag'); }));
+  ['dragleave', 'drop'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); e.stopPropagation(); drop.classList.remove('drag'); }));
+  drop.addEventListener('drop', (e) => { const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]; if (f) acceptFile(f); });
+
+  // ---- progress ticker
+  const TICKS = [
+    [0.0, '读取照片并分析构图…'],
+    [0.9, '深度主体分割 / 去除背景…'],
+    [2.7, 'Z-Image-Turbo 正在艺术化生成剪纸（约 9–11 秒）…'],
+    [12.0, '颜色感知二值化与连通性分析…'],
+    [13.0, '智能孤岛搭桥 · 自然曲线优化…'],
+    [14.0, '最小线宽 / 最小镂空可剪性修复…'],
+    [15.0, 'VTracer 平滑矢量化与导出准备…']
+  ];
+  function tick() {
+    const t = (Date.now() - progressStart) / 1000;
+    let msg = TICKS[0][1];
+    for (const [at, text] of TICKS) if (t >= at) msg = text;
+    if (t > 17) msg = (A('aiStage').textContent.includes('矢量化')) ? '正在做最后的可剪性检查与矢量导出…' : '模型生成较慢时请稍候，仍在本机推理中…';
+    const pct = Math.min(94, 100 * (1 - Math.exp(-t / 6.2)));
+    A('aiBarFill').style.width = pct.toFixed(1) + '%';
+    A('aiStage').textContent = msg;
+    A('aiTimer').textContent = t.toFixed(1) + 's';
+  }
+  function startProgress() {
+    hideError();
+    A('aiProgress').hidden = false;
+    A('aiBarFill').style.width = '2%';
+    A('aiStage').textContent = TICKS[0][1];
+    A('aiTimer').textContent = '0.0s';
+    progressStart = Date.now();
+    clearInterval(tickHandle);
+    tickHandle = setInterval(tick, 140);
+  }
+  function finishProgress(ok) {
+    clearInterval(tickHandle);
+    tickHandle = null;
+    if (ok) {
+      A('aiBarFill').style.width = '100%';
+      A('aiStage').textContent = '生成完成 ✓';
+      A('aiTimer').textContent = ((Date.now() - progressStart) / 1000).toFixed(1) + 's';
+      setTimeout(() => { if (!busy) A('aiProgress').hidden = true; }, 900);
+    } else {
+      A('aiProgress').hidden = true;
+    }
+  }
+
+  // ---- generate
+  async function generate() {
+    if (busy) return;
+    if (!srcDataUrl) { showError('请先点击上方区域上传一张照片'); return; }
+    const num = (id, fallback) => { const v = parseFloat(A(id).value); return Number.isFinite(v) ? v : fallback; };
+    const seedRaw = A('aiSeed').value.trim();
+    let seed = -1;
+    if (seedRaw !== '') {
+      seed = Number(seedRaw);
+      if (!Number.isInteger(seed) || seed < 0 || seed > 2147483647) { showError('随机种子需为 0–2147483647 的整数，留空则每次随机'); return; }
+    }
+    const minW = num('aiMinW', 0.6), minH = num('aiMinH', 1.5), sizeCm = num('aiSizeCm', 21);
+    if (!(minW >= 0.2 && minW <= 3)) { showError('最小线宽建议 0.2–3.0 mm'); return; }
+    if (!(minH >= 0.2 && minH <= 6)) { showError('最小镂空建议 0.2–6.0 mm'); return; }
+    if (!(sizeCm >= 5 && sizeCm <= 60)) { showError('成品边长建议 5–60 cm'); return; }
+    const body = {
+      image: srcDataUrl,
+      description: A('aiDesc').value.trim(),
+      mode: A('aiMode').value,
+      decoration: num('aiDeco', 62) / 100,
+      strength: num('aiStrength', 0.9),
+      steps: parseInt(A('aiSteps').value, 10),
+      size: parseInt(A('aiSize').value, 10),
+      seed: seed,
+      removeBg: A('aiRemoveBg').checked,
+      forceConnected: A('aiForce').checked,
+      bridgeStrength: num('aiBridge', 1.0),
+      minWidthMM: minW,
+      minHoleMM: minH,
+      sizeCM: sizeCm,
+      paperColor: A('aiPaper').value,
+      bgColor: A('aiBg').value
+    };
+    busy = true;
+    const btn = A('aiGenerate');
+    btn.disabled = true;
+    btn.textContent = 'AI 正在生成，请稍候…';
+    startProgress();
+    try {
+      const r = await fetch('/papercut', {
+        method: 'POST',
+        headers: { 'X-Local': 'LOCAL_TOKEN', 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      });
+      let data = null;
+      try { data = await r.json(); } catch (e) {}
+      if (!r.ok || !data || !data.ok) {
+        throw new Error((data && data.error) || ('服务返回错误（HTTP ' + r.status + '），请查看启动窗口日志'));
+      }
+      result = data;
+      renderResult(data);
+      finishProgress(true);
+    } catch (e) {
+      const msg = (e && e.message) ? e.message : String(e);
+      showError(/Failed to fetch|NetworkError/i.test(msg) ? '无法连接本地服务，请确认从 JianChun 启动窗口打开本页面后重试' : msg);
+      finishProgress(false);
+    } finally {
+      busy = false;
+      btn.disabled = false;
+      btn.textContent = '✦　生成 AI 剪纸';
+    }
+  }
+  A('aiGenerate').addEventListener('click', generate);
+  A('aiDesc').addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); generate(); } });
+
+  // ---- render result
+  function stageList(res) {
+    const list = (res.stageImages || []).map((s) => ({ key: s.key, label: s.label, url: s.key === 'final' ? (res.finalPng || s.dataUrl) : s.dataUrl }));
+    return list;
+  }
+  function setActiveTab(key) {
+    Array.from(A('aiStageTabs').children).forEach((b) => b.classList.toggle('active', b.dataset.key === key));
+  }
+  function showStage(key) {
+    if (!result) return;
+    const list = stageList(result);
+    const st = list.find((s) => s.key === key) || list[list.length - 1];
+    if (!st) return;
+    compareOn = false;
+    currentKey = st.key;
+    A('aiMainImg').src = st.url;
+    A('aiCaption').textContent = CAPTIONS[st.key] || st.label;
+    A('aiCompare').textContent = '对比传统模式';
+    A('aiCompare').classList.remove('on');
+    setActiveTab(st.key);
+  }
+  function showTraditional() {
+    if (!result || !result.traditionalPng) return;
+    compareOn = true;
+    A('aiMainImg').src = result.traditionalPng;
+    A('aiCaption').textContent = CAPTIONS.traditional;
+    A('aiCompare').textContent = '返回 AI 成品';
+    A('aiCompare').classList.add('on');
+    setActiveTab('');
+  }
+  function metricCard(label, value, sub, tone, wide) {
+    const box = document.createElement('div');
+    box.className = 'ai-metric' + (wide ? ' wide' : '');
+    const sm = document.createElement('small'); sm.className = 'ai-label'; sm.textContent = label;
+    const b = document.createElement('b'); b.textContent = value;
+    if (tone) b.className = tone;
+    box.append(sm, b);
+    if (sub) { const st = document.createElement('small'); st.className = 'ai-sub'; st.textContent = sub; box.append(st); }
+    return box;
+  }
+  function fmt(v, d) { return (v === null || v === undefined || !Number.isFinite(+v)) ? '—' : (+v).toFixed(d === undefined ? 1 : d); }
+  function renderResult(res) {
+    const list = stageList(res);
+    currentKey = 'final';
+    compareOn = false;
+    const tabs = A('aiStageTabs');
+    tabs.replaceChildren();
+    list.forEach((st) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'ai-tab'; b.dataset.key = st.key; b.title = st.label;
+      const im = document.createElement('img'); im.src = st.url; im.alt = st.label;
+      const sp = document.createElement('span'); sp.textContent = st.label;
+      b.append(im, sp);
+      b.addEventListener('click', () => showStage(st.key));
+      tabs.appendChild(b);
+    });
+    const s = res.summary || {};
+    const okComp = s.components_after === 1;
+    const boxes = A('aiMetrics');
+    boxes.replaceChildren();
+    boxes.append(metricCard('纸片连通', s.components_before + ' → ' + s.components_after + ' 片', okComp ? '连成一片' : '仍有孤岛', okComp ? 'ok' : 'warn'));
+    boxes.append(metricCard('纸面留红', fmt((s.paper_ratio || 0) * 100, 1) + '%', '二值化 ' + fmt((s.paper_ratio_raw || 0) * 100, 1) + '%'));
+    const thinOk = (s.thin_ratio_after || 0) < 0.001;
+    boxes.append(metricCard('过细纸面', thinOk ? '已修复 ✓' : '待修复', fmt((s.thin_ratio_before || 0) * 100, 2) + '% → ' + fmt((s.thin_ratio_after || 0) * 100, 2) + '%', thinOk ? 'ok' : 'warn'));
+    boxes.append(metricCard('实测线宽', fmt(s.ridge_p5_mm, 2) + ' mm', '中位 ' + fmt(s.ridge_median_mm, 2) + ' mm'));
+    boxes.append(metricCard('镂空数量', (s.holes_after || 0) + ' 个', '修前 ' + (s.holes_before || 0) + ' 个'));
+    boxes.append(metricCard('小镂空', (s.small_holes_before || 0) + ' → ' + (s.small_holes_after || 0), '填充 ' + (s.filled_holes || 0) + ' 个', (s.small_holes_after || 0) === 0 ? 'ok' : 'warn'));
+    boxes.append(metricCard('自然搭桥', (s.bridges || 0) + ' 条', s.bridges ? '清理孤岛 ' + (s.removed_islands || 0) + ' 个' : '无需搭桥'));
+    boxes.append(metricCard('矢量 SVG', fmt((s.svg_bytes || 0) / 1024, 1) + ' KB', (s.svg_paths || 0) + ' 路径 · ' + (s.vector_backend === 'vtracer' ? 'VTracer' : 'OpenCV')));
+    boxes.append(metricCard('成品换算', fmt(s.size_cm, 0) + ' cm · ' + fmt(s.px_per_mm, 2) + ' px/mm', '线宽≥' + fmt(s.min_width_mm, 1) + ' mm · 镂空≥' + fmt(s.min_hole_mm, 1) + ' mm', '', true));
+    boxes.append(metricCard('总耗时', fmt(s.total_seconds, 1) + ' s', 'AI 生成 ' + fmt(s.gen_seconds, 1) + ' s', '', true));
+    A('aiSideSub').textContent = (res.prompt && res.prompt.mode_label ? res.prompt.mode_label + ' · ' : '') + '1024×1024';
+    // warnings
+    const wbox = A('aiWarnings');
+    wbox.replaceChildren();
+    const warns = Array.isArray(res.warnings) ? res.warnings.slice() : [];
+    if (!okComp) warns.push('仍有 ' + s.components_after + ' 片纸面未连通，可载入画布后用「连接」笔手动补桥。');
+    if (warns.length) {
+      const t = document.createElement('b'); t.textContent = '处理提示'; wbox.appendChild(t);
+      warns.forEach((w) => { const d = document.createElement('div'); d.textContent = w; wbox.appendChild(d); });
+      wbox.hidden = false;
+    } else {
+      wbox.hidden = true;
+    }
+    // prompt / params
+    const pb = A('aiPromptBox');
+    pb.replaceChildren();
+    const det = document.createElement('details');
+    const sm = document.createElement('summary'); sm.textContent = '查看本次提示词与生成参数';
+    det.appendChild(sm);
+    const chips = document.createElement('div'); chips.className = 'ai-paramchips';
+    const p = res.params || {};
+    const chipVals = [
+      '刻法：' + (res.prompt && res.prompt.mode_label || p.mode || '智能'),
+      '艺术化 ' + fmt(p.strength, 2),
+      '种子 ' + (res.init && res.init.seed !== undefined ? res.init.seed : (p.seed !== undefined ? p.seed : '—')),
+      '步数 ' + (p.steps || 8) + ' · ' + (p.size || 768) + 'px',
+      p.remove_bg ? '去背景：自动' : '去背景：关',
+      p.force_connected ? '强制连通' : '不强制连通'
+    ];
+    chipVals.forEach((c) => { const sp = document.createElement('span'); sp.textContent = c; chips.appendChild(sp); });
+    det.appendChild(chips);
+    const pp = document.createElement('p'); pp.textContent = (res.prompt && res.prompt.prompt) || '';
+    det.appendChild(pp);
+    pb.appendChild(det);
+    A('aiEmpty').hidden = true;
+    A('aiResult').hidden = false;
+    showStage('final');
+    const scroller = A('aiResults');
+    if (scroller) scroller.scrollTop = 0;
+  }
+
+  A('aiCompare').addEventListener('click', () => {
+    if (!result) return;
+    if (compareOn) showStage(currentKey || 'final'); else showTraditional();
+  });
+
+  // ---- exports
+  function dataUrlToBlob(u) {
+    const comma = u.indexOf(',');
+    const head = u.slice(0, comma), b64 = u.slice(comma + 1);
+    const mime = (head.match(/data:([^;]+)/) || [])[1] || 'application/octet-stream';
+    const bin = atob(b64), arr = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+    return new Blob([arr], { type: mime });
+  }
+  function saveBlob(blob, ext) {
+    if (typeof download === 'function') { download(URL.createObjectURL(blob), ext); return; }
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = '纸上生花-AI剪纸.' + ext; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  }
+  A('aiPng').addEventListener('click', () => {
+    if (!result || !result.finalPng) return;
+    try { saveBlob(dataUrlToBlob(result.finalPng), 'png'); } catch (e) { showError('PNG 导出失败：' + e.message); }
+  });
+  A('aiSvg').addEventListener('click', () => {
+    if (!result || !result.svg) return;
+    try { saveBlob(new Blob([result.svg], { type: 'image/svg+xml;charset=utf-8' }), 'svg'); } catch (e) { showError('SVG 导出失败：' + e.message); }
+  });
+
+  // ---- load into the main editor canvas
+  function hexToRgb(h) {
+    const m = /^#([0-9a-f]{6})$/i.exec(h || '');
+    if (!m) return null;
+    const n = parseInt(m[1], 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  A('aiLoad').addEventListener('click', () => {
+    if (!result || !result.maskPng) { showError('结果尚未生成'); return; }
+    if (typeof loadPic !== 'function') { showError('当前页面版本不支持载入画布'); return; }
+    if (typeof mask !== 'undefined' && mask && typeof editable === 'function' && !editable()) return;
+    const paper = /^#[0-9a-f]{6}$/i.test(result.paperColor || '') ? result.paperColor : '#c9271c';
+    const rgb = hexToRgb(paper);
+    loadPic(result.maskPng, () => {
+      try {
+        color = paper;
+        if (typeof mark === 'function') mark('tone', ['#c9271c', '#942034', '#db6429', '#225653', '#244d77', '#292625'].indexOf(paper));
+        if (typeof panels === 'function') panels();
+        if (typeof draw === 'function') draw();
+        if (typeof schedule === 'function') schedule();
+      } catch (e) {}
+    });
+    closeDialog();
+    if (typeof notice === 'function') notice('AI 剪纸（' + (result.prompt && result.prompt.mode_label || '成品') + '）已载入画布 · 可撤销或继续精修');
+  });
+
+  // ---- lightbox
+  const light = A('aiLightbox');
+  function openLightbox() {
+    if (!result) return;
+    const src = A('aiMainImg').src;
+    if (!src) return;
+    A('aiLightboxImg').src = src;
+    light.hidden = false;
+  }
+  function closeLightbox() { light.hidden = true; }
+  A('aiPreview').addEventListener('click', openLightbox);
+  light.addEventListener('click', closeLightbox);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !light.hidden) { e.stopPropagation(); closeLightbox(); }
+  }, true);
+
+  // expose a tiny debug hook for automated tests (no behavioural impact)
+  window.__aiPapercut = { open: openDialog, hasResult: () => !!result };
+})();
+/*AI-PAPERCUT-JS-END*/
+</script><script>
+/* ===== 写实图生剪纸 · FLUX.2 klein 4B (dialog logic) ===== */
+(() => {
+  const $r = (id) => document.getElementById(id);
+  const dlg = $r('realDialog'); if (!dlg) return;
+  const refCanvas = document.createElement('canvas'); refCanvas.width = refCanvas.height = 1024;
+  const rctx = refCanvas.getContext('2d', { willReadFrequently: true });
+  let refImage = null, refName = '', refFileMeta = '', refURL = null;
+  let modelReady = false, busy = false, timer = null, startedAt = 0;
+  let results = [], activeIdx = 0;
+
+  const keepTexts = [
+    'Keep every subject, facial features, poses, object count, background landmarks and relative positions.',
+    'Preserve identity, facial proportions, expression, hairstyle, clothing and pose.',
+    'Preserve the animal species, expression, distinctive markings, silhouette and pose.',
+    'Keep every object, including small objects, scale, overlap, perspective and spatial arrangement.'
+  ];
+
+  function showErr(msg) {
+    const e = $r('realError');
+    if (!msg) { e.hidden = true; e.textContent = ''; return; }
+    e.hidden = false; e.textContent = msg;
+  }
+
+  async function checkModel() {
+    const el = $r('realReady');
+    try {
+      const r = await fetch('/installed', { cache: 'no-store' });
+      const data = await r.json();
+      modelReady = !!(data && data.klein);
+    } catch (e) { modelReady = false; }
+    if (modelReady) { el.textContent = '模型已就位 · 约 5.3 GB'; el.className = 'ok'; }
+    else { el.textContent = '未检测到完整模型权重'; el.className = 'bad'; }
+    return modelReady;
+  }
+
+  function refreshPreview() {
+    if (!refImage) return;
+    const n = 768;
+    const ratio = $r('realFit').value === 'contain' ? Math.min(n / refImage.width, n / refImage.height) : Math.max(n / refImage.width, n / refImage.height);
+    const w = refImage.width * ratio, h = refImage.height * ratio;
+    rctx.fillStyle = '#ffffff'; rctx.fillRect(0, 0, n, n);
+    rctx.imageSmoothingEnabled = true; rctx.imageSmoothingQuality = 'high';
+    rctx.drawImage(refImage, (n - w) / 2, (n - h) / 2, w, h);
+    if ($r('realTone').checked) {
+      const a = rctx.getImageData(0, 0, n, n), d = a.data;
+      for (let i = 0; i < d.length; i += 4) {
+        const t = Math.min(1, Math.max(0, ((0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]) - 45) / 195));
+        d[i] = 154 + 101 * t; d[i + 1] = 24 + 231 * t; d[i + 2] = 17 + 238 * t;
+      }
+      rctx.putImageData(a, 0, 0);
+    }
+    $r('realPrevImg').src = refCanvas.toDataURL('image/png');
+    $r('realUpEmpty').hidden = true; $r('realUpPrev').hidden = false;
+    $r('realSrcName').textContent = refName;
+    const fit = $r('realFit').value === 'contain' ? '完整留白' : '居中铺满';
+    const tone = $r('realTone').checked ? ' · 已预转红白' : '';
+    $r('realSrcMeta').textContent = `${refImage.width}×${refImage.height} · ${fit}${tone}`;
+  }
+
+  function loadRefFile(file) {
+    if (!file) return;
+    if (!/^image\/(jpeg|jpg|png|webp)$/i.test(file.type)) { showErr('仅支持 JPEG / PNG / WebP 图片'); return; }
+    if (file.size > 15 * 1024 * 1024) { showErr('图片过大（上限 15 MB），请压缩后重试'); return; }
+    showErr('');
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      if (refURL) URL.revokeObjectURL(refURL);
+      refURL = url; refImage = img; refName = file.name; refFileMeta = `${file.size >= 1048576 ? (file.size / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(file.size / 1024)) + ' KB'}`;
+      refreshPreview();
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); showErr('参考图已损坏或格式不支持，请更换图片'); };
+    img.src = url;
+  }
+
+  function packReference(size) {
+    // Render the reference exactly as previewed at the requested square generation size.
+    const c = document.createElement('canvas'); c.width = c.height = size;
+    const ctx = c.getContext('2d', { willReadFrequently: true });
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, size, size);
+    const contain = $r('realFit').value === 'contain';
+    const ratio = contain ? Math.min(size / refImage.width, size / refImage.height) : Math.max(size / refImage.width, size / refImage.height);
+    const w = refImage.width * ratio, h = refImage.height * ratio;
+    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(refImage, (size - w) / 2, (size - h) / 2, w, h);
+    if ($r('realTone').checked) {
+      const a = ctx.getImageData(0, 0, size, size), d = a.data;
+      for (let i = 0; i < d.length; i += 4) {
+        const t = Math.min(1, Math.max(0, ((0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]) - 45) / 195));
+        d[i] = 154 + 101 * t; d[i + 1] = 24 + 231 * t; d[i + 2] = 17 + 238 * t;
+      }
+      ctx.putImageData(a, 0, 0);
+    }
+    return c.toDataURL('image/png');
+  }
+
+  function buildPrompt(desc) {
+    const idx = Math.max(0, Math.min(3, $r('realPriority').selectedIndex));
+    const style = $r('realStyle').value;
+    return 'Restyle this reference as a single flat vermilion Chinese papercut on white. ' + keepTexts[idx] +
+      ' Preserve the composition. Delicate connected paper bridges, crisp negative space, no shadows, no added text. ' +
+      desc + '。' + style;
+  }
+
+  function updateTier() {
+    const el = $r('realTier'); if (!el) return;
+    const steps = Number($r('realSteps').value) || 12, power = Number($r('realPower').value) || 100;
+    const eff = Math.min(steps, Math.floor(power / 100 * steps) + 1);
+    el.innerHTML = `当前档位：<b>${power}%</b> · 采样 ${steps} 步 → 有效去噪 <b>${eff} / ${steps}</b> 步`;
+  }
+
+  function fmtSec(n) { return n.toFixed(1) + 's'; }
+  function setBusy(b) {
+    busy = b;
+    const btn = $r('realGenerate');
+    btn.disabled = b;
+    btn.textContent = b ? '写实重绘中…' : '✦　写实重绘';
+    $r('realProgress').hidden = !b;
+    if (b) {
+      startedAt = performance.now(); $r('realBarFill').style.width = '8%';
+      clearInterval(timer);
+      timer = setInterval(() => {
+        const s = (performance.now() - startedAt) / 1000;
+        $r('realTimer').textContent = fmtSec(s);
+        if (!busy) clearInterval(timer);
+      }, 100);
+    } else { clearInterval(timer); timer = null; }
+  }
+
+  function showActive() {
+    if (!results.length) return;
+    const r = results[activeIdx];
+    $r('realImg').src = r.src;
+    $r('realEmpty').hidden = true; $r('realResult').hidden = false;
+    const items = $r('realVariants');
+    items.hidden = results.length <= 1;
+    items.replaceChildren();
+    if (results.length > 1) {
+      results.forEach((it, i) => {
+        const b = document.createElement('button'); b.type = 'button'; if (i === activeIdx) b.className = 'active';
+        const im = document.createElement('img'); im.src = it.src; im.alt = '方案 ' + (i + 1);
+        const sp = document.createElement('span'); sp.textContent = '种子 ' + it.seed;
+        b.append(im, sp); b.onclick = () => { activeIdx = i; showActive(); };
+        items.append(b);
+      });
+    }
+    const size = $r('realSize').value, power = $r('realPower').value, stepsUsed = r.steps || Number($r('realSteps').value) || 12;
+    $r('realMeta').textContent = `FLUX.2 klein 4B · ${stepsUsed} 步 · ${size}×${size} · 重绘强度 ${power}% · 种子 ${r.seed}` + (r.elapsed ? ` · 用时 ${r.elapsed}s` : '') + ' · 已对齐默认纸红 #c9271c';
+  }
+
+  async function generate() {
+    if (busy) return;
+    showErr('');
+    if (!refImage) { showErr('请先上传一张参考照片'); return; }
+    if (!modelReady) { const ok = await checkModel(); if (!ok) { showErr('本地 FLUX.2 klein 4B 模型文件缺失或不完整，请检查 run/models 下的三个权重文件'); return; } }
+    const desc = $r('realDesc').value.trim();
+    if (!desc) { showErr('请先写下想保留或强调的内容'); return; }
+    let seed = Math.floor(Math.random() * 2147483647);
+    const rawSeed = $r('realSeed').value.trim();
+    if (rawSeed !== '') {
+      const sv = Number(rawSeed);
+      if (!Number.isInteger(sv) || sv < 0 || sv > 2147483647) { showErr('随机种子需为 0–2147483647 的整数'); return; }
+      seed = sv;
+    }
+    const size = Number($r('realSize').value), power = Number($r('realPower').value) / 100;
+    const count = Number($r('realBatch').value);
+    const prompt = buildPrompt(desc);
+    results = []; activeIdx = 0; $r('realResult').hidden = true; $r('realEmpty').hidden = false; $r('realVariants').replaceChildren();
+    setBusy(true);
+    try {
+      for (let k = 0; k < count; k++) {
+        $r('realStage').textContent = count > 1 ? `正在生成第 ${k + 1}/${count} 张 · FLUX.2 klein 4B` : '正在生成 · FLUX.2 klein 4B';
+        $r('realBarFill').style.width = Math.round(8 + 78 * (k / count)) + '%';
+        const body = { image: packReference(size), prompt, strength: power, steps: Number($r('realSteps').value) || 12, size, seed: (seed + k) % 2147483648, low: $r('realLow').checked };
+        const resp = await fetch('/realpaper', { method: 'POST', headers: { 'X-Local': 'LOCAL_TOKEN', 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+        let data = null; try { data = await resp.json(); } catch (e) {}
+        if (!resp.ok || !data || !data.ok) throw new Error((data && data.error) || ('服务返回错误（HTTP ' + resp.status + '）'));
+        results.push({ src: data.image, seed: data.seed, elapsed: data.elapsed, steps: data.steps || body.steps });
+        activeIdx = k;
+        showActive();
+        $r('realStage').textContent = `已完成 ${k + 1}/${count} 张`;
+        $r('realBarFill').style.width = Math.round(8 + 78 * ((k + 1) / count)) + '%';
+      }
+      $r('realBarFill').style.width = '100%';
+      $r('realStage').textContent = count > 1 ? '全部生成完成 · 点击缩略图对比' : '生成完成';
+    } catch (e) {
+      showErr('生成未完成：' + (e && e.message ? e.message : '请保持启动窗口打开并重试'));
+      if (!results.length) { $r('realEmpty').hidden = false; $r('realResult').hidden = true; }
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  function openReal() { showErr(''); if (typeof window.__demo !== 'undefined' && window.__demo && window.__demo.imageZoom) window.__demo.imageZoom(1); dlg.showModal(); checkModel(); }
+  function closeReal() { if (dlg.open) dlg.close(); }
+  $r('realClose').onclick = closeReal;
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) closeReal(); });
+  document.querySelectorAll('#realEntry, .realOpen').forEach(b => b.addEventListener('click', openReal));
+
+  const drop = $r('realDrop'), file = $r('realFile');
+  drop.addEventListener('click', (e) => { if (e.target && e.target.id === 'realChangeFile') return; file.click(); });
+  drop.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); file.click(); } });
+  file.addEventListener('change', () => { if (file.files && file.files[0]) loadRefFile(file.files[0]); file.value = ''; });
+  ['dragenter', 'dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('drag'); }));
+  ['dragleave', 'drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('drag'); }));
+  drop.addEventListener('drop', e => { const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]; if (f) loadRefFile(f); });
+  $r('realChangeFile').addEventListener('click', (e) => { e.stopPropagation(); file.click(); });
+  $r('realFit').addEventListener('change', refreshPreview);
+  $r('realTone').addEventListener('change', refreshPreview);
+  $r('realPower').addEventListener('input', () => { $r('realPowerV').textContent = $r('realPower').value + '%'; updateTier(); });
+  $r('realSteps').addEventListener('change', updateTier);
+  updateTier();
+  $r('realGenerate').addEventListener('click', generate);
+
+  $r('realLoad').addEventListener('click', () => {
+    if (!results.length) return;
+    const src = results[activeIdx].src;
+    if (typeof loadPic !== 'function') { showErr('当前页面版本不支持载入画布'); return; }
+    if (typeof editable === 'function' && !editable()) return;
+    loadPic(src, () => {
+      try {
+        if (typeof color !== 'undefined') color = '#c9271c';
+        if (typeof panels === 'function') panels();
+        if (typeof draw === 'function') draw();
+        if (typeof schedule === 'function') schedule();
+      } catch (e) {}
+    });
+    closeReal();
+    if (typeof notice === 'function') notice('写实剪纸已载入画布 · 可撤销或继续精修');
+  });
+
+  $r('realDownload').addEventListener('click', () => {
+    if (!results.length) return;
+    const r = results[activeIdx];
+    const a = document.createElement('a');
+    a.href = r.src; a.download = `纸上生花-写实剪纸-${r.seed}.png`;
+    document.body.appendChild(a); a.click(); a.remove();
+    if (typeof notice === 'function') notice('已导出写实剪纸 PNG');
+  });
+
+  // lightbox for the photorealistic result
+  $r('realPreview').addEventListener('click', () => {
+    if (!results.length) return;
+    $r('realLightboxImg').src = results[activeIdx].src; $r('realLightbox').hidden = false;
+  });
+  $r('realLightbox').addEventListener('click', () => { $r('realLightbox').hidden = true; });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !$r('realLightbox').hidden) { e.stopPropagation(); $r('realLightbox').hidden = true; }
+  }, true);
+
+  // expose a small hook for automated verification
+  window.__realPapercut = { open: openReal, hasResult: () => results.length > 0, checkModel };
+})();
+
+</script>
+</html>

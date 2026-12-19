@@ -1,0 +1,99 @@
+<dialog id="realDialog" aria-label="写实图生剪纸 · FLUX.2 klein 4B">
+<div class="ai-shell">
+  <div class="ai-head">
+    <div class="ai-title">
+      <span class="ai-badge">🎨</span>
+      <div>
+        <h2>写实图生剪纸<em>FLUX.2 klein 4B</em></h2>
+        <p>参考照片 · 文字描述 · 写实红纸质感</p>
+      </div>
+    </div>
+    <button type="button" class="ai-close" id="realClose" title="关闭" aria-label="关闭">✕</button>
+  </div>
+  <div class="ai-body">
+    <div class="ai-controls">
+      <div class="ai-upload" id="realDrop" role="button" tabindex="0" aria-label="上传参考照片">
+        <input type="file" id="realFile" accept="image/jpeg,image/png,image/webp">
+        <div id="realUpEmpty"><span class="ai-upicon">🖼️</span><b>点击或拖入一张参考照片</b>JPEG / PNG / WebP</div>
+        <div id="realUpPrev" hidden>
+          <img id="realPrevImg" alt="已选参考图预览">
+          <div class="real-upmeta"><b id="realSrcName"></b><small id="realSrcMeta"></small><button type="button" class="mini" id="realChangeFile">更换图片</button></div>
+        </div>
+      </div>
+      <div class="real-engine"><b>FLUX.2 klein 4B</b><span id="realReady">正在检查本地模型…</span></div>
+
+      <label for="realDesc">描述你的写实剪纸作品</label>
+      <textarea id="realDesc" rows="2" maxlength="180" placeholder="描述想保留与强调的主体、动作、纹样细节">保留参考图主体的轮廓、姿态和位置，将内部细节改成简洁流畅的镂空纹样。</textarea>
+
+      <div class="ai-row2">
+        <div><label for="realPriority">保留重点</label>
+          <select id="realPriority">
+            <option value="0" selected>主体与完整场景</option>
+            <option value="1">人物面貌、发型和姿态</option>
+            <option value="2">动物长相、斑纹和动作</option>
+            <option value="3">所有物体和前后关系</option>
+          </select>
+        </div>
+        <div><label for="realStyle">剪纸风格</label>
+          <select id="realStyle">
+            <option selected>传统民俗 · 细腻繁花</option>
+            <option>北方剪纸 · 粗犷朴拙</option>
+            <option>现代极简 · 大块留白</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="ai-row2">
+        <div><label for="realFit">参考图适配</label>
+          <select id="realFit"><option value="contain" selected>完整保留 · 留白</option><option value="cover">铺满画幅 · 居中裁切</option></select>
+        </div>
+        <div><label for="realPower">重绘强度 <output id="realPowerV">100%</output></label><input type="range" id="realPower" min="30" max="100" step="10" value="100"></div>
+      </div>
+
+      <p class="real-tier" id="realTier">当前档位：100% · 有效去噪 12 / 12 步</p>
+      <div class="real-checks">
+        <label class="ai-check"><input type="checkbox" id="realLow" checked><span><b>低显存模式 · CPU 辅助</b><small>显存紧张时更稳，速度略慢</small></span></label>
+        <label class="ai-check"><input type="checkbox" id="realTone"><span><b>预转红白色调</b><small>先引导参考图接近红纸白底</small></span></label>
+      </div>
+
+      <details class="ai-adv">
+        <summary>高级参数</summary>
+        <div class="ai-row2">
+          <div><label for="realSize">生成尺寸</label><select id="realSize"><option value="512" selected>512 px</option><option value="640">640 px</option><option value="768">768 px</option><option value="1024">1024 px</option></select></div>
+          <div><label for="realSeed">随机种子</label><input type="number" id="realSeed" min="0" max="2147483647" placeholder="随机" value=""></div>
+        </div>
+        <div class="ai-row2">
+          <div><label for="realSteps">采样步数</label><select id="realSteps"><option value="4">4 步 · 快速</option><option value="8">8 步 · 均衡</option><option value="12" selected>12 步 · 精细（推荐）</option></select></div>
+          <div><label for="realBatch">生成方案</label><select id="realBatch"><option value="1" selected>单张</option><option value="2">两张对比</option><option value="4">四张对比</option></select></div>
+        </div>
+      </details>
+
+      <button type="button" class="real-generate" id="realGenerate">✦　写实重绘</button>
+      <div class="ai-progress" id="realProgress" hidden>
+        <div class="ai-bar"><i id="realBarFill"></i></div>
+        <div class="ai-status"><span id="realStage">准备中…</span><span id="realTimer">0.0s</span></div>
+      </div>
+      <p class="ai-error" id="realError" role="alert" hidden></p>
+      <p class="real-note">本地离线推理 · 默认 12 步采样（可调 4/8/12）· 30–100% 共 8 个独立档位 · 成品已自动对齐默认纸红 #c9271c</p>
+    </div>
+
+    <div class="ai-results" id="realResults">
+      <div class="ai-empty" id="realEmpty">
+        <div class="ai-emptyicon">🎨</div>
+        <h3>上传照片，生成写实剪纸</h3>
+        <p>FLUX.2 klein 4B 在保留主体形态与构图的同时，用文字描述引导红纸质感与镂空细节；生成后可导出 PNG，或载入画布继续精修。</p>
+      </div>
+      <div id="realResult" class="real-result" hidden>
+        <div id="realVariants" class="real-variants" hidden></div>
+        <div class="real-preview" id="realPreview"><img id="realImg" alt="写实剪纸成品预览"></div>
+        <div class="real-meta" id="realMeta"></div>
+        <div class="real-actions">
+          <button type="button" id="realLoad">载入画布继续编辑</button>
+          <button type="button" id="realDownload">↓ 导出 PNG</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="real-lightbox" id="realLightbox" hidden><img id="realLightboxImg" alt="写实剪纸大图预览"><span>点击任意位置或按 Esc 关闭</span></div>
+</dialog>

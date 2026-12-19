@@ -1,0 +1,124 @@
+<dialog id="aiDialog" aria-label="AI 图生剪纸 · 深度学习">
+<div class="ai-shell">
+  <div class="ai-head">
+    <div class="ai-title">
+      <span class="ai-badge">🧠</span>
+      <div>
+        <h2>AI 图生剪纸<em>深度学习</em></h2>
+        <p>照片重绘 · 连通优化 · 矢量输出</p>
+      </div>
+    </div>
+    <button type="button" class="ai-close" id="aiClose" title="关闭" aria-label="关闭">✕</button>
+  </div>
+  <div class="ai-body">
+    <div class="ai-controls">
+      <div class="ai-upload" id="aiDrop" role="button" tabindex="0" aria-label="上传照片">
+        <input type="file" id="aiFile" accept="image/jpeg,image/png,image/webp">
+        <div id="aiUpEmpty"><span class="ai-upicon">🖼️</span><b>点击或拖入一张照片</b>JPEG / PNG / WebP</div>
+        <div id="aiUpPrev" hidden>
+          <img id="aiSrcImg" alt="已选照片预览">
+          <div class="ai-upmeta"><b id="aiSrcName"></b><small id="aiSrcMeta"></small><button type="button" class="mini" id="aiChangeFile">更换图片</button></div>
+        </div>
+      </div>
+
+      <label for="aiDesc">补充描述<span class="ai-opt">可选</span></label>
+      <textarea id="aiDesc" rows="2" maxlength="120" placeholder="可选：描述照片主体"></textarea>
+
+      <div class="ai-row2">
+        <div><label for="aiMode">刻法</label>
+          <select id="aiMode">
+            <option value="smart" selected>智能</option>
+            <option value="yinyang">阴阳结合</option>
+            <option value="yang">阳刻</option>
+            <option value="yin">阴刻</option>
+          </select>
+        </div>
+        <div><label for="aiDeco">纹样细节 <output id="aiDecoV">62%</output></label><input type="range" id="aiDeco" min="20" max="100" step="1" value="62"></div>
+      </div>
+
+      <label for="aiStrength">艺术化程度 <output id="aiStrengthV">0.90</output></label>
+      <input type="range" id="aiStrength" min="0.70" max="0.96" step="0.01" value="0.90">
+
+      <div class="ai-checks">
+        <label class="ai-check"><input type="checkbox" id="aiRemoveBg" checked><span><b>去除背景</b></span></label>
+        <label class="ai-check"><input type="checkbox" id="aiForce" checked><span><b>强制连通</b></span></label>
+      </div>
+
+      <div class="ai-grid3">
+        <div><label for="aiMinW">最小线宽 mm</label><input type="number" id="aiMinW" value="0.6" min="0.2" max="3" step="0.1"></div>
+        <div><label for="aiMinH">最小镂空 mm</label><input type="number" id="aiMinH" value="1.5" min="0.2" max="6" step="0.1"></div>
+        <div><label for="aiSizeCm">成品边长 cm</label><input type="number" id="aiSizeCm" value="21" min="5" max="60" step="1"></div>
+      </div>
+
+      <div class="ai-row2">
+        <div><label for="aiPaper">纸色</label>
+          <select id="aiPaper">
+            <option value="#c9271c" selected>中国红</option>
+            <option value="#942034">朱砂红</option>
+            <option value="#262321">墨黑</option>
+            <option value="#b8862b">泥金</option>
+            <option value="#f4ede0">素白</option>
+          </select>
+        </div>
+        <div><label for="aiBg">背景色</label>
+          <select id="aiBg">
+            <option value="#fffdf7" selected>米白宣纸</option>
+            <option value="#ffffff">纯白</option>
+            <option value="#20242b">墨蓝展板</option>
+            <option value="#efe7d8">暖麻</option>
+            <option value="transparent">透明输出</option>
+          </select>
+        </div>
+      </div>
+
+      <details class="ai-adv">
+        <summary>高级参数</summary>
+        <label for="aiBridge">自动搭桥强度 <output id="aiBridgeV">1.00</output></label>
+        <input type="range" id="aiBridge" min="0.5" max="2.0" step="0.05" value="1.0">
+        <div class="ai-grid3">
+          <div><label for="aiSeed">随机种子</label><input type="number" id="aiSeed" min="0" max="2147483647" placeholder="随机" value=""></div>
+          <div><label for="aiSteps">采样步数</label><select id="aiSteps"><option value="8" selected>8 步</option><option value="6">6 步</option><option value="10">10 步</option><option value="12">12 步</option></select></div>
+          <div><label for="aiSize">生成尺寸</label><select id="aiSize"><option value="768" selected>768 px</option><option value="1024">1024 px</option><option value="640">640 px</option></select></div>
+        </div>
+      </details>
+
+      <button type="button" class="primary ai-generate" id="aiGenerate">✦　生成 AI 剪纸</button>
+      <div class="ai-progress" id="aiProgress" hidden>
+        <div class="ai-bar"><i id="aiBarFill"></i></div>
+        <div class="ai-status"><span id="aiStage">准备中…</span><span id="aiTimer">0.0s</span></div>
+      </div>
+      <p class="ai-error" id="aiError" role="alert" hidden></p>
+      
+    </div>
+
+    <div class="ai-results" id="aiResults">
+      <div class="ai-empty" id="aiEmpty">
+        <div class="ai-emptyicon">✂️</div>
+        <h3>上传照片，生成 AI 剪纸</h3>
+      </div>
+      <div id="aiResult" hidden>
+        <div class="ai-resultgrid">
+          <div class="ai-left">
+            <div class="ai-tabs" id="aiStageTabs" aria-label="处理阶段"></div>
+            <div class="ai-preview" id="aiPreview" title="点击查看大图"><img id="aiMainImg" alt="AI 剪纸成品预览"><span class="ai-zoomhint">点击查看大图 🔍</span></div>
+            <div class="ai-caption" id="aiCaption"></div>
+          </div>
+          <div class="ai-right">
+            <div class="ai-side-title">成品指标 <small id="aiSideSub"></small></div>
+            <div class="ai-metrics" id="aiMetrics"></div>
+            <div class="ai-actions">
+              <button type="button" class="primary" id="aiLoad">载入画布精修</button>
+              <button type="button" id="aiPng">↓ 导出 PNG</button>
+              <button type="button" id="aiSvg">↓ 导出 SVG</button>
+              <button type="button" id="aiCompare">对比传统模式</button>
+            </div>
+            <div class="ai-promptbox" id="aiPromptBox"></div>
+          </div>
+        </div>
+        <div class="ai-warnings" id="aiWarnings" hidden></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="ai-lightbox" id="aiLightbox" hidden><img id="aiLightboxImg" alt="大图预览"><span>点击任意位置或按 Esc 关闭</span></div>
+</dialog>

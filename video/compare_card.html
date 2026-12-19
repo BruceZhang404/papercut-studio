@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>成形效果对比</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{--red:#b92b21;--ink:#2f2520;--muted:#7d695b;--paper:#f7eddc;--sans:"Noto Sans SC","WenQuanYi Zen Hei",sans-serif;--serif:"Noto Serif SC","WenQuanYi Zen Hei",serif;--brush:"Ma Shan Zheng","STKaiti","KaiTi","Noto Serif SC",serif}
+  *{box-sizing:border-box}
+  html,body{width:1920px;height:1080px;margin:0;overflow:hidden}
+  body{position:relative;color:var(--ink);font-family:var(--sans);background:radial-gradient(circle at 50% 36%,#fffdf6 0%,#fcf5e8 30%,#f6ebd8 62%,#efdfc8 100%);-webkit-font-smoothing:antialiased}
+  body::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.6;background-image:radial-gradient(circle at 14% 18%,rgba(160,84,42,.06) 0 1px,transparent 1.6px),radial-gradient(circle at 63% 11%,rgba(120,83,44,.06) 0 1px,transparent 1.5px),repeating-linear-gradient(118deg,rgba(255,255,255,.28) 0 1px,transparent 1px 5px),repeating-linear-gradient(28deg,rgba(138,100,61,.035) 0 1px,transparent 1px 7px);background-size:27px 31px,43px 37px,auto,auto}
+  .frame{position:absolute;inset:26px;border:1px solid rgba(150,92,61,.2);border-radius:10px;pointer-events:none;z-index:10}
+  .frame::before,.frame::after{content:"";position:absolute;width:28px;height:28px;border:2px solid rgba(185,43,33,.45)}
+  .frame::before{top:-2px;left:-2px;border-right:0;border-bottom:0;border-radius:10px 0 0 0}
+  .frame::after{bottom:-2px;right:-2px;border-left:0;border-top:0;border-radius:0 0 10px 0}
+  .head{position:absolute;left:0;right:0;top:42px;text-align:center;z-index:3}
+  .eyebrow{display:inline-flex;align-items:center;gap:16px;font-size:25px;letter-spacing:.22em;color:#7a6151}
+  .eyebrow::before,.eyebrow::after{content:"";width:54px;height:2px;background:rgba(185,43,33,.55)}
+  h1{margin:8px 0 0;font:400 96px/1.12 var(--brush);color:var(--red);letter-spacing:.07em;filter:drop-shadow(0 8px 16px rgba(137,34,25,.12))}
+  .sub{margin-top:4px;font:600 27px/1.4 var(--serif);color:#6d5646;letter-spacing:.1em}
+  .grid{position:absolute;left:84px;right:84px;top:232px;height:736px;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,1fr);gap:20px 22px;z-index:3}
+  .tile{position:relative;height:100%;min-height:0;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:11px 14px 10px;border-radius:20px;background:linear-gradient(155deg,rgba(255,253,248,.94),rgba(251,243,231,.86));border:1px solid rgba(155,86,50,.20);box-shadow:0 12px 26px rgba(94,57,30,.085),inset 0 1px 0 rgba(255,255,255,.8);opacity:0;transform:translateY(26px) scale(.97);animation:tilein .72s cubic-bezier(.17,.82,.25,1) both;animation-play-state:paused}
+  body.play .tile{animation-play-state:running}
+  @keyframes tilein{to{opacity:1;transform:translateY(0) scale(1)}}
+  .tile .no{position:absolute;left:16px;top:12px;font:700 21px/1 var(--serif);color:rgba(185,43,33,.66);letter-spacing:.06em}
+  .tile .pic{flex:1 1 auto;width:100%;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-top:2px}
+  .tile img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block;filter:drop-shadow(0 6px 9px rgba(108,45,24,.16))}
+  .tile .lab{flex:0 0 auto;height:38px;display:flex;align-items:center;justify-content:center;margin-top:2px;padding:0 16px;border-radius:999px;background:#fff;border:1px solid rgba(185,43,33,.16);color:#5b3b2e;font:600 21px/1 var(--serif);letter-spacing:.05em;white-space:nowrap}
+  .tile .lab b{color:var(--red);font-weight:700;margin-right:7px}
+  .tile.hero{border-color:rgba(185,43,33,.42);background:linear-gradient(155deg,#fffdf9,#fff4e7);box-shadow:0 14px 30px rgba(150,43,28,.13),inset 0 0 0 1px rgba(185,43,33,.10)}
+  .foot{position:absolute;left:0;right:0;bottom:30px;text-align:center;color:#8a7260;font-size:21px;letter-spacing:.16em;z-index:3;opacity:0;transition:opacity .6s ease .3s}
+  body.play .foot{opacity:1}
+  .foot b{color:var(--red);font-weight:600}
+</style>
+</head>
+<body>
+<div class="frame"></div>
+<div class="head">
+  <div class="eyebrow">文生剪纸 · 成形控制</div>
+  <h1>成形效果对比</h1>
+  <div class="sub">同一只孔雀，换外轮廓、折数和构图，看看主景是怎么一路保留下来的</div>
+</div>
+<div class="grid">
+  <div class="tile hero" style="animation-delay:.16s"><span class="no">00</span><div class="pic"><img src=".work/snapshots/compare_0_raw.png" alt=""></div><div class="lab"><b>原始</b>未勾选外轮廓与对称</div></div>
+  <div class="tile" style="animation-delay:.36s"><span class="no">01</span><div class="pic"><img src=".work/snapshots/compare_1_border.png" alt=""></div><div class="lab"><b>＋外轮廓</b>圆形团花 · 不对称主体</div></div>
+  <div class="tile" style="animation-delay:.56s"><span class="no">02</span><div class="pic"><img src=".work/snapshots/compare_2_fold6.png" alt=""></div><div class="lab"><b>六折</b>主景保留 · 六重折边</div></div>
+  <div class="tile" style="animation-delay:.76s"><span class="no">03</span><div class="pic"><img src=".work/snapshots/compare_3_fold8.png" alt=""></div><div class="lab"><b>八折</b>主景保留 · 八重折边</div></div>
+  <div class="tile" style="animation-delay:.96s"><span class="no">04</span><div class="pic"><img src=".work/snapshots/compare_4_fold12.png" alt=""></div><div class="lab"><b>十二折</b>主景保留 · 十二重折边</div></div>
+  <div class="tile" style="animation-delay:1.16s"><span class="no">05</span><div class="pic"><img src=".work/snapshots/compare_5_square.png" alt=""></div><div class="lab"><b>方形窗花</b>主景保留 · 四折方窗</div></div>
+  <div class="tile" style="animation-delay:1.36s"><span class="no">06</span><div class="pic"><img src=".work/snapshots/compare_6_noborder.png" alt=""></div><div class="lab"><b>无外轮廓</b>主景保留 · 八折镂空边饰</div></div>
+  <div class="tile" style="animation-delay:1.56s"><span class="no">07</span><div class="pic"><img src=".work/snapshots/compare_7_mirror.png" alt=""></div><div class="lab"><b>左右对称</b>镜像折剪 · 椭圆花边</div></div>
+</div>
+<div class="foot"><b>外轮廓</b> 决定是否套上装饰边环　·　<b>保语义折剪</b> 让主景始终可辨，折数改变外圈星形与莲瓣　·　<b>构图</b> 决定整体外形</div>
+<script>
+window.startCard = () => document.body.classList.add('play');
+window.ready = document.fonts.ready.then(() => Promise.all([...document.querySelectorAll('img')].map(img => img.complete ? Promise.resolve() : new Promise(r => { img.onload = r; img.onerror = r; }))));
+</script>
+</body>
+</html>

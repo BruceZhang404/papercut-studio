@@ -1,0 +1,16 @@
+剪春 AI · Windows 10/11 x64 离线版
+
+请先完整解压到可写的短路径（例如 D:\JianChun），不要在 ZIP 内启动。ZIP 和解压文件共需约 13 GB，建议预留 16 GB 以上磁盘空间，系统内存建议 16 GB 以上。
+双击 JianChun.exe。保持黑色窗口开启，默认浏览器会打开本机 127.0.0.1 页面。若未打开，请复制窗口中的完整地址到浏览器。关闭启动窗口会停止本地服务。studio.html 由启动器加载。
+无需账户、API、Python 或额外模型。启动器使用 Go 构建，未进行商业代码签名。源代码见 start.go。请只运行你信任的本地程序。
+默认使用 NVIDIA 显卡的 Vulkan 驱动，建议先用 512 像素、8 步。能稳定运行后可尝试 768 或 1024。若显卡驱动不支持、显存不足或失败，请选 CPU 模式重试。CPU 推理可能需要很久。若提示缺少 MSVCP140 或 VCRUNTIME，附带了微软官方下载的 vc_redist.x64.exe 离线运行库安装包。
+先写清主角、动作和位置，再写背景。示例：一只背着小房子的蜗牛，屋顶上坐着拉小提琴的狐狸，脚边有蘑菇，背景是一弯新月。程序自动添加单色剪纸风格。随机种子留空可重新生成，固定种子有助于比较设置。
+界面初始的双鱼是示例图。点击 AI 自由生成后，模型在本机从噪声生成新图。可下载模型原图，或调节阈值、分区换纹样、镂空和补桥。调整阈值会重新转换原图。编辑画布为 1024 像素，导出 SVG 是像素轮廓。切纸前请检查断片与连接宽度。关闭前先导出。latest.log 是最近一次的本机运行日志。
+模型有可能遗漏细节、数量或空间关系。界面中的分割为几何分区。所有生成都由本机完成。
+
+模型和运行库来源
+Z-Image-Turbo（Tongyi-MAI，leejet Q4_0 量化）、Qwen3-4B-Instruct-2507（Qwen，Unsloth Q4_K_S 量化）、Comfy-Org/z_image_turbo 中的 ae.safetensors，附 Apache 2.0 许可。详情见 models.json。
+stable-diffusion.cpp master-1248-c48ce01 Win CPU / Vulkan，保留各组件随附许可。
+https://github.com/leejet/stable-diffusion.cpp/releases/tag/master-1248-c48ce01
+Microsoft Visual C++ Redistributable x64（使用须遵守 Microsoft 许可）
+https://aka.ms/vs/17/release/vc_redist.x64.exe

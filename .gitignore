@@ -1,0 +1,18 @@
+# Large binaries, downloaded models and runtime artifacts
+JianChun-AI-Windows.zip
+run/JianChun
+run/cpu
+run/cuda/
+run/models/
+run/*.log
+run/*.png
+run/page.html
+
+# Upstream inference engine is its own git checkout
+src/stable-diffusion.cpp/
+
+# Video production scratch space / transient captures
+video/.work/
+video/raw/
+__pycache__/
+*.pyc
