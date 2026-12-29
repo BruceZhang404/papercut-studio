@@ -3,7 +3,7 @@
 - **评估对象**：同事交付的 `t2i.zip`（`t2i/README.md`、`t2i/studio.html`、`t2i/studio.t2i.patch`、`t2i/docs/*`、`t2i/experiment/*`）
 - **对照对象**：我们当前整合版 `feature/integrated` / `pre-video-make` 的「自由富场景生成 + 保语义折剪」方案（`run/studio.html`，报告 `.agents/review/round2/semantic_folds/report.md`）
 - **实验环境**：RTX 3090 24 GB，当前整合版同一 Z-Image-Turbo 后端（`run/cuda/sd-cli`，512×512、8 步、CFG=1、euler、GPU）；全部为本机重新生成，不是只引用同事的样张
-- **独立视觉审核**：`reviewer-t2i`（provider `paratera`，模型 **MiniMax-M4**），报告见 [`reviewer_report.md`](.agents/review/t2i_eval/reviewer_report.md)
+- **独立视觉审核**：`reviewer-t2i`（provider `paratera`，模型 **MiniMax-M4**），报告见 `.agents/review/t2i_eval/reviewer_report.md`（实验工作区文件）
 - **材料目录**：`.agents/review/t2i_eval/`（`view/` 为白底归一化 512 图；`images/` 为原始输出；`metrics_ours.json/.txt` 为实测指标；`sheet_*.jpg` 为联系表；同事原包解压在 `/tmp/t2i_remote/t2i/`）
 
 ---
@@ -120,17 +120,13 @@
 - **我们 O1 年画**：raw 图非常贴合描述：双髻娃娃、手举鲤鱼灯、一只小老虎、左侧飞檐屋檐挂两盏灯笼、右上梅花枝、左下花丛，画面 1:1 对应。保语义 D8/D12 后中央主景原样可辨，外圈是规则的星形折边+莲瓣连珠环，整洁但偏几何装饰，缺少手绘花卉的繁复；D12 与 D8 外圈密度/星角不同，可复现。
 - **我们 O2 双鲤绕莲**：自由富场景原图是“大莲花 + 两条锦鲤”的简洁图（不同种子姿态略有差别；**s7 原图底部有一团畸形红块**，s42 较干净）；保语义 D8 后形成中央莲花双鲤+外圈几何莲瓣团花，整齐、单连通；但 **s7 的 D8 外圈有砖块状折痕碎片带**（放大4×可见），s42 较干净；与同事 C1 相比花卉边饰层次明显更少，主景结构更清楚受控。我们的折后 4 张灰像素 0.00%、背景纯255（优于同事 C3 的灰底/投影问题）。
 
-**联系表（均可放大查看）**
+**实验图说明**
 
-![同事 C 组 12 张联系表](.agents/review/t2i_eval/sheet_colleague.jpg)
-
-![我们 O 组 7 张联系表（白底归一化）](.agents/review/t2i_eval/sheet_ours_white.jpg)
-
-![代表性 12 张并列对比](.agents/review/t2i_eval/sheet_compare_key.jpg)
+原始联系表及逐图审核文件保存在实验工作区，未随仓库发布。上文第 3 节列出了各组的主要指标及逐图结果。
 
 ### 4.2 独立视觉 reviewer（MiniMax-M4）结果
 
-> 审核员：`reviewer-t2i`，provider `paratera`，模型 `MiniMax-M4`；原始报告 [`reviewer_report.md`](.agents/review/t2i_eval/reviewer_report.md)。
+> 审核员：`reviewer-t2i`，provider `paratera`，模型 `MiniMax-M4`；原始报告 `.agents/review/t2i_eval/reviewer_report.md`（实验工作区文件）。
 
 审核员 `reviewer-t2i`（MiniMax-M4）独立逐张查看了 `view/` 全部 19 张、`sheet_compare_key.jpg`、同事原始 `fig1_overview.png`、`cand_fish_s42/s2024`，对 C6 内景、C3 投影、C4 s2024 内圈、O2 D8 s7 碎片带等做了 2–4× 放大复核，并独立重算 19/19 张连通片（与 `metrics_ours.txt` 一致）。其完整报告见 `reviewer_report.md`，核心如下：
 

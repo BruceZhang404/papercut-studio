@@ -1,5 +1,7 @@
 # 纸上生花 · 交互式剪纸设计
 
+**[阅读英文技术报告（PDF，18 页）](docs/Papercut-Studio-Technical-Report.pdf)**
+
 一只孔雀可以换六折、八折、十二折的花边，尾羽和亭子仍留在画面中央。一张小狗照片可以只留下轮廓、眼睛和几笔月牙纹。我们把这些操作放进同一张画布，让你从一句话、一张照片或一幅黑白图开始，逐步完成选稿、折剪、补桥和导出。
 
 <p align="center">
@@ -216,7 +218,7 @@ python3 -m pip install -r run/requirements-ai.txt
 
 - [画布与交互](run/studio.html) 包含页面实际使用的脚本。可搜索 `finishKeep`、`organicBridge` 和 `showEdit` 查看折剪、补桥和局部变形。
 - [Go 启动器](run/start.go) 负责页面服务、参数检查和任务调度。[图生入口](run/papercut_ai.py) 串联[分割、二值化、连通修复和矢量化](run/papercut_ai_lib/)。
-- [原生团花说明](run/t2i-ui/README.md) 和[方案评估](t2i方案实验评估报告.md) 记录了结构检测的适用范围。[集成报告](docs/integration-report.md) 与[图生剪纸说明](docs/papercut-ai.md) 收录算法细节和测试结果。
+- [原生团花说明](run/t2i-ui/README.md) 和[方案评估](docs/t2i方案实验评估报告.md) 记录了结构检测的适用范围。[集成报告](docs/integration-report.md) 与[图生剪纸说明](docs/papercut-ai.md) 收录算法细节和测试结果。
 - 当前整合版以 `run/` 为准。`app/` 是早期版本。更多操作和运行环境说明见[使用说明](run/使用说明.txt)。
 
 ### 7.2 展示视频
